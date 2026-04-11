@@ -79,8 +79,9 @@ object DictQueryEngine {
             }
         }
 
-        // Single-char candidates for the last syllable
-        for (c in query(context, syllables.last())) {
+        // Single-char candidates for the FIRST (oldest) syllable,
+        // matching the remove-from-front behavior of appendToComposing(syllablesConsumed=1).
+        for (c in query(context, syllables.first())) {
             if (seen.add(c.word)) combined.add(c)
         }
 

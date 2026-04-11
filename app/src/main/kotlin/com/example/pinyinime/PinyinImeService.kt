@@ -93,7 +93,7 @@ class PinyinImeService : InputMethodService(),
                     val remaining = stateMachine.pendingSyllables
                     if (remaining.isNotEmpty()) {
                         val candidates = DictQueryEngine.queryAll(this, remaining)
-                        candidateBar.showCandidates(remaining.last(), candidates)
+                        candidateBar.showCandidates(remaining.first(), candidates)
                         showCandidateLayer()
                     } else {
                         showShengmuLayer()
@@ -106,17 +106,22 @@ class PinyinImeService : InputMethodService(),
                 val buf = stateMachine.composingText
                 if (buf.isNotEmpty()) {
                     ic.commitText(buf, 1)
-                    stateMachine.clearComposing()
-                } else {
+                } else if (stateMachine.pendingSyllables.isEmpty()) {
                     ic.commitText(" ", 1)
                 }
+                // uncommitted syllables are silently dropped
+                stateMachine.clearComposing()
+                stateMachine.reset()
+                showShengmuLayer()
             }
             primaryCode == 10 || primaryCode == Keyboard.KEYCODE_DONE -> {
                 val buf = stateMachine.composingText
                 if (buf.isNotEmpty()) {
                     ic.commitText(buf, 1)
-                    stateMachine.clearComposing()
                 }
+                stateMachine.clearComposing()
+                stateMachine.reset()
+                showShengmuLayer()
                 ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
                 ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
             }
@@ -141,7 +146,8 @@ class PinyinImeService : InputMethodService(),
         stateMachine.onYunmuSelected(yunmuId)
         val syllables = stateMachine.pendingSyllables
         val candidates = DictQueryEngine.queryAll(this, syllables)
-        candidateBar.showCandidates(syllables.last(), candidates)
+        // Label shows the first pending syllable (what single-char candidates match)
+        candidateBar.showCandidates(syllables.first(), candidates)
         showCandidateLayer()
     }
 
