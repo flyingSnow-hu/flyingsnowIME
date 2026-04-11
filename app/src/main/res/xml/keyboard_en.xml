@@ -41,7 +41,7 @@
         <Key android:codes="106" android:keyLabel="j" />
         <Key android:codes="107" android:keyLabel="k" />
         <Key android:codes="108" android:keyLabel="l" />
-        <Key android:codes="39" android:keyLabel="'" />
+        <Key android:codes="59" android:keyLabel=";" />
     </Row>
 
     <Row>
@@ -58,13 +58,13 @@
     </Row>
 
     <Row>
-        <Key android:codes="-101" android:keyLabel="中" android:keyWidth="20%p" />
+        <Key android:codes="-101" android:keyLabel="中" android:keyWidth="10%p" />
+        <Key android:codes="39" android:keyLabel="'" android:keyWidth="10%p" />
         <Key android:codes="44" android:keyLabel="," android:keyWidth="10%p" />
         <Key android:codes="46" android:keyLabel="." android:keyWidth="10%p" />
         <Key android:codes="47" android:keyLabel="/" android:keyWidth="10%p" />
-        <Key android:codes="32" android:keyLabel="space" android:keyWidth="38%p" />
+        <Key android:codes="32" android:keyLabel="space" android:keyWidth="28%p" />
         <Key android:codes="63" android:keyLabel="?" android:keyWidth="10%p" />
-        <Key android:codes="33" android:keyLabel="!" android:keyWidth="10%p" />
         <Key android:codes="10" android:keyLabel="↵" android:keyWidth="12%p" />
     </Row>
 </Keyboard>

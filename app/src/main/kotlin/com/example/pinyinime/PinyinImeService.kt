@@ -123,9 +123,8 @@ class PinyinImeService : InputMethodService(),
                 val commitText = buildAutoCommitText()
                 if (commitText.isNotEmpty()) {
                     ic.commitText(commitText, 1)
-                } else {
-                    ic.commitText(" ", 1)
                 }
+                ic.commitText(" ", 1)
                 stateMachine.clearComposing()
                 stateMachine.reset()
                 showShengmuLayer()
@@ -223,7 +222,7 @@ class PinyinImeService : InputMethodService(),
             }
             primaryCode == 32 -> {
                 if (alphaBuffer.isNotEmpty()) {
-                    commitAlphaDefault(ic)
+                    commitAlphaDefault(ic, appendSpace = true)
                 } else {
                     ic.commitText(" ", 1)
                 }
@@ -264,7 +263,10 @@ class PinyinImeService : InputMethodService(),
         showCandidateLayer()
     }
 
-    private fun commitAlphaDefault(ic: android.view.inputmethod.InputConnection) {
+    private fun commitAlphaDefault(
+        ic: android.view.inputmethod.InputConnection,
+        appendSpace: Boolean = false
+    ) {
         val raw = alphaBuffer.toString()
         if (raw.isEmpty()) return
         val first = when (inputMode) {
@@ -273,6 +275,7 @@ class PinyinImeService : InputMethodService(),
             InputMode.ZH -> null
         }
         ic.commitText(first ?: raw, 1)
+        if (appendSpace) ic.commitText(" ", 1)
         alphaBuffer.clear()
         ic.finishComposingText()
         showShengmuLayer()
