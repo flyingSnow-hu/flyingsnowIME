@@ -109,7 +109,7 @@ class CandidateBarView @JvmOverloads constructor(
         scroller.scrollTo(0, 0)
     }
 
-    fun showAllCandidatesPopup(candidates: List<Candidate>) {
+    fun showAllCandidatesPopup(candidates: List<Candidate>, overlayHeightPx: Int) {
         allCandidatesPopup?.dismiss()
         val source = if (candidates.isEmpty()) latestCandidates else candidates
         if (source.isEmpty()) return
@@ -131,12 +131,13 @@ class CandidateBarView @JvmOverloads constructor(
             setPadding((8 * density).toInt(), (8 * density).toInt(), (8 * density).toInt(), (8 * density).toInt())
         }
 
-        // Cover the keyboard area below the candidate bar.
-        val popupHeight = (rootView.height - height).coerceAtLeast((220 * density).toInt())
-        allCandidatesPopup = PopupWindow(gridView, width, popupHeight, true).apply {
+        // Cover keyboard area from the bottom of IME window.
+        val popupHeight = overlayHeightPx.coerceAtLeast((220 * density).toInt())
+        val popupWidth = rootView.width.coerceAtLeast(width)
+        allCandidatesPopup = PopupWindow(gridView, popupWidth, popupHeight, true).apply {
             isOutsideTouchable = true
             elevation = 8f * density
-            showAsDropDown(this@CandidateBarView)
+            showAtLocation(this@CandidateBarView, Gravity.BOTTOM, 0, 0)
         }
     }
 

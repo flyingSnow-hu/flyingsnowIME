@@ -243,7 +243,12 @@ class PinyinImeService : InputMethodService(),
         val pending = stateMachine.pendingSyllables
         if (pending.isEmpty()) return
         val allCandidates = DictQueryEngine.queryAllFull(this, pending)
-        candidateBar.showAllCandidatesPopup(allCandidates)
+        val overlayHeight = if (::keyboardView.isInitialized && keyboardView.height > 0) {
+            keyboardView.height
+        } else {
+            (resources.displayMetrics.heightPixels * 0.4f).toInt()
+        }
+        candidateBar.showAllCandidatesPopup(allCandidates, overlayHeight)
     }
 
     // ── Layer switching ────────────────────────────────────────────────────
