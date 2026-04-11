@@ -14,7 +14,6 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
-import com.example.pinyinime.R
 
 /**
  * A horizontal scrollable bar that shows pinyin candidates.
@@ -161,7 +160,7 @@ class CandidateBarView @JvmOverloads constructor(
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             if (italic) setTypeface(typeface, Typeface.ITALIC)
             gravity = Gravity.CENTER
-            setBackgroundResource(R.drawable.ime_key_bg)
+            setBackgroundColor(Color.TRANSPARENT)
             setPadding(pad, 0, pad, 0)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -177,12 +176,11 @@ class CandidateBarView @JvmOverloads constructor(
     }
 
     private fun makeDivider(): View {
-        val w = (1 * density).toInt().coerceAtLeast(1)
+        val w = (8 * density).toInt().coerceAtLeast(1)
         return View(context).apply {
-            setBackgroundColor(Color.parseColor("#FFDADADA"))
+            setBackgroundColor(Color.TRANSPARENT)
             layoutParams = LinearLayout.LayoutParams(w, LinearLayout.LayoutParams.MATCH_PARENT).apply {
-                val m = (4 * density).toInt()
-                setMargins(0, m, 0, m)
+                setMargins(0, 0, 0, 0)
             }
         }
     }

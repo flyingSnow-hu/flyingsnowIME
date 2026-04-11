@@ -134,9 +134,21 @@ class YunmuBoardView @JvmOverloads constructor(
             canvas.drawRoundRect(entry.rect, corner, corner, stroke)
             val label = entry.yunmuId ?: "\u232B"  // ⌫
             val textSize = if (entry.yunmuId == null) deleteTextSize else 18f * density
+            labelPaint.color = yunmuTextColor(entry.yunmuId)
             labelPaint.textSize = textSize
             val textY = entry.rect.centerY() + textSize * 0.35f
             canvas.drawText(label, entry.rect.centerX(), textY, labelPaint)
+        }
+    }
+
+    private fun yunmuTextColor(yunmuId: String?): Int {
+        if (yunmuId == null) return Color.BLACK
+        return when {
+            yunmuId.startsWith("a") -> Color.parseColor("#FFB86C6C")
+            yunmuId.startsWith("o") || yunmuId.startsWith("e") -> Color.parseColor("#FF6EA877")
+            yunmuId.startsWith("i") -> Color.parseColor("#FF6F92CC")
+            yunmuId.startsWith("yu") || yunmuId.startsWith("u") || yunmuId.startsWith("ü") || yunmuId.startsWith("v") -> Color.parseColor("#FFC49A45")
+            else -> Color.BLACK
         }
     }
 
