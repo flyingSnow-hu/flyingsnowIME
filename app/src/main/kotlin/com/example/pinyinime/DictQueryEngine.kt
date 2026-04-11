@@ -5,13 +5,27 @@ import android.content.Context
 data class Candidate(val word: String, val freq: Int, val syllablesConsumed: Int = 1)
 
 object DictQueryEngine {
-    private const val MAX_CANDIDATES = 20
+    private const val MAX_BAR_CANDIDATES = 20
+    private const val SINGLE_SYLLABLE_LIMIT = 400
 
     /**
      * Query single-character candidates for one pinyin syllable.
      * Used internally and for single-syllable lookups.
      */
     fun query(context: Context, pinyin: String): List<Candidate> {
+        return querySingle(context, pinyin, SINGLE_SYLLABLE_LIMIT)
+            .take(MAX_BAR_CANDIDATES)
+    }
+
+    fun queryAll(context: Context, syllables: List<String>): List<Candidate> {
+        return queryAllInternal(context, syllables, MAX_BAR_CANDIDATES)
+    }
+
+    fun queryAllFull(context: Context, syllables: List<String>): List<Candidate> {
+        return queryAllInternal(context, syllables, null)
+    }
+
+    private fun querySingle(context: Context, pinyin: String, limit: Int?): List<Candidate> {
         if (pinyin.isBlank()) return emptyList()
         val db = DictDBHelper.getDB(context)
         val results = mutableListOf<Candidate>()
@@ -24,7 +38,7 @@ object DictQueryEngine {
             null,
             null,
             "freq ASC, word ASC",
-            "200"
+            limit?.toString()
         )
         cursor.use {
             val wordCol = it.getColumnIndexOrThrow("word")
@@ -34,22 +48,10 @@ object DictQueryEngine {
             }
         }
 
-        return results
-            .sortedWith(
-                compareBy<Candidate> { it.freq }
-                    .thenByDescending { isCommonCjk(it.word) }
-                    .thenBy { it.word.length }
-                    .thenBy { it.word }
-            )
-            .take(MAX_CANDIDATES)
+        return sortCandidates(results)
     }
 
-    /**
-     * Query candidates for an accumulated syllable sequence.
-     * Returns multi-char word matches (longer first) followed by
-     * single-char matches for the last syllable, deduplicated.
-     */
-    fun queryAll(context: Context, syllables: List<String>): List<Candidate> {
+    private fun queryAllInternal(context: Context, syllables: List<String>, maxCandidates: Int?): List<Candidate> {
         if (syllables.isEmpty()) return emptyList()
         val db = DictDBHelper.getDB(context)
         val combined = mutableListOf<Candidate>()
@@ -65,7 +67,7 @@ object DictQueryEngine {
                 arrayOf(pinyin),
                 null, null,
                 "freq ASC, word ASC",
-                "30"
+                null
             )
             cursor.use {
                 val wordCol = it.getColumnIndexOrThrow("word")
@@ -81,11 +83,22 @@ object DictQueryEngine {
 
         // Single-char candidates for the FIRST (oldest) syllable,
         // matching the remove-from-front behavior of appendToComposing(syllablesConsumed=1).
-        for (c in query(context, syllables.first())) {
+        for (c in querySingle(context, syllables.first(), SINGLE_SYLLABLE_LIMIT)) {
             if (seen.add(c.word)) combined.add(c)
         }
 
-        return combined.take(MAX_CANDIDATES)
+        val sorted = sortCandidates(combined)
+        return if (maxCandidates == null) sorted else sorted.take(maxCandidates)
+    }
+
+    private fun sortCandidates(candidates: List<Candidate>): List<Candidate> {
+        return candidates.sortedWith(
+            compareBy<Candidate> { it.freq }
+                .thenByDescending { it.syllablesConsumed }
+                .thenByDescending { isCommonCjk(it.word) }
+                .thenBy { it.word.length }
+                .thenBy { it.word }
+        )
     }
 
     private fun isCommonCjk(word: String): Boolean {

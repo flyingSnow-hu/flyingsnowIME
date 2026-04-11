@@ -239,6 +239,13 @@ class PinyinImeService : InputMethodService(),
         showShengmuLayer()
     }
 
+    override fun onMoreCandidatesRequested() {
+        val pending = stateMachine.pendingSyllables
+        if (pending.isEmpty()) return
+        val allCandidates = DictQueryEngine.queryAllFull(this, pending)
+        candidateBar.showAllCandidatesPopup(allCandidates)
+    }
+
     // ── Layer switching ────────────────────────────────────────────────────
 
     private fun showShengmuLayer() {

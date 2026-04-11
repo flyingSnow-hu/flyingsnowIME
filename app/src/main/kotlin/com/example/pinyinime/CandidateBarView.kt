@@ -6,18 +6,23 @@ import android.graphics.Typeface
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.HorizontalScrollView
+import android.widget.ListView
 import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.TextView
 
 /**
  * A horizontal scrollable bar that shows pinyin candidates.
  *
  * Layout:
- *   [ 拼音提示 | | 候选1 | 候选2 | 候选3 | ... | × ]
+ *   [ 拼音提示 | | 候选1 | 候选2 | 候选3 | ... | × | ▼ ]
  *   The leftmost item shows the raw pinyin (commit on tap).
- *   The × on the right cancels without committing anything.
+ *   The × cancels without committing anything.
+ *   The rightmost ▼ opens an expanded list with all candidates.
  */
 class CandidateBarView @JvmOverloads constructor(
     context: Context,
@@ -30,9 +35,12 @@ class CandidateBarView @JvmOverloads constructor(
         fun onCandidateSelected(word: String, syllablesConsumed: Int)
         /** User tapped × to cancel without committing. */
         fun onCandidateCancelled()
+        /** User requested expanded candidate list. */
+        fun onMoreCandidatesRequested()
     }
 
     var listener: Listener? = null
+    private var allCandidatesPopup: PopupWindow? = null
 
     private val row = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -52,6 +60,7 @@ class CandidateBarView @JvmOverloads constructor(
     }
 
     fun showCandidates(pinyin: String, candidates: List<Candidate>) {
+        allCandidatesPopup?.dismiss()
         row.removeAllViews()
 
         // Raw pinyin chip: always represents the last syllable (1 syllable consumed)
@@ -75,7 +84,46 @@ class CandidateBarView @JvmOverloads constructor(
             listener?.onCandidateCancelled()
         })
 
+        // Expand button (▼) — rightmost
+        row.addView(makeDivider())
+        row.addView(makeChip("▼", color = Color.parseColor("#FF555555")) {
+            listener?.onMoreCandidatesRequested()
+        })
+
         scrollTo(0, 0)
+    }
+
+    fun showAllCandidatesPopup(candidates: List<Candidate>) {
+        allCandidatesPopup?.dismiss()
+        if (candidates.isEmpty()) return
+
+        val displayItems = candidates.map {
+            val consumedMark = if (it.syllablesConsumed > 1) "(${it.syllablesConsumed}) " else ""
+            "$consumedMark${it.word}    ${it.freq}"
+        }
+
+        val listView = ListView(context).apply {
+            dividerHeight = 1
+            adapter = ArrayAdapter(context, android.R.layout.simple_list_item_1, displayItems)
+            setOnItemClickListener { _, _, position, _ ->
+                val c = candidates[position]
+                allCandidatesPopup?.dismiss()
+                listener?.onCandidateSelected(c.word, c.syllablesConsumed)
+            }
+        }
+
+        val popupHeight = (280 * density).toInt()
+        allCandidatesPopup = PopupWindow(listView, width, popupHeight, true).apply {
+            isOutsideTouchable = true
+            elevation = 8f * density
+            showAsDropDown(this@CandidateBarView)
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        allCandidatesPopup?.dismiss()
+        allCandidatesPopup = null
+        super.onDetachedFromWindow()
     }
 
     private fun makeChip(
@@ -102,9 +150,9 @@ class CandidateBarView @JvmOverloads constructor(
         }
     }
 
-    private fun makeDivider(): android.view.View {
+    private fun makeDivider(): View {
         val w = (1 * density).toInt().coerceAtLeast(1)
-        return android.view.View(context).apply {
+        return View(context).apply {
             setBackgroundColor(Color.parseColor("#FFBBBBBB"))
             layoutParams = LinearLayout.LayoutParams(w, LinearLayout.LayoutParams.MATCH_PARENT).apply {
                 val m = (4 * density).toInt()
