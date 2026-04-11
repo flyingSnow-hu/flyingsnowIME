@@ -8,6 +8,8 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.graphics.drawable.GradientDrawable
+import android.widget.AbsListView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.GridView
@@ -33,7 +35,7 @@ class PinyinImeService : InputMethodService(),
     private var symbolPopup: PopupWindow? = null
     private var symbolGridAdapter: ArrayAdapter<String>? = null
     private val symbolCategories: List<Pair<String, List<String>>> = listOf(
-        "标点符号" to listOf("！", "？", "：", "；", "（", "）", "【", "】", "《", "》", "“", "”", "‘", "’", "—", "…", "·", "～", "、", "\\", "|", "@", "#", "$", "%", "&", "*", "^", "`", "~"),
+        "标点符号" to listOf("！", "？", "：", "；", "（", "【", "《", "“", "‘", "—", "…", "·", "～", "、", "\\", "|", "@", "#", "$", "%", "&", "*", "^", "`", "~"),
         "希腊字母" to listOf("α", "β", "γ", "δ", "ε", "ζ", "η", "θ", "ι", "κ", "λ", "μ", "ν", "ξ", "ο", "π", "ρ", "σ", "τ", "υ", "φ", "χ", "ψ", "ω", "Α", "Β", "Γ", "Δ", "Θ", "Λ", "Ξ", "Π", "Σ", "Φ", "Ψ", "Ω"),
         "拼音符号" to listOf("ā", "á", "ǎ", "à", "ē", "é", "ě", "è", "ī", "í", "ǐ", "ì", "ō", "ó", "ǒ", "ò", "ū", "ú", "ǔ", "ù", "ǖ", "ǘ", "ǚ", "ǜ", "ü", "Ā", "Á", "Ǎ", "À", "Ē", "É", "Ě", "È", "Ī", "Í", "Ǐ", "Ì", "Ō", "Ó", "Ǒ", "Ò", "Ū", "Ú", "Ǔ", "Ù", "Ǖ", "Ǘ", "Ǚ", "Ǜ", "Ü"),
         "音标符号" to listOf("ə", "ɚ", "ɜ", "ɪ", "ʊ", "æ", "ɑ", "ʌ", "ɔ", "ɒ", "ŋ", "θ", "ð", "ʃ", "ʒ", "tʃ", "dʒ", "ɡ", "ɹ", "j", "w", "ː", "ˈ", "ˌ", "aɪ", "eɪ", "ɔɪ", "aʊ", "oʊ", "ɪə", "eə", "ʊə"),
@@ -386,7 +388,28 @@ class PinyinImeService : InputMethodService(),
                 (8 * resources.displayMetrics.density).toInt()
             )
         }
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, mutableListOf<String>())
+        val dp = resources.displayMetrics.density
+        val adapter = object : ArrayAdapter<String>(this, 0, mutableListOf<String>()) {
+            override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+                val tv = (convertView as? TextView) ?: TextView(context).apply {
+                    val bg = GradientDrawable().apply {
+                        shape = GradientDrawable.RECTANGLE
+                        setColor(0xFFFFFFFF.toInt())
+                        setStroke((1 * dp).toInt(), 0xFFCCCCCC.toInt())
+                        cornerRadius = 4 * dp
+                    }
+                    background = bg
+                    gravity = Gravity.CENTER
+                    textSize = 16f
+                    layoutParams = AbsListView.LayoutParams(
+                        AbsListView.LayoutParams.MATCH_PARENT,
+                        (40 * dp).toInt()
+                    )
+                }
+                tv.text = getItem(position)
+                return tv
+            }
+        }
         symbolGridAdapter = adapter
         grid.adapter = adapter
         grid.setOnItemClickListener { _, _, position, _ ->
