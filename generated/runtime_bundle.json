@@ -1,7 +1,7 @@
 ﻿{
     "schemaVersion":  "1.0.0",
     "runtimeVersion":  "2026.04.11-v1",
-    "generatedAt":  "2026-04-11T17:44:09.3300879+08:00",
+    "generatedAt":  "2026-04-12T02:02:36.9782431+08:00",
     "source":  {
                    "masterLayoutId":  "yunmu_master_v1",
                    "generationMode":  "compact",
@@ -826,6 +826,7 @@
                                               "en",
                                               "eng",
                                               "i",
+                                              "ian",
                                               "iao",
                                               "ie",
                                               "ing",
@@ -916,15 +917,23 @@
                                          "row":  2,
                                          "col":  1,
                                          "group":  "i",
-                                         "width":  2.0652173913043481,
+                                         "width":  1.6239316239316239,
                                          "baseSlotId":  "I1"
+                                     },
+                                     {
+                                         "yunmuId":  "ian",
+                                         "row":  2,
+                                         "col":  2,
+                                         "group":  "i",
+                                         "width":  2.02991452991453,
+                                         "baseSlotId":  "I3"
                                      },
                                      {
                                          "yunmuId":  "iao",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  2.581521739130435,
+                                         "width":  2.02991452991453,
                                          "baseSlotId":  "I5"
                                      },
                                      {
@@ -932,7 +941,7 @@
                                          "row":  2,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  2.2717391304347831,
+                                         "width":  1.7863247863247864,
                                          "baseSlotId":  "I6"
                                      },
                                      {
@@ -940,7 +949,7 @@
                                          "row":  2,
                                          "col":  7,
                                          "group":  "i",
-                                         "width":  2.581521739130435,
+                                         "width":  2.02991452991453,
                                          "baseSlotId":  "I8"
                                      },
                                      {
@@ -3208,6 +3217,7 @@
                                               "e",
                                               "eng",
                                               "i",
+                                              "ian",
                                               "iao",
                                               "ie",
                                               "ing",
@@ -3281,15 +3291,23 @@
                                          "row":  2,
                                          "col":  1,
                                          "group":  "i",
-                                         "width":  2.0652173913043481,
+                                         "width":  1.6239316239316239,
                                          "baseSlotId":  "I1"
+                                     },
+                                     {
+                                         "yunmuId":  "ian",
+                                         "row":  2,
+                                         "col":  2,
+                                         "group":  "i",
+                                         "width":  2.02991452991453,
+                                         "baseSlotId":  "I3"
                                      },
                                      {
                                          "yunmuId":  "iao",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  2.581521739130435,
+                                         "width":  2.02991452991453,
                                          "baseSlotId":  "I5"
                                      },
                                      {
@@ -3297,7 +3315,7 @@
                                          "row":  2,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  2.2717391304347831,
+                                         "width":  1.7863247863247864,
                                          "baseSlotId":  "I6"
                                      },
                                      {
@@ -3305,7 +3323,7 @@
                                          "row":  2,
                                          "col":  7,
                                          "group":  "i",
-                                         "width":  2.581521739130435,
+                                         "width":  2.02991452991453,
                                          "baseSlotId":  "I8"
                                      },
                                      {

@@ -14,6 +14,22 @@ function Read-JsonFile {
     return (Get-Content -Raw -Path $Path -Encoding UTF8 | ConvertFrom-Json)
 }
 
+function Convert-ToDisplayYunmu {
+    param(
+        [string]$ShengmuId,
+        [string]$YunmuId
+    )
+    $sidNorm = [string]$ShengmuId
+    $yunmuNorm = ([string]$YunmuId).Normalize([Text.NormalizationForm]::FormC)
+    if (($sidNorm -eq "y") -or ($sidNorm -eq "j") -or ($sidNorm -eq "q") -or ($sidNorm -eq "x")) {
+        if ($yunmuNorm -eq "ü") { return "u" }
+        if ($yunmuNorm -eq "üe") { return "ue" }
+        if ($yunmuNorm -eq "üan") { return "uan" }
+        if ($yunmuNorm -eq "ün") { return "un" }
+    }
+    return $yunmuNorm
+}
+
 $master = Read-JsonFile (Join-Path $ConfigDir "yunmu_master_layout.json")
 $map = Read-JsonFile (Join-Path $ConfigDir "shengmu_valid_yunmu_map.json")
 $rules = Read-JsonFile (Join-Path $ConfigDir "layout_generation_rules.json")
@@ -43,8 +59,9 @@ foreach ($l in @($layouts.shengmuLayouts)) {
     $sid = [string]$l.shengmuId
     $keys = @()
     foreach ($k in @($l.keys)) {
+        $displayYunmu = Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId ([string]$k.yunmuId)
         $keys += [pscustomobject]@{
-            yunmuId = [string]$k.yunmuId
+            yunmuId = $displayYunmu
             row = [int]$k.rowIndex
             col = [int]$k.columnIndex
             group = [string]$k.groupId
@@ -55,7 +72,9 @@ foreach ($l in @($layouts.shengmuLayouts)) {
 
     $runtimeLayouts += [pscustomobject]@{
         shengmuId = $sid
-        validYunmuIds = if ($shengmuIndex.ContainsKey($sid)) { $shengmuIndex[$sid] } else { @() }
+        validYunmuIds = if ($shengmuIndex.ContainsKey($sid)) {
+            @($shengmuIndex[$sid] | ForEach-Object { Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId ([string]$_) } | Select-Object -Unique)
+        } else { @() }
         keys = @($keys | Sort-Object row, col, yunmuId)
     }
 }

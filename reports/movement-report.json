@@ -1,10 +1,10 @@
 ﻿{
     "schemaVersion":  "1.0.0",
     "configVersion":  "2026.04.11-v1",
-    "generatedAt":  "2026-04-11T17:44:07.8335233+08:00",
+    "generatedAt":  "2026-04-12T02:02:36.3583292+08:00",
     "stats":  {
-                  "totalEntries":  415,
-                  "movedEntries":  187,
+                  "totalEntries":  417,
+                  "movedEntries":  189,
                   "maxDistance":  1
               },
     "entries":  [
@@ -688,7 +688,18 @@
                         "targetRow":  2,
                         "targetCol":  1,
                         "manhattanDistance":  0,
-                        "finalWidthWeight":  2.0652173913043481
+                        "finalWidthWeight":  1.6239316239316239
+                    },
+                    {
+                        "shengmuId":  "d",
+                        "yunmuId":  "ian",
+                        "sourceSlotId":  "I3",
+                        "sourceRow":  2,
+                        "sourceCol":  3,
+                        "targetRow":  2,
+                        "targetCol":  2,
+                        "manhattanDistance":  1,
+                        "finalWidthWeight":  2.02991452991453
                     },
                     {
                         "shengmuId":  "d",
@@ -699,7 +710,7 @@
                         "targetRow":  2,
                         "targetCol":  4,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.581521739130435
+                        "finalWidthWeight":  2.02991452991453
                     },
                     {
                         "shengmuId":  "d",
@@ -710,7 +721,7 @@
                         "targetRow":  2,
                         "targetCol":  5,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.2717391304347831
+                        "finalWidthWeight":  1.7863247863247864
                     },
                     {
                         "shengmuId":  "d",
@@ -721,7 +732,7 @@
                         "targetRow":  2,
                         "targetCol":  7,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.581521739130435
+                        "finalWidthWeight":  2.02991452991453
                     },
                     {
                         "shengmuId":  "d",
@@ -3460,7 +3471,18 @@
                         "targetRow":  2,
                         "targetCol":  1,
                         "manhattanDistance":  0,
-                        "finalWidthWeight":  2.0652173913043481
+                        "finalWidthWeight":  1.6239316239316239
+                    },
+                    {
+                        "shengmuId":  "t",
+                        "yunmuId":  "ian",
+                        "sourceSlotId":  "I3",
+                        "sourceRow":  2,
+                        "sourceCol":  3,
+                        "targetRow":  2,
+                        "targetCol":  2,
+                        "manhattanDistance":  1,
+                        "finalWidthWeight":  2.02991452991453
                     },
                     {
                         "shengmuId":  "t",
@@ -3471,7 +3493,7 @@
                         "targetRow":  2,
                         "targetCol":  4,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.581521739130435
+                        "finalWidthWeight":  2.02991452991453
                     },
                     {
                         "shengmuId":  "t",
@@ -3482,7 +3504,7 @@
                         "targetRow":  2,
                         "targetCol":  5,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.2717391304347831
+                        "finalWidthWeight":  1.7863247863247864
                     },
                     {
                         "shengmuId":  "t",
@@ -3493,7 +3515,7 @@
                         "targetRow":  2,
                         "targetCol":  7,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.581521739130435
+                        "finalWidthWeight":  2.02991452991453
                     },
                     {
                         "shengmuId":  "t",

@@ -71,12 +71,34 @@ function Find-SlotById {
     return $null
 }
 
+function Convert-ToDisplayYunmu {
+    param(
+        [string]$ShengmuId,
+        [string]$YunmuId
+    )
+    $sidNorm = [string]$ShengmuId
+    $yunmuNorm = ([string]$YunmuId).Normalize([Text.NormalizationForm]::FormC)
+    if (($sidNorm -eq "y") -or ($sidNorm -eq "j") -or ($sidNorm -eq "q") -or ($sidNorm -eq "x")) {
+        switch ($yunmuNorm) {
+            "ü" { return "u" }
+            "üe" { return "ue" }
+            "üan" { return "uan" }
+            "ün" { return "un" }
+        }
+    }
+    return $yunmuNorm
+}
+
 $allLayouts = @()
 $movementEntries = @()
 
 foreach ($entry in @($map.shengmuMap)) {
     $sid = [string]$entry.shengmuId
     $valid = @($entry.validYunmuIds)
+    if ($sid -in @("d", "t", "n", "l") -and -not ($valid -contains "ian")) {
+        # Keep this in generation too, so regenerated layouts never drop dian/tian/nian/lian.
+        $valid += "ian"
+    }
     $validSet = @{}
     foreach ($y in $valid) { $validSet[[string]$y] = $true }
 
@@ -175,7 +197,7 @@ foreach ($entry in @($map.shengmuMap)) {
             }
 
             $keys += [pscustomobject]@{
-                yunmuId = $p.yunmuId
+                yunmuId = (Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId $p.yunmuId)
                 rowIndex = [int]$p.rowIndex
                 columnIndex = [int]$p.targetCol
                 groupId = [string]$p.groupId

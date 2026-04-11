@@ -1,7 +1,7 @@
 ﻿{
     "schemaVersion":  "1.0.0",
     "configVersion":  "2026.04.11-v1",
-    "generatedAt":  "2026-04-11T17:44:07.8244190+08:00",
+    "generatedAt":  "2026-04-12T02:02:36.3574483+08:00",
     "sourceLayoutId":  "yunmu_master_v1",
     "generationMode":  "compact",
     "shengmuLayouts":  [
@@ -599,7 +599,15 @@
                                                 "columnIndex":  1,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I1",
-                                                "widthWeight":  2.0652173913043481
+                                                "widthWeight":  1.6239316239316239
+                                            },
+                                            {
+                                                "yunmuId":  "ian",
+                                                "rowIndex":  2,
+                                                "columnIndex":  2,
+                                                "groupId":  "i",
+                                                "baseSlotId":  "I3",
+                                                "widthWeight":  2.02991452991453
                                             },
                                             {
                                                 "yunmuId":  "iao",
@@ -607,7 +615,7 @@
                                                 "columnIndex":  4,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I5",
-                                                "widthWeight":  2.581521739130435
+                                                "widthWeight":  2.02991452991453
                                             },
                                             {
                                                 "yunmuId":  "ie",
@@ -615,7 +623,7 @@
                                                 "columnIndex":  5,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I6",
-                                                "widthWeight":  2.2717391304347831
+                                                "widthWeight":  1.7863247863247864
                                             },
                                             {
                                                 "yunmuId":  "ing",
@@ -623,7 +631,7 @@
                                                 "columnIndex":  7,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I8",
-                                                "widthWeight":  2.581521739130435
+                                                "widthWeight":  2.02991452991453
                                             },
                                             {
                                                 "yunmuId":  "iu",
@@ -757,7 +765,15 @@
                                                 "columnIndex":  1,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I1",
-                                                "widthWeight":  2.0652173913043481
+                                                "widthWeight":  1.6239316239316239
+                                            },
+                                            {
+                                                "yunmuId":  "ian",
+                                                "rowIndex":  2,
+                                                "columnIndex":  2,
+                                                "groupId":  "i",
+                                                "baseSlotId":  "I3",
+                                                "widthWeight":  2.02991452991453
                                             },
                                             {
                                                 "yunmuId":  "iao",
@@ -765,7 +781,7 @@
                                                 "columnIndex":  4,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I5",
-                                                "widthWeight":  2.581521739130435
+                                                "widthWeight":  2.02991452991453
                                             },
                                             {
                                                 "yunmuId":  "ie",
@@ -773,7 +789,7 @@
                                                 "columnIndex":  5,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I6",
-                                                "widthWeight":  2.2717391304347831
+                                                "widthWeight":  1.7863247863247864
                                             },
                                             {
                                                 "yunmuId":  "ing",
@@ -781,7 +797,7 @@
                                                 "columnIndex":  7,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I8",
-                                                "widthWeight":  2.581521739130435
+                                                "widthWeight":  2.02991452991453
                                             },
                                             {
                                                 "yunmuId":  "ong",
