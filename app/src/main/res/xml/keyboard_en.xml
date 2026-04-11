@@ -58,7 +58,7 @@
     </Row>
 
     <Row>
-        <Key android:codes="-101" android:keyLabel="中" android:keyWidth="10%p" />
+        <Key android:codes="-101" android:keyLabel="En" android:keyWidth="10%p" />
         <Key android:codes="39" android:keyLabel="'" android:keyWidth="10%p" />
         <Key android:codes="44" android:keyLabel="," android:keyWidth="10%p" />
         <Key android:codes="46" android:keyLabel="." android:keyWidth="10%p" />

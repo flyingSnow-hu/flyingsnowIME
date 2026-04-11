@@ -63,7 +63,7 @@
 
     <!-- Row 4 (4×25%=100%): 🌐 、 引号 ↵ -->
     <Row>
-        <Key android:codes="-101"  android:keyLabel="🌐"   android:keyWidth="25%p" />
+        <Key android:codes="-101"  android:keyLabel="中"   android:keyWidth="25%p" />
         <Key android:codes="12289" android:keyLabel="、"   android:keyWidth="25%p" />
         <Key android:codes="10010" android:keyLabel="&#x201C;&#x201D;" android:keyWidth="25%p" />
         <Key android:codes="10"    android:keyLabel="↵"   android:keyWidth="25%p" />
