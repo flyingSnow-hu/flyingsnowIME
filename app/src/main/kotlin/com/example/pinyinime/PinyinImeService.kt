@@ -109,21 +109,20 @@ class PinyinImeService : InputMethodService(),
                 ic.commitText("“”", 1)
             }
             primaryCode == 32 -> {
-                val buf = stateMachine.composingText
-                if (buf.isNotEmpty()) {
-                    ic.commitText(buf, 1)
-                } else if (stateMachine.pendingSyllables.isEmpty()) {
+                val commitText = buildAutoCommitText()
+                if (commitText.isNotEmpty()) {
+                    ic.commitText(commitText, 1)
+                } else {
                     ic.commitText(" ", 1)
                 }
-                // uncommitted syllables are silently dropped
                 stateMachine.clearComposing()
                 stateMachine.reset()
                 showShengmuLayer()
             }
             primaryCode == 10 || primaryCode == Keyboard.KEYCODE_DONE -> {
-                val buf = stateMachine.composingText
-                if (buf.isNotEmpty()) {
-                    ic.commitText(buf, 1)
+                val commitText = buildAutoCommitText()
+                if (commitText.isNotEmpty()) {
+                    ic.commitText(commitText, 1)
                 }
                 stateMachine.clearComposing()
                 stateMachine.reset()
@@ -151,20 +150,26 @@ class PinyinImeService : InputMethodService(),
     }
 
     private fun flushBufferedTextBeforeDirectInput(ic: android.view.inputmethod.InputConnection) {
-        val buf = stateMachine.composingText
-        val pending = stateMachine.pendingSyllables
-        val guessed = if (pending.isNotEmpty()) resolvePendingSyllablesToTopCandidates(pending) else ""
-        if (buf.isNotEmpty()) {
-            ic.commitText(buf, 1)
-        }
-        if (guessed.isNotEmpty()) {
-            ic.commitText(guessed, 1)
-        }
-        if (buf.isNotEmpty() || guessed.isNotEmpty()) {
+        val commitText = buildAutoCommitText()
+        if (commitText.isNotEmpty()) {
+            ic.commitText(commitText, 1)
             stateMachine.clearComposing()
             stateMachine.reset()
             showShengmuLayer()
         }
+    }
+
+    private fun buildAutoCommitText(): String {
+        val buf = stateMachine.composingText
+        val pending = stateMachine.pendingSyllables
+        val guessed = if (pending.isNotEmpty()) resolvePendingSyllablesToTopCandidates(pending) else ""
+        return buf + guessed
+    }
+
+    private fun refreshComposingPreview() {
+        val ic = currentInputConnection ?: return
+        val preview = buildAutoCommitText()
+        if (preview.isEmpty()) ic.finishComposingText() else ic.setComposingText(preview, 1)
     }
 
     private fun resolvePendingSyllablesToTopCandidates(syllables: List<String>): String {
@@ -195,15 +200,14 @@ class PinyinImeService : InputMethodService(),
         val candidates = DictQueryEngine.queryAll(this, syllables)
         // Label shows the first pending syllable (what single-char candidates match)
         candidateBar.showCandidates(syllables.first(), candidates)
+        refreshComposingPreview()
         showCandidateLayer()
     }
 
     override fun onDeletePressed() {
         val action = stateMachine.onDelete()
-        val ic = currentInputConnection
         if (action is ChineseInputStateMachine.DeleteAction.Handled) {
-            if (action.composing.isEmpty()) ic?.finishComposingText()
-            else ic?.setComposingText(action.composing, 1)
+            refreshComposingPreview()
         }
         val remaining = stateMachine.pendingSyllables
         if (remaining.isNotEmpty()) {
@@ -218,10 +222,8 @@ class PinyinImeService : InputMethodService(),
     // ── Candidate layer (CandidateBarView.Listener callbacks) ──────────────
 
     override fun onCandidateSelected(word: String, syllablesConsumed: Int) {
-        val ic = currentInputConnection ?: return
         stateMachine.appendToComposing(word, syllablesConsumed)
-        val composing = stateMachine.composingText
-        ic.setComposingText(composing, 1)
+        refreshComposingPreview()
         val remaining = stateMachine.pendingSyllables
         if (remaining.isNotEmpty()) {
             val candidates = DictQueryEngine.queryAll(this, remaining)
