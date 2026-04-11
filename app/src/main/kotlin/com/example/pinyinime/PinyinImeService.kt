@@ -13,11 +13,15 @@ class PinyinImeService : InputMethodService(),
     YunmuBoardView.Listener,
     CandidateBarView.Listener {
 
+    private enum class InputMode { ZH, EN, JA }
+
     private lateinit var keyboardView: KeyboardView
     private lateinit var yunmuBoard: YunmuBoardView
     private lateinit var candidateBar: CandidateBarView
     private lateinit var stateMachine: ChineseInputStateMachine
     private val tag = "PinyinImeService"
+    private var inputMode: InputMode = InputMode.ZH
+    private val alphaBuffer = StringBuilder()
 
     // Maps key code → shengmuId for all 23 shengmu
     private val codeToShengmu: Map<Int, String> = buildMap {
@@ -38,7 +42,7 @@ class PinyinImeService : InputMethodService(),
         yunmuBoard = root.findViewById(R.id.yunmu_board)
         candidateBar = root.findViewById(R.id.candidate_bar)
 
-        keyboardView.keyboard = Keyboard(this, R.xml.keyboard_ime)
+        applyKeyboardForMode()
         keyboardView.setOnKeyboardActionListener(this)
 
         stateMachine = try {
@@ -62,6 +66,7 @@ class PinyinImeService : InputMethodService(),
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
+        alphaBuffer.clear()
         if (::stateMachine.isInitialized) {
             // Commit any accumulated composing text before resetting for the new field.
             val pending = stateMachine.composingText
@@ -72,6 +77,7 @@ class PinyinImeService : InputMethodService(),
             stateMachine.reset()
         }
         if (::keyboardView.isInitialized && ::yunmuBoard.isInitialized && ::candidateBar.isInitialized) {
+            applyKeyboardForMode()
             showShengmuLayer()
         }
     }
@@ -80,6 +86,11 @@ class PinyinImeService : InputMethodService(),
 
     override fun onKey(primaryCode: Int, keyCodes: IntArray?) {
         val ic = currentInputConnection ?: return
+
+        if (inputMode != InputMode.ZH) {
+            handleAlphaModeKey(primaryCode, ic)
+            return
+        }
 
         when {
             primaryCode == Keyboard.KEYCODE_DELETE -> {
@@ -102,7 +113,7 @@ class PinyinImeService : InputMethodService(),
             }
             primaryCode == -101 -> {
                 flushBufferedTextBeforeDirectInput(ic)
-                switchToNextInputMethod(false)
+                cycleInputMode()
             }
             primaryCode == 10010 -> {
                 flushBufferedTextBeforeDirectInput(ic)
@@ -149,6 +160,30 @@ class PinyinImeService : InputMethodService(),
         }
     }
 
+    private fun cycleInputMode() {
+        inputMode = when (inputMode) {
+            InputMode.ZH -> InputMode.EN
+            InputMode.EN -> InputMode.JA
+            InputMode.JA -> InputMode.ZH
+        }
+        alphaBuffer.clear()
+        stateMachine.reset()
+        stateMachine.clearComposing()
+        currentInputConnection?.finishComposingText()
+        applyKeyboardForMode()
+        showShengmuLayer()
+    }
+
+    private fun applyKeyboardForMode() {
+        if (!::keyboardView.isInitialized) return
+        val keyboardRes = when (inputMode) {
+            InputMode.ZH -> R.xml.keyboard_ime
+            InputMode.EN -> R.xml.keyboard_en
+            InputMode.JA -> R.xml.keyboard_ja
+        }
+        keyboardView.keyboard = Keyboard(this, keyboardRes)
+    }
+
     private fun flushBufferedTextBeforeDirectInput(ic: android.view.inputmethod.InputConnection) {
         val commitText = buildAutoCommitText()
         if (commitText.isNotEmpty()) {
@@ -170,6 +205,77 @@ class PinyinImeService : InputMethodService(),
         val ic = currentInputConnection ?: return
         val preview = buildAutoCommitText()
         if (preview.isEmpty()) ic.finishComposingText() else ic.setComposingText(preview, 1)
+    }
+
+    private fun handleAlphaModeKey(
+        primaryCode: Int,
+        ic: android.view.inputmethod.InputConnection
+    ) {
+        when {
+            primaryCode == -101 -> cycleInputMode()
+            primaryCode == Keyboard.KEYCODE_DELETE -> {
+                if (alphaBuffer.isNotEmpty()) {
+                    alphaBuffer.deleteCharAt(alphaBuffer.length - 1)
+                    refreshAlphaSuggestions(ic)
+                } else {
+                    ic.deleteSurroundingText(1, 0)
+                }
+            }
+            primaryCode == 32 -> {
+                if (alphaBuffer.isNotEmpty()) {
+                    commitAlphaDefault(ic)
+                } else {
+                    ic.commitText(" ", 1)
+                }
+            }
+            primaryCode == 10 || primaryCode == Keyboard.KEYCODE_DONE -> {
+                if (alphaBuffer.isNotEmpty()) {
+                    commitAlphaDefault(ic)
+                }
+                ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+                ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
+            }
+            primaryCode in 97..122 || primaryCode in 65..90 || primaryCode == 39 -> {
+                alphaBuffer.append(primaryCode.toChar().lowercaseChar())
+                refreshAlphaSuggestions(ic)
+            }
+            else -> {
+                if (alphaBuffer.isNotEmpty()) commitAlphaDefault(ic)
+                ic.commitText(primaryCode.toChar().toString(), 1)
+            }
+        }
+    }
+
+    private fun refreshAlphaSuggestions(ic: android.view.inputmethod.InputConnection) {
+        val raw = alphaBuffer.toString()
+        if (raw.isEmpty()) {
+            ic.finishComposingText()
+            showShengmuLayer()
+            return
+        }
+
+        val candidates = when (inputMode) {
+            InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw)
+            InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw)
+            InputMode.ZH -> emptyList()
+        }
+        ic.setComposingText(raw, 1)
+        candidateBar.showCandidates(raw, candidates)
+        showCandidateLayer()
+    }
+
+    private fun commitAlphaDefault(ic: android.view.inputmethod.InputConnection) {
+        val raw = alphaBuffer.toString()
+        if (raw.isEmpty()) return
+        val first = when (inputMode) {
+            InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw, limit = 1).firstOrNull()?.word
+            InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw, limit = 1).firstOrNull()?.word
+            InputMode.ZH -> null
+        }
+        ic.commitText(first ?: raw, 1)
+        alphaBuffer.clear()
+        ic.finishComposingText()
+        showShengmuLayer()
     }
 
     private fun resolvePendingSyllablesToTopCandidates(syllables: List<String>): String {
@@ -222,6 +328,15 @@ class PinyinImeService : InputMethodService(),
     // ── Candidate layer (CandidateBarView.Listener callbacks) ──────────────
 
     override fun onCandidateSelected(word: String, syllablesConsumed: Int) {
+        if (inputMode != InputMode.ZH) {
+            val ic = currentInputConnection ?: return
+            ic.commitText(word, 1)
+            alphaBuffer.clear()
+            ic.finishComposingText()
+            showShengmuLayer()
+            return
+        }
+
         stateMachine.appendToComposing(word, syllablesConsumed)
         refreshComposingPreview()
         val remaining = stateMachine.pendingSyllables
@@ -235,11 +350,35 @@ class PinyinImeService : InputMethodService(),
     }
 
     override fun onCandidateCancelled() {
+        if (inputMode != InputMode.ZH) {
+            alphaBuffer.clear()
+            currentInputConnection?.finishComposingText()
+            showShengmuLayer()
+            return
+        }
         stateMachine.reset()
         showShengmuLayer()
     }
 
     override fun onMoreCandidatesRequested() {
+        if (inputMode != InputMode.ZH) {
+            val raw = alphaBuffer.toString()
+            val allCandidates = when (inputMode) {
+                InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw)
+                InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw)
+                InputMode.ZH -> emptyList()
+            }
+            if (allCandidates.isNotEmpty()) {
+                val overlayHeight = if (::keyboardView.isInitialized && keyboardView.height > 0) {
+                    keyboardView.height
+                } else {
+                    (resources.displayMetrics.heightPixels * 0.4f).toInt()
+                }
+                candidateBar.showAllCandidatesPopup(allCandidates, overlayHeight)
+            }
+            return
+        }
+
         val pending = stateMachine.pendingSyllables
         if (pending.isEmpty()) return
         val allCandidates = DictQueryEngine.queryAllFull(this, pending)
