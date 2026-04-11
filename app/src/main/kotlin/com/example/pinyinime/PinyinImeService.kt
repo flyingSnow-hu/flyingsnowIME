@@ -363,15 +363,47 @@ class PinyinImeService : InputMethodService(),
             setBackgroundColor(0xFFF7F7F7.toInt())
         }
 
-        val tabRow = LinearLayout(this).apply {
+        val headerRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setBackgroundColor(0xFFE7E7E7.toInt())
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val backBtn = Button(this).apply {
+            text = "返回"
+            textSize = 11f
+            isAllCaps = false
+            setOnClickListener { dismissSymbolPopup() }
+        }
+        headerRow.addView(backBtn, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.MATCH_PARENT
+        ))
+
+        val tabRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
         }
         val tabScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             addView(tabRow)
         }
-        root.addView(tabScroll, LinearLayout.LayoutParams(
+        headerRow.addView(tabScroll, LinearLayout.LayoutParams(
+            0,
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            1f
+        ))
+
+        val closeBtn = Button(this).apply {
+            text = "关闭"
+            textSize = 11f
+            isAllCaps = false
+            setOnClickListener { dismissSymbolPopup() }
+        }
+        headerRow.addView(closeBtn, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.MATCH_PARENT
+        ))
+
+        root.addView(headerRow, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             (44 * resources.displayMetrics.density).toInt()
         ))
@@ -448,17 +480,6 @@ class PinyinImeService : InputMethodService(),
             ))
         }
 
-        val closeBtn = Button(this).apply {
-            text = "关闭"
-            textSize = 11f
-            isAllCaps = false
-            setOnClickListener { dismissSymbolPopup() }
-        }
-        tabRow.addView(closeBtn, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-            LinearLayout.LayoutParams.MATCH_PARENT
-        ))
-
         renderCategory(0)
 
         val popupHeight = keyboardView.height.coerceAtLeast((240 * resources.displayMetrics.density).toInt())
@@ -506,6 +527,13 @@ class PinyinImeService : InputMethodService(),
             ic.finishComposingText()
             showShengmuLayer()
             return
+        }
+
+        val pendingBeforeSelect = stateMachine.pendingSyllables
+        if (pendingBeforeSelect.isNotEmpty()) {
+            val consume = syllablesConsumed.coerceIn(1, pendingBeforeSelect.size)
+            val scopedPinyin = pendingBeforeSelect.take(consume).joinToString(" ")
+            UserFrequencyStore.recordSelection(this, scopedPinyin, word)
         }
 
         stateMachine.appendToComposing(word, syllablesConsumed)

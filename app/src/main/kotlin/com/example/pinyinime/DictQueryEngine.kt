@@ -2,7 +2,12 @@
 
 import android.content.Context
 
-data class Candidate(val word: String, val freq: Int, val syllablesConsumed: Int = 1)
+data class Candidate(
+    val word: String,
+    val freq: Int,
+    val syllablesConsumed: Int = 1,
+    val sourcePinyin: String = ""
+)
 
 object DictQueryEngine {
     private const val MAX_BAR_CANDIDATES = 120
@@ -44,11 +49,19 @@ object DictQueryEngine {
             val wordCol = it.getColumnIndexOrThrow("word")
             val freqCol = it.getColumnIndexOrThrow("freq")
             while (it.moveToNext()) {
-                results.add(Candidate(it.getString(wordCol), it.getInt(freqCol), syllablesConsumed = 1))
+                results.add(
+                    Candidate(
+                        word = it.getString(wordCol),
+                        freq = it.getInt(freqCol),
+                        syllablesConsumed = 1,
+                        sourcePinyin = pinyin
+                    )
+                )
             }
         }
 
-        return sortCandidates(results)
+        val userStats = UserFrequencyStore.loadStats(context, listOf(pinyin))
+        return sortCandidates(results, userStats)
     }
 
     private fun queryAllInternal(context: Context, syllables: List<String>, maxCandidates: Int?): List<Candidate> {
@@ -58,8 +71,10 @@ object DictQueryEngine {
         val seen = mutableSetOf<String>()
 
         // Multi-char candidates: longest match first
+        val pinyinScopes = mutableSetOf<String>()
         for (len in minOf(syllables.size, 4) downTo 2) {
             val pinyin = syllables.take(len).joinToString(" ")
+            pinyinScopes += pinyin
             val cursor = db.query(
                 "dict",
                 arrayOf("word", "freq"),
@@ -75,7 +90,14 @@ object DictQueryEngine {
                 while (it.moveToNext()) {
                     val w = it.getString(wordCol)
                     if (seen.add(w)) {
-                        combined.add(Candidate(w, it.getInt(freqCol), syllablesConsumed = len))
+                        combined.add(
+                            Candidate(
+                                word = w,
+                                freq = it.getInt(freqCol),
+                                syllablesConsumed = len,
+                                sourcePinyin = pinyin
+                            )
+                        )
                     }
                 }
             }
@@ -83,17 +105,28 @@ object DictQueryEngine {
 
         // Single-char candidates for the FIRST (oldest) syllable,
         // matching the remove-from-front behavior of appendToComposing(syllablesConsumed=1).
+        pinyinScopes += syllables.first()
         for (c in querySingle(context, syllables.first(), SINGLE_SYLLABLE_LIMIT)) {
             if (seen.add(c.word)) combined.add(c)
         }
 
-        val sorted = sortCandidates(combined)
+        val userStats = UserFrequencyStore.loadStats(context, pinyinScopes)
+        val sorted = sortCandidates(combined, userStats)
         return if (maxCandidates == null) sorted else sorted.take(maxCandidates)
     }
 
-    private fun sortCandidates(candidates: List<Candidate>): List<Candidate> {
+    private fun sortCandidates(
+        candidates: List<Candidate>,
+        userStats: Map<String, UserFrequencyStore.UserStat>
+    ): List<Candidate> {
+        fun stat(c: Candidate): UserFrequencyStore.UserStat? {
+            if (c.sourcePinyin.isEmpty()) return null
+            return userStats[UserFrequencyStore.makeKey(c.sourcePinyin, c.word)]
+        }
         return candidates.sortedWith(
-            compareBy<Candidate> { it.freq }
+            compareByDescending<Candidate> { stat(it)?.count ?: 0 }
+                .thenByDescending { stat(it)?.lastUsedAt ?: 0L }
+                .thenBy { it.freq }
                 .thenByDescending { it.syllablesConsumed }
                 .thenByDescending { isCommonCjk(it.word) }
                 .thenBy { it.word.length }
