@@ -64,11 +64,74 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
 
     /** Returns the ShengmuLayout to display, or null if shengmuId is unknown. */
     fun onShengmuSelected(shengmuId: String): ShengmuLayout? {
-        val layout = bundle.layouts[shengmuId] ?: ZERO_SHENGMU_LAYOUTS[shengmuId] ?: return null
+        val rawLayout = bundle.layouts[shengmuId] ?: ZERO_SHENGMU_LAYOUTS[shengmuId] ?: return null
+        val layout = normalizeDisplayForJqxy(shengmuId, ensureKnownYunmuFixes(shengmuId, rawLayout))
         state = ImeState.YUNMU
         selectedShengmuId = shengmuId
         pendingPinyin = null
         return layout
+    }
+
+    /**
+     * UX normalization: on y/j/q/x boards, display no-umlaut forms (u/ue/uan/un)
+     * instead of ü/üe/üan/ün.
+     */
+    private fun normalizeDisplayForJqxy(shengmuId: String, layout: ShengmuLayout): ShengmuLayout {
+        if (shengmuId !in setOf("y", "j", "q", "x")) return layout
+
+        fun mapYunmu(id: String): String = when (id) {
+            "ü" -> "u"
+            "üe" -> "ue"
+            "üan" -> "uan"
+            "ün" -> "un"
+            else -> id
+        }
+
+        val mappedKeys = layout.keys.map { key ->
+            key.copy(
+                yunmuId = mapYunmu(key.yunmuId),
+                group = mapYunmu(key.yunmuId).take(1)
+            )
+        }
+
+        val mappedValid = layout.validYunmuIds
+            .map { mapYunmu(it) }
+            .distinct()
+
+        return layout.copy(validYunmuIds = mappedValid, keys = mappedKeys)
+    }
+
+    /**
+     * Runtime safeguard for known generation gaps.
+     * Current fix: ensure d/t/n/l all expose "ian" (e.g. dian, tian, nian, lian).
+     */
+    private fun ensureKnownYunmuFixes(shengmuId: String, layout: ShengmuLayout): ShengmuLayout {
+        if (shengmuId !in setOf("d", "t", "n", "l")) return layout
+        if (layout.keys.any { it.yunmuId == "ian" }) return layout
+
+        val row2MaxCol = layout.keys.filter { it.row == 2 }.maxOfOrNull { it.col }
+            ?: layout.keys.maxOfOrNull { it.col }
+            ?: 0
+
+        val patchedKey = YunmuKey(
+            yunmuId = "ian",
+            row = 2,
+            col = row2MaxCol + 1,
+            group = "i",
+            width = 1.25,
+            baseSlotId = "FIX_IAN"
+        )
+
+        val patchedValid = if ("ian" in layout.validYunmuIds) {
+            layout.validYunmuIds
+        } else {
+            layout.validYunmuIds + "ian"
+        }
+
+        return layout.copy(
+            validYunmuIds = patchedValid,
+            keys = layout.keys + patchedKey
+        )
     }
 
     /**
