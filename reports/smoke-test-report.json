@@ -1,0 +1,67 @@
+﻿{
+    "timestamp":  "2026-04-11T17:47:53.4309312+08:00",
+    "passed":  true,
+    "errorCount":  0,
+    "warningCount":  0,
+    "stats":  {
+                  "layoutCount":  23,
+                  "caseCount":  6,
+                  "casePassed":  6
+              },
+    "errors":  [
+
+               ],
+    "warnings":  [
+
+                 ],
+    "caseResults":  [
+                        {
+                            "shengmu":  "b",
+                            "yunmu":  "ao",
+                            "existsInLayout":  true,
+                            "queryYunmu":  "ao",
+                            "expectedQueryYunmu":  "ao",
+                            "passed":  true
+                        },
+                        {
+                            "shengmu":  "zh",
+                            "yunmu":  "uang",
+                            "existsInLayout":  true,
+                            "queryYunmu":  "uang",
+                            "expectedQueryYunmu":  "uang",
+                            "passed":  true
+                        },
+                        {
+                            "shengmu":  "j",
+                            "yunmu":  "ü",
+                            "existsInLayout":  true,
+                            "queryYunmu":  "u",
+                            "expectedQueryYunmu":  "u",
+                            "passed":  true
+                        },
+                        {
+                            "shengmu":  "x",
+                            "yunmu":  "üe",
+                            "existsInLayout":  true,
+                            "queryYunmu":  "üe",
+                            "expectedQueryYunmu":  "üe",
+                            "passed":  true
+                        },
+                        {
+                            "shengmu":  "y",
+                            "yunmu":  "ü",
+                            "existsInLayout":  true,
+                            "queryYunmu":  "u",
+                            "expectedQueryYunmu":  "u",
+                            "passed":  true
+                        },
+                        {
+                            "shengmu":  "w",
+                            "yunmu":  "uo",
+                            "existsInLayout":  true,
+                            "queryYunmu":  "uo",
+                            "expectedQueryYunmu":  "uo",
+                            "passed":  true
+                        }
+                    ]
+}

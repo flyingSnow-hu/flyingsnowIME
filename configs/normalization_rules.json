@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "configVersion": "2026.04.11-v1",
+  "updatedAt": "2026-04-11T00:00:00Z",
+  "author": "copilot",
+  "changelog": "Normalization without v encoding",
+  "normalization": {
+    "displayToInternal": {
+      "ü": "ü"
+    },
+    "internalToQuery": {
+      "ü": "ü"
+    },
+    "initialSpecificRules": [
+      { "shengmuId": "j", "fromYunmuId": "ü", "toQueryYunmuId": "u" },
+      { "shengmuId": "q", "fromYunmuId": "ü", "toQueryYunmuId": "u" },
+      { "shengmuId": "x", "fromYunmuId": "ü", "toQueryYunmuId": "u" },
+      { "shengmuId": "y", "fromYunmuId": "ü", "toQueryYunmuId": "u", "condition": "zero_initial_path" }
+    ]
+  }
+}

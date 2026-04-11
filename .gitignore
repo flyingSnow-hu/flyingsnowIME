@@ -1,0 +1,28 @@
+# Android / Gradle build outputs
+.gradle/
+build/
+app/build/
+**/local.properties
+
+# IDE
+.idea/
+*.iml
+.tooling/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded / generated data files (regeneratable by build_dict_v2.py)
+scripts/cedict.txt.gz
+scripts/freq_zh.txt
+scripts/freq_zhtw.txt
+scripts/luna_pinyin.dict.yaml
+scripts/makeme_dict.txt
+
+# DB backup generated on first run
+app/src/main/assets/pinyin_dict_luna.db
+
+# Desktop APK copy
+*.apk

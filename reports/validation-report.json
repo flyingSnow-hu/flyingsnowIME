@@ -1,0 +1,38 @@
+﻿{
+    "timestamp":  "2026-04-11T17:44:11.5597585+08:00",
+    "passed":  true,
+    "errorCount":  0,
+    "warningCount":  21,
+    "stats":  {
+                  "shengmuCount":  23,
+                  "masterYunmuCount":  35,
+                  "movementCount":  187,
+                  "maxObservedDistance":  1
+              },
+    "errors":  [
+
+               ],
+    "warnings":  [
+                     "Width capped for \u0027b/o\u0027: proposed=5.975 cap=3",
+                     "Width capped for \u0027b/u\u0027: proposed=5.975 cap=3",
+                     "Width capped for \u0027p/o\u0027: proposed=3.85483870967742 cap=3",
+                     "Width capped for \u0027p/ou\u0027: proposed=4.24032258064516 cap=3.3",
+                     "Width capped for \u0027p/u\u0027: proposed=3.85483870967742 cap=3",
+                     "Width capped for \u0027f/o\u0027: proposed=3.85483870967742 cap=3",
+                     "Width capped for \u0027f/ou\u0027: proposed=4.24032258064516 cap=3.3",
+                     "Width capped for \u0027f/u\u0027: proposed=3.85483870967742 cap=3",
+                     "Width capped for \u0027j/iong\u0027: proposed=6.79509803921569 cap=4.35",
+                     "Width capped for \u0027j/iu\u0027: proposed=5.15490196078431 cap=3.3",
+                     "Width capped for \u0027q/iong\u0027: proposed=6.79509803921569 cap=4.35",
+                     "Width capped for \u0027q/iu\u0027: proposed=5.15490196078431 cap=3.3",
+                     "Width capped for \u0027x/iong\u0027: proposed=6.79509803921569 cap=4.35",
+                     "Width capped for \u0027x/iu\u0027: proposed=5.15490196078431 cap=3.3",
+                     "Width capped for \u0027zh/i\u0027: proposed=9.5 cap=3",
+                     "Width capped for \u0027ch/i\u0027: proposed=9.5 cap=3",
+                     "Width capped for \u0027sh/i\u0027: proposed=9.5 cap=3",
+                     "Width capped for \u0027r/i\u0027: proposed=9.5 cap=3",
+                     "Width capped for \u0027z/i\u0027: proposed=9.5 cap=3",
+                     "Width capped for \u0027c/i\u0027: proposed=9.5 cap=3",
+                     "Width capped for \u0027s/i\u0027: proposed=9.5 cap=3"
+                 ]
+}

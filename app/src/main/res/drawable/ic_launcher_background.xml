@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    飞雪输入法 — Launcher background
+    Two-tone flat blue — Material Blue 900 → Blue 700 linear gradient.
+    minSdk 24 supports aapt:attr gradient in VectorDrawable.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path android:pathData="M0,0 h108 v108 h-108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="108"
+                android:endY="108"
+                android:type="linear">
+                <item android:offset="0"   android:color="#0D47A1"/>
+                <item android:offset="1"   android:color="#1976D2"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>

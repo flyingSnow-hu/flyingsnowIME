@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    飞雪输入法 — Snowflake icon foreground
+    Design: 6-arm geometric snowflake with 2 branch pairs per arm.
+    3 full-pass arms (each drawn through center) at 0°/60°/120° = 6 visible arms.
+    Viewport 108×108, safe zone 72×72 centered. Arm radius = 32px from center.
+    Branch outer: ±22px from center, length 13.  Branch inner: ±10px, length 10.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- ── Arm 0° (vertical, full pass through center) ── -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="0">
+        <!--  Main spine  -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5"
+            android:strokeLineCap="round"
+            android:pathData="M54,22 L54,86"/>
+        <!--  Outer branches (±22 from centre, ~13 long at 60°)  -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="
+                M54,32 L65,25
+                M54,32 L43,25
+                M54,76 L65,83
+                M54,76 L43,83"/>
+        <!--  Inner branches (±10 from centre, ~10 long at 60°)  -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:pathData="
+                M54,44 L63,39
+                M54,44 L45,39
+                M54,64 L63,69
+                M54,64 L45,69"/>
+    </group>
+
+    <!-- ── Arm 60° ── -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="60">
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5"
+            android:strokeLineCap="round"
+            android:pathData="M54,22 L54,86"/>
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="
+                M54,32 L65,25
+                M54,32 L43,25
+                M54,76 L65,83
+                M54,76 L43,83"/>
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:pathData="
+                M54,44 L63,39
+                M54,44 L45,39
+                M54,64 L63,69
+                M54,64 L45,69"/>
+    </group>
+
+    <!-- ── Arm 120° ── -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="120">
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5"
+            android:strokeLineCap="round"
+            android:pathData="M54,22 L54,86"/>
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="
+                M54,32 L65,25
+                M54,32 L43,25
+                M54,76 L65,83
+                M54,76 L43,83"/>
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:pathData="
+                M54,44 L63,39
+                M54,44 L45,39
+                M54,64 L63,69
+                M54,64 L45,69"/>
+    </group>
+
+    <!-- ── Centre dot ── -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,48 A6,6 0 1,0 54,60 A6,6 0 1,0 54,48 Z"/>
+
+</vector>

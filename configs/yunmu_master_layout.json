@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "configVersion": "2026.04.11-v1",
+  "updatedAt": "2026-04-11T00:00:00Z",
+  "author": "copilot",
+  "changelog": "Initial full yunmu master layout",
+  "masterLayout": {
+    "layoutId": "yunmu_master_v1",
+    "groups": ["a", "e", "i", "o", "u", "ü"],
+    "slots": [
+      { "slotId": "A1", "rowIndex": 1, "columnIndex": 1, "groupId": "a", "yunmuId": "a", "baseWidthWeight": 1.0, "movable": true },
+      { "slotId": "A2", "rowIndex": 1, "columnIndex": 2, "groupId": "a", "yunmuId": "ai", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "A3", "rowIndex": 1, "columnIndex": 3, "groupId": "a", "yunmuId": "an", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "A4", "rowIndex": 1, "columnIndex": 4, "groupId": "a", "yunmuId": "ang", "baseWidthWeight": 1.25, "movable": true },
+      { "slotId": "A5", "rowIndex": 1, "columnIndex": 5, "groupId": "a", "yunmuId": "ao", "baseWidthWeight": 1.1, "movable": true },
+
+      { "slotId": "E1", "rowIndex": 1, "columnIndex": 6, "groupId": "e", "yunmuId": "e", "baseWidthWeight": 1.0, "movable": true },
+      { "slotId": "E2", "rowIndex": 1, "columnIndex": 7, "groupId": "e", "yunmuId": "ei", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "E3", "rowIndex": 1, "columnIndex": 8, "groupId": "e", "yunmuId": "en", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "E4", "rowIndex": 1, "columnIndex": 9, "groupId": "e", "yunmuId": "eng", "baseWidthWeight": 1.25, "movable": true },
+      { "slotId": "E5", "rowIndex": 1, "columnIndex": 10, "groupId": "e", "yunmuId": "er", "baseWidthWeight": 1.1, "movable": true },
+
+      { "slotId": "I1", "rowIndex": 2, "columnIndex": 1, "groupId": "i", "yunmuId": "i", "baseWidthWeight": 1.0, "movable": true },
+      { "slotId": "I2", "rowIndex": 2, "columnIndex": 2, "groupId": "i", "yunmuId": "ia", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "I3", "rowIndex": 2, "columnIndex": 3, "groupId": "i", "yunmuId": "ian", "baseWidthWeight": 1.25, "movable": true },
+      { "slotId": "I4", "rowIndex": 2, "columnIndex": 4, "groupId": "i", "yunmuId": "iang", "baseWidthWeight": 1.45, "movable": false },
+      { "slotId": "I5", "rowIndex": 2, "columnIndex": 5, "groupId": "i", "yunmuId": "iao", "baseWidthWeight": 1.25, "movable": true },
+      { "slotId": "I6", "rowIndex": 2, "columnIndex": 6, "groupId": "i", "yunmuId": "ie", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "I7", "rowIndex": 2, "columnIndex": 7, "groupId": "i", "yunmuId": "in", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "I8", "rowIndex": 2, "columnIndex": 8, "groupId": "i", "yunmuId": "ing", "baseWidthWeight": 1.25, "movable": true },
+
+      { "slotId": "I9", "rowIndex": 3, "columnIndex": 1, "groupId": "i", "yunmuId": "iong", "baseWidthWeight": 1.45, "movable": false },
+      { "slotId": "I10", "rowIndex": 3, "columnIndex": 2, "groupId": "i", "yunmuId": "iu", "baseWidthWeight": 1.1, "movable": true },
+
+      { "slotId": "O1", "rowIndex": 3, "columnIndex": 3, "groupId": "o", "yunmuId": "o", "baseWidthWeight": 1.0, "movable": true },
+      { "slotId": "O2", "rowIndex": 3, "columnIndex": 4, "groupId": "o", "yunmuId": "ong", "baseWidthWeight": 1.25, "movable": true },
+      { "slotId": "O3", "rowIndex": 3, "columnIndex": 5, "groupId": "o", "yunmuId": "ou", "baseWidthWeight": 1.1, "movable": true },
+
+      { "slotId": "U1", "rowIndex": 3, "columnIndex": 6, "groupId": "u", "yunmuId": "u", "baseWidthWeight": 1.0, "movable": true },
+      { "slotId": "U2", "rowIndex": 3, "columnIndex": 7, "groupId": "u", "yunmuId": "ua", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "U3", "rowIndex": 3, "columnIndex": 8, "groupId": "u", "yunmuId": "uai", "baseWidthWeight": 1.25, "movable": true },
+      { "slotId": "U4", "rowIndex": 3, "columnIndex": 9, "groupId": "u", "yunmuId": "uan", "baseWidthWeight": 1.25, "movable": true },
+      { "slotId": "U5", "rowIndex": 3, "columnIndex": 10, "groupId": "u", "yunmuId": "uang", "baseWidthWeight": 1.45, "movable": false },
+
+      { "slotId": "U6", "rowIndex": 4, "columnIndex": 1, "groupId": "u", "yunmuId": "ui", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "U7", "rowIndex": 4, "columnIndex": 2, "groupId": "u", "yunmuId": "un", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "U8", "rowIndex": 4, "columnIndex": 3, "groupId": "u", "yunmuId": "uo", "baseWidthWeight": 1.1, "movable": true },
+
+      { "slotId": "V1", "rowIndex": 4, "columnIndex": 4, "groupId": "ü", "yunmuId": "ü", "baseWidthWeight": 1.0, "movable": true },
+      { "slotId": "V2", "rowIndex": 4, "columnIndex": 5, "groupId": "ü", "yunmuId": "üe", "baseWidthWeight": 1.1, "movable": true },
+      { "slotId": "V3", "rowIndex": 4, "columnIndex": 6, "groupId": "ü", "yunmuId": "üan", "baseWidthWeight": 1.25, "movable": true },
+      { "slotId": "V4", "rowIndex": 4, "columnIndex": 7, "groupId": "ü", "yunmuId": "ün", "baseWidthWeight": 1.1, "movable": true }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:horizontalGap="0dp"
+    android:keyHeight="56dp"
+    android:keyWidth="10%p"
+    android:verticalGap="0dp">
+
+    <!-- Row 1 (10×10%=100%): q-p + ，+ ⌫ at right corner -->
+    <Row>
+        <Key android:codes="113" android:keyLabel="q" />
+        <Key android:codes="119" android:keyLabel="w" />
+        <Key android:codes="101" android:keyLabel="e" />
+        <Key android:codes="114" android:keyLabel="r" />
+        <Key android:codes="116" android:keyLabel="t" />
+        <Key android:codes="121" android:keyLabel="y" />
+        <Key android:codes="111" android:keyLabel="o" />
+        <Key android:codes="112" android:keyLabel="p" />
+        <Key android:codes="65292" android:keyLabel="，" />
+        <Key android:codes="-5" android:keyIcon="@android:drawable/ic_input_delete" />
+    </Row>
+
+    <!-- Row 2 (10×10%=100%): a-l + 。-->
+    <Row>
+        <Key android:codes="97"  android:keyLabel="a" />
+        <Key android:codes="115" android:keyLabel="s" />
+        <Key android:codes="100" android:keyLabel="d" />
+        <Key android:codes="102" android:keyLabel="f" />
+        <Key android:codes="103" android:keyLabel="g" />
+        <Key android:codes="104" android:keyLabel="h" />
+        <Key android:codes="106" android:keyLabel="j" />
+        <Key android:codes="107" android:keyLabel="k" />
+        <Key android:codes="108" android:keyLabel="l" />
+        <Key android:codes="12290" android:keyLabel="。" />
+    </Row>
+
+    <!-- Row 3 (10×10%=100%): z x c b 空格 n m zh ch sh -->
+    <Row>
+        <Key android:codes="122"   android:keyLabel="z" />
+        <Key android:codes="120"   android:keyLabel="x" />
+        <Key android:codes="99"    android:keyLabel="c" />
+        <Key android:codes="98"    android:keyLabel="b" />
+        <Key android:codes="32"    android:keyLabel="空格" />
+        <Key android:codes="110"   android:keyLabel="n" />
+        <Key android:codes="109"   android:keyLabel="m" />
+        <Key android:codes="10001" android:keyLabel="zh" />
+        <Key android:codes="10002" android:keyLabel="ch" />
+        <Key android:codes="10003" android:keyLabel="sh" />
+    </Row>
+
+    <!-- Row 4 (4×25%=100%): 🌐 、 引号 ↵ -->
+    <Row>
+        <Key android:codes="-101"  android:keyLabel="🌐"   android:keyWidth="25%p" />
+        <Key android:codes="12289" android:keyLabel="、"   android:keyWidth="25%p" />
+        <Key android:codes="10010" android:keyLabel="&#x201C;&#x201D;" android:keyWidth="25%p" />
+        <Key android:codes="10"    android:keyLabel="↵"   android:keyWidth="25%p" />
+    </Row>
+</Keyboard>

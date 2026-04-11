@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "configVersion": "2026.04.11-v1",
+  "updatedAt": "2026-04-11T00:00:00Z",
+  "author": "copilot",
+  "changelog": "Compact generation with stretch cap",
+  "generation": {
+    "mode": "compact",
+    "maxStretchRatio": 3.0,
+    "maxManhattanDistance": 1,
+    "disallowCrossGroupMove": true,
+    "longKeyRules": {
+      "lockedYunmuIds": ["iang", "iong", "uang"],
+      "maxShiftInRow": 1
+    },
+    "emptySlotPolicy": "keep_if_overstretch"
+  }
+}

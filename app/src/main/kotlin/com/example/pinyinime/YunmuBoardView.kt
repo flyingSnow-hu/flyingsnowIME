@@ -1,0 +1,177 @@
+package com.example.pinyinime
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
+import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.View
+
+/**
+ * Custom keyboard view that renders a yunmu (final) layer from a [ShengmuLayout].
+ *
+ * Keys are laid out row-by-row. Within each row, key widths are proportional to
+ * their [YunmuKey.width] values, spanning the full view width. A delete key is
+ * appended as an extra full-width row at the bottom.
+ */
+class YunmuBoardView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyle: Int = 0
+) : View(context, attrs, defStyle) {
+
+    interface Listener {
+        fun onYunmuSelected(yunmuId: String)
+        fun onDeletePressed()
+    }
+
+    var listener: Listener? = null
+
+    private var layout: ShengmuLayout? = null
+    private val rowGroups = mutableListOf<List<YunmuKey>>()
+
+    // Layout constants (px, computed lazily from density)
+    private val density get() = resources.displayMetrics.density
+    private val keyH get() = KEY_H_DP * density
+    private val padH get() = PAD_H_DP * density
+    private val padV get() = PAD_V_DP * density
+    private val corner get() = CORNER_DP * density
+
+    // Computed: (key or null for delete) → bounding rect
+    private data class KeyEntry(val yunmuId: String?, val rect: RectF)  // null = delete
+
+    private val keyEntries = mutableListOf<KeyEntry>()
+    private var pressedIndex = -1
+
+    // Paints
+    private val fillNormal = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#FFF0F0F0"); style = Paint.Style.FILL
+    }
+    private val fillPressed = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#FFD0D0D0"); style = Paint.Style.FILL
+    }
+    private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#FFE0E0E0"); style = Paint.Style.STROKE; strokeWidth = 1f
+    }
+    private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.BLACK; textSize = 18f; textAlign = Paint.Align.CENTER
+    }
+    private val deleteTextSize get() = 20f * density
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        labelPaint.textSize = 18f * density
+        stroke.strokeWidth = 1f * density
+    }
+
+    fun setLayout(sl: ShengmuLayout) {
+        layout = sl
+        val maxRow = sl.keys.maxOfOrNull { it.row } ?: 0
+        rowGroups.clear()
+        for (r in 1..maxRow) {
+            val row = sl.keys.filter { it.row == r }.sortedBy { it.col }
+            if (row.isNotEmpty()) rowGroups.add(row)
+        }
+        if (width > 0) computeRects()
+        requestLayout()
+        invalidate()
+    }
+
+    private fun computeRects() {
+        keyEntries.clear()
+        val w = width.toFloat()
+        if (w == 0f || rowGroups.isEmpty()) return
+
+        for ((ri, row) in rowGroups.withIndex()) {
+            val totalWeight = row.sumOf { it.width }.toFloat()
+            val top = ri * (keyH + padV)
+            var curX = 0f
+            for (key in row) {
+                val kw = (key.width.toFloat() / totalWeight) * w
+                keyEntries.add(
+                    KeyEntry(
+                        yunmuId = key.yunmuId,
+                        rect = RectF(
+                            curX + padH / 2,
+                            top + padV / 2,
+                            curX + kw - padH / 2,
+                            top + keyH - padV / 2
+                        )
+                    )
+                )
+                curX += kw
+            }
+        }
+
+        // Delete row
+        val deleteTop = rowGroups.size * (keyH + padV)
+        keyEntries.add(
+            KeyEntry(
+                yunmuId = null,
+                rect = RectF(padH / 2, deleteTop + padV / 2, w - padH / 2, deleteTop + keyH - padV / 2)
+            )
+        )
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        computeRects()
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val numRows = (rowGroups.size + 1).coerceAtLeast(1)
+        val h = (numRows * (keyH + padV) + padV).toInt()
+        setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), h)
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        labelPaint.textSize = 18f * density
+        for ((idx, entry) in keyEntries.withIndex()) {
+            val fill = if (idx == pressedIndex) fillPressed else fillNormal
+            canvas.drawRoundRect(entry.rect, corner, corner, fill)
+            canvas.drawRoundRect(entry.rect, corner, corner, stroke)
+            val label = entry.yunmuId ?: "\u232B"  // ⌫
+            val textSize = if (entry.yunmuId == null) deleteTextSize else 18f * density
+            labelPaint.textSize = textSize
+            val textY = entry.rect.centerY() + textSize * 0.35f
+            canvas.drawText(label, entry.rect.centerX(), textY, labelPaint)
+        }
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                pressedIndex = indexAt(event.x, event.y)
+                invalidate()
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val idx = indexAt(event.x, event.y)
+                if (idx != pressedIndex) { pressedIndex = idx; invalidate() }
+            }
+            MotionEvent.ACTION_UP -> {
+                val idx = indexAt(event.x, event.y)
+                pressedIndex = -1
+                invalidate()
+                if (idx >= 0) {
+                    val entry = keyEntries[idx]
+                    if (entry.yunmuId == null) listener?.onDeletePressed()
+                    else listener?.onYunmuSelected(entry.yunmuId)
+                }
+            }
+            MotionEvent.ACTION_CANCEL -> { pressedIndex = -1; invalidate() }
+        }
+        return true
+    }
+
+    private fun indexAt(x: Float, y: Float): Int =
+        keyEntries.indexOfFirst { it.rect.contains(x, y) }
+
+    companion object {
+        private const val KEY_H_DP = 52f
+        private const val PAD_H_DP = 4f
+        private const val PAD_V_DP = 4f
+        private const val CORNER_DP = 6f
+    }
+}
