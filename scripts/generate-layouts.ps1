@@ -31,6 +31,7 @@ foreach ($s in $slots) {
 
 $maxStretch = [double]$rules.generation.maxStretchRatio
 $mode = [string]$rules.generation.mode
+$hiddenStandaloneDisplayYunmu = @("i", "u", "v")
 $locked = @{}
 foreach ($y in @($rules.generation.longKeyRules.lockedYunmuIds)) { $locked[[string]$y] = $true }
 
@@ -155,6 +156,10 @@ foreach ($entry in @($map.shengmuMap)) {
         $stretch = if ($rowUsedWidth -gt 0) { [double]$rowOriginalWidth / [double]$rowUsedWidth } else { 1.0 }
 
         foreach ($p in $placed) {
+            $displayYunmu = Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId $p.yunmuId
+            if ($hiddenStandaloneDisplayYunmu -contains $displayYunmu) {
+                continue
+            }
             $finalWidth = [double]$p.baseWidthWeight * $stretch
             $cap = [double]$p.baseWidthWeight * $maxStretch
             if ($finalWidth -gt $cap) { $finalWidth = $cap }
@@ -196,7 +201,7 @@ foreach ($entry in @($map.shengmuMap)) {
             }
 
             $keys += [pscustomobject]@{
-                yunmuId = (Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId $p.yunmuId)
+                yunmuId = $displayYunmu
                 rowIndex = [int]$p.rowIndex
                 columnIndex = [int]$p.targetCol
                 groupId = [string]$p.groupId

@@ -1,9 +1,9 @@
 ﻿{
-    "timestamp":  "2026-04-12T02:11:03.7450968+08:00",
+    "timestamp":  "2026-04-12T04:41:26.8986134+08:00",
     "passed":  true,
     "stats":  {
                   "layoutCount":  23,
-                  "keyCount":  417,
+                  "keyCount":  376,
                   "maxObservedWidth":  4.35,
                   "overrideCount":  0
               },

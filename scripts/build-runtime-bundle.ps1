@@ -38,6 +38,8 @@ $override = Read-JsonFile (Join-Path $ConfigDir "manual_layout_override.json")
 $norm = Read-JsonFile (Join-Path $ConfigDir "normalization_rules.json")
 $layouts = Read-JsonFile (Join-Path $GeneratedDir "shengmu_layouts.json")
 
+$hiddenStandaloneDisplayYunmu = @("i", "u", "v")
+
 $slotIndex = @{}
 foreach ($s in @($master.masterLayout.slots)) {
     $slotIndex[[string]$s.yunmuId] = [pscustomobject]@{
@@ -61,6 +63,9 @@ foreach ($l in @($layouts.shengmuLayouts)) {
     $keys = @()
     foreach ($k in @($l.keys)) {
         $displayYunmu = Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId ([string]$k.yunmuId)
+        if ($hiddenStandaloneDisplayYunmu -contains $displayYunmu) {
+            continue
+        }
         $keys += [pscustomobject]@{
             yunmuId = $displayYunmu
             row = [int]$k.rowIndex
@@ -74,7 +79,12 @@ foreach ($l in @($layouts.shengmuLayouts)) {
     $runtimeLayouts += [pscustomobject]@{
         shengmuId = $sid
         validYunmuIds = if ($shengmuIndex.ContainsKey($sid)) {
-            @($shengmuIndex[$sid] | ForEach-Object { Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId ([string]$_) } | Select-Object -Unique)
+            @(
+                $shengmuIndex[$sid] |
+                ForEach-Object { Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId ([string]$_) } |
+                Where-Object { $hiddenStandaloneDisplayYunmu -notcontains $_ } |
+                Select-Object -Unique
+            )
         } else { @() }
         keys = @($keys | Sort-Object row, col, yunmuId)
     }
