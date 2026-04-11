@@ -153,18 +153,38 @@ class PinyinImeService : InputMethodService(),
     private fun flushBufferedTextBeforeDirectInput(ic: android.view.inputmethod.InputConnection) {
         val buf = stateMachine.composingText
         val pending = stateMachine.pendingSyllables
+        val guessed = if (pending.isNotEmpty()) resolvePendingSyllablesToTopCandidates(pending) else ""
         if (buf.isNotEmpty()) {
             ic.commitText(buf, 1)
         }
-        if (pending.isNotEmpty()) {
-            // Fallback behavior: commit unresolved syllables as raw letters.
-            ic.commitText(pending.joinToString(""), 1)
+        if (guessed.isNotEmpty()) {
+            ic.commitText(guessed, 1)
         }
-        if (buf.isNotEmpty() || pending.isNotEmpty()) {
+        if (buf.isNotEmpty() || guessed.isNotEmpty()) {
             stateMachine.clearComposing()
             stateMachine.reset()
             showShengmuLayer()
         }
+    }
+
+    private fun resolvePendingSyllablesToTopCandidates(syllables: List<String>): String {
+        val remaining = syllables.toMutableList()
+        val out = StringBuilder()
+
+        while (remaining.isNotEmpty()) {
+            val top = DictQueryEngine.queryAll(this, remaining).firstOrNull()
+            if (top != null) {
+                out.append(top.word)
+                val consume = top.syllablesConsumed.coerceIn(1, remaining.size)
+                repeat(consume) { remaining.removeAt(0) }
+                continue
+            }
+
+            // Last-resort fallback: unresolved syllable as plain letters.
+            out.append(remaining.removeAt(0))
+        }
+
+        return out.toString()
     }
 
     // ── Yunmu layer (YunmuBoardView.Listener callbacks) ────────────────────
@@ -188,7 +208,7 @@ class PinyinImeService : InputMethodService(),
         val remaining = stateMachine.pendingSyllables
         if (remaining.isNotEmpty()) {
             val candidates = DictQueryEngine.queryAll(this, remaining)
-            candidateBar.showCandidates(remaining.last(), candidates)
+            candidateBar.showCandidates(remaining.first(), candidates)
             showCandidateLayer()
         } else {
             showShengmuLayer()
@@ -205,7 +225,7 @@ class PinyinImeService : InputMethodService(),
         val remaining = stateMachine.pendingSyllables
         if (remaining.isNotEmpty()) {
             val candidates = DictQueryEngine.queryAll(this, remaining)
-            candidateBar.showCandidates(remaining.last(), candidates)
+            candidateBar.showCandidates(remaining.first(), candidates)
             showCandidateLayer()
         } else {
             showShengmuLayer()
