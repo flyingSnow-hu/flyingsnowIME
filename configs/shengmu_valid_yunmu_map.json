@@ -26,7 +26,7 @@
     { "shengmuId": "z", "validYunmuIds": ["a","ai","an","ang","ao","e","ei","en","eng","i","ong","ou","u","ua","uai","uan","uang","ui","un","uo"] },
     { "shengmuId": "c", "validYunmuIds": ["a","ai","an","ang","ao","e","en","eng","i","ong","ou","u","ua","uan","ui","un","uo"] },
     { "shengmuId": "s", "validYunmuIds": ["a","ai","an","ang","ao","e","en","eng","i","ong","ou","u","ua","uan","ui","un","uo"] },
-    { "shengmuId": "y", "validYunmuIds": ["a","an","ang","ao","e","i","ian","iang","iao","ie","in","ing","iong","iu","o","ong","ou","ü","üe","üan","ün"] },
-    { "shengmuId": "w", "validYunmuIds": ["a","ai","an","ang","ei","en","eng","o","u","ua","uai","uan","uang","ui","un","uo"] }
+    { "shengmuId": "y", "validYunmuIds": ["a","an","ang","ao","e","i","in","ing","o","ong","ou","ü","üe","üan","ün"] },
+    { "shengmuId": "w", "validYunmuIds": ["a","ai","an","ang","ei","en","eng","o","u","uang","ui","un","uo"] }
   ]
 }
