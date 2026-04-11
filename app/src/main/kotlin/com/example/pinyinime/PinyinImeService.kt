@@ -22,6 +22,10 @@ class PinyinImeService : InputMethodService(),
     // Maps key code → shengmuId for all 23 shengmu
     private val codeToShengmu: Map<Int, String> = buildMap {
         "bpmfdtnlgkhjqxrzcsyw".forEach { ch -> put(ch.code, ch.toString()) }
+        // Zero-shengmu entry points: a/e/o keys trigger their own yunmu board
+        put(97,  "a")
+        put(101, "e")
+        put(111, "o")
         put(10001, "zh")
         put(10002, "ch")
         put(10003, "sh")
