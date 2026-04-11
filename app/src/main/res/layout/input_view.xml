@@ -15,6 +15,7 @@
         android:id="@+id/keyboard_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#FFE8E8E8"
         android:keyBackground="@drawable/ime_key_bg"
         android:keyTextColor="@android:color/black"
         android:keyTextSize="18sp"

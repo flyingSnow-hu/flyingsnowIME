@@ -138,7 +138,7 @@ class PinyinImeService : InputMethodService(),
             }
             primaryCode == 10010 -> {
                 flushBufferedTextBeforeDirectInput(ic)
-                ic.commitText("“”", 1)
+                commitSmartSymbol("“")
             }
             primaryCode == 32 -> {
                 val commitText = buildAutoCommitText()
@@ -329,6 +329,26 @@ class PinyinImeService : InputMethodService(),
         symbolGridAdapter = null
     }
 
+    private fun commitSmartSymbol(symbol: String) {
+        val ic = currentInputConnection ?: return
+        val pairMap = mapOf(
+            "(" to ")", "（" to "）",
+            "[" to "]", "【" to "】",
+            "{" to "}", "《" to "》",
+            "〈" to "〉", "「" to "」",
+            "『" to "』", "〔" to "〕",
+            "“" to "”", "‘" to "’"
+        )
+        val right = pairMap[symbol]
+        if (right != null) {
+            ic.commitText(symbol + right, 1)
+            ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_LEFT))
+            ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_LEFT))
+        } else {
+            ic.commitText(symbol, 1)
+        }
+    }
+
     private fun showSymbolPopup() {
         if (symbolPopup?.isShowing == true) {
             dismissSymbolPopup()
@@ -371,7 +391,7 @@ class PinyinImeService : InputMethodService(),
         grid.adapter = adapter
         grid.setOnItemClickListener { _, _, position, _ ->
             val s = adapter.getItem(position) ?: return@setOnItemClickListener
-            currentInputConnection?.commitText(s, 1)
+            commitSmartSymbol(s)
         }
         root.addView(grid, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
@@ -393,8 +413,9 @@ class PinyinImeService : InputMethodService(),
         symbolCategories.forEachIndexed { idx, (label, _) ->
             val tab = Button(this).apply {
                 text = label
-                textSize = 13f
-                setPadding(16, 0, 16, 0)
+                textSize = 11f
+                isAllCaps = false
+                setPadding(10, 0, 10, 0)
                 setOnClickListener { renderCategory(idx) }
             }
             tabs += tab
@@ -406,7 +427,8 @@ class PinyinImeService : InputMethodService(),
 
         val closeBtn = Button(this).apply {
             text = "关闭"
-            textSize = 13f
+            textSize = 11f
+            isAllCaps = false
             setOnClickListener { dismissSymbolPopup() }
         }
         tabRow.addView(closeBtn, LinearLayout.LayoutParams(
