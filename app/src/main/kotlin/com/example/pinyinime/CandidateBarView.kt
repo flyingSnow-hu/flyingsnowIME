@@ -14,6 +14,7 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
+import com.example.pinyinime.R
 
 /**
  * A horizontal scrollable bar that shows pinyin candidates.
@@ -71,7 +72,7 @@ class CandidateBarView @JvmOverloads constructor(
         gravity = Gravity.CENTER_VERTICAL
         addView(scroller)
         addView(fixedActions)
-        setBackgroundColor(Color.parseColor("#FFD0D0D0"))
+        setBackgroundColor(Color.parseColor("#FFE8E8E8"))
     }
 
     fun showCandidates(pinyin: String, candidates: List<Candidate>) {
@@ -97,12 +98,12 @@ class CandidateBarView @JvmOverloads constructor(
 
         // Fixed-right action buttons: never pushed out by candidates.
         fixedActions.addView(makeDivider())
-        fixedActions.addView(makeChip("×", color = Color.parseColor("#FF888888")) {
+        fixedActions.addView(makeChip("×") {
             listener?.onCandidateCancelled()
         })
 
         fixedActions.addView(makeDivider())
-        fixedActions.addView(makeChip("▼", color = Color.parseColor("#FF555555")) {
+        fixedActions.addView(makeChip("▼") {
             listener?.onMoreCandidatesRequested()
         })
 
@@ -153,18 +154,22 @@ class CandidateBarView @JvmOverloads constructor(
         color: Int = Color.BLACK,
         onClick: () -> Unit
     ): TextView {
-        val pad = (12 * density).toInt()
+        val pad = (10 * density).toInt()
         return TextView(context).apply {
             text = label
             setTextColor(color)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             if (italic) setTypeface(typeface, Typeface.ITALIC)
             gravity = Gravity.CENTER
+            setBackgroundResource(R.drawable.ime_key_bg)
             setPadding(pad, 0, pad, 0)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.MATCH_PARENT
-            )
+                (40 * density).toInt()
+            ).apply {
+                val m = (4 * density).toInt()
+                setMargins((2 * density).toInt(), m, (2 * density).toInt(), m)
+            }
             isClickable = true
             isFocusable = true
             setOnClickListener { onClick() }
@@ -174,7 +179,7 @@ class CandidateBarView @JvmOverloads constructor(
     private fun makeDivider(): View {
         val w = (1 * density).toInt().coerceAtLeast(1)
         return View(context).apply {
-            setBackgroundColor(Color.parseColor("#FFBBBBBB"))
+            setBackgroundColor(Color.parseColor("#FFDADADA"))
             layoutParams = LinearLayout.LayoutParams(w, LinearLayout.LayoutParams.MATCH_PARENT).apply {
                 val m = (4 * density).toInt()
                 setMargins(0, m, 0, m)
