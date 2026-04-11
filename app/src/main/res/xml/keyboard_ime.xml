@@ -55,7 +55,7 @@
         <Key android:codes="98"    android:keyLabel="b" />
         <Key android:codes="110"   android:keyLabel="n" />
         <Key android:codes="109"   android:keyLabel="m" />
-        <Key android:codes="-5" android:keyIcon="@android:drawable/ic_input_delete" />
+        <Key android:codes="-5" android:keyLabel="⌫" />
     </Row>
 
     <!-- Row 4: 中 符 空格 ， 。 ↵ -->
