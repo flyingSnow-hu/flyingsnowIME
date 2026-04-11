@@ -37,6 +37,21 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
         }
     }
 
+    /**
+     * Result of a delete action.
+     * [Handled] — state machine consumed the event; update composing text in IC.
+     * [PassThrough] — caller should delete a character from the text field directly.
+     */
+    sealed class DeleteAction {
+        data class Handled(val composing: String) : DeleteAction()
+        object PassThrough : DeleteAction()
+    }
+
+    // Accumulates characters that have been selected but not yet committed to the app.
+    // Shown as composing/preedit text in the connected text field.
+    private val composingBuffer = StringBuilder()
+    val composingText: String get() = composingBuffer.toString()
+
     var state: ImeState = ImeState.IDLE
         private set
 
@@ -68,13 +83,35 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
     }
 
     /**
-     * Called when DELETE is pressed.
-     * Returns true if the state machine consumed the event (caller should NOT delete a character).
+     * Appends [word] to the composing buffer and resets the active syllable state.
+     * Call this instead of committing directly to the InputConnection.
      */
-    fun onDelete(): Boolean {
-        return when (state) {
-            ImeState.YUNMU, ImeState.CANDIDATE -> { reset(); true }
-            ImeState.IDLE -> false
+    fun appendToComposing(word: String) {
+        composingBuffer.append(word)
+        reset()
+    }
+
+    /** Returns and clears the composing buffer (call after committing to IC). */
+    fun clearComposing() {
+        composingBuffer.clear()
+    }
+
+    /**
+     * Called when DELETE is pressed.
+     * Priority: YUNMU/CANDIDATE state → reset; buffer non-empty → remove last char;
+     * otherwise pass through to caller.
+     */
+    fun onDelete(): DeleteAction {
+        return when {
+            state == ImeState.YUNMU || state == ImeState.CANDIDATE -> {
+                reset()
+                DeleteAction.Handled(composingBuffer.toString())
+            }
+            composingBuffer.isNotEmpty() -> {
+                composingBuffer.deleteCharAt(composingBuffer.length - 1)
+                DeleteAction.Handled(composingBuffer.toString())
+            }
+            else -> DeleteAction.PassThrough
         }
     }
 

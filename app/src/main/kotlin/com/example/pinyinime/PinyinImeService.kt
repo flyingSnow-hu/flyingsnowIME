@@ -62,7 +62,15 @@ class PinyinImeService : InputMethodService(),
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
-        if (::stateMachine.isInitialized) stateMachine.reset()
+        if (::stateMachine.isInitialized) {
+            // Commit any accumulated composing text before resetting for the new field.
+            val pending = stateMachine.composingText
+            if (pending.isNotEmpty()) {
+                currentInputConnection?.commitText(pending, 1)
+                stateMachine.clearComposing()
+            }
+            stateMachine.reset()
+        }
         if (::keyboardView.isInitialized && ::yunmuBoard.isInitialized && ::candidateBar.isInitialized) {
             showShengmuLayer()
         }
@@ -75,17 +83,36 @@ class PinyinImeService : InputMethodService(),
 
         when {
             primaryCode == Keyboard.KEYCODE_DELETE -> {
-                if (!stateMachine.onDelete()) {
+                val action = stateMachine.onDelete()
+                if (action is ChineseInputStateMachine.DeleteAction.PassThrough) {
                     ic.deleteSurroundingText(1, 0)
                 } else {
+                    val composing = (action as ChineseInputStateMachine.DeleteAction.Handled).composing
+                    if (composing.isEmpty()) ic.finishComposingText()
+                    else ic.setComposingText(composing, 1)
                     showShengmuLayer()
                 }
             }
             primaryCode == -101 -> switchToNextInputMethod(false)
             primaryCode == 10010 -> ic.commitText("“”", 1)
-            primaryCode == 32 -> ic.commitText(" ", 1)
-            primaryCode == 10 || primaryCode == Keyboard.KEYCODE_DONE ->
+            primaryCode == 32 -> {
+                val buf = stateMachine.composingText
+                if (buf.isNotEmpty()) {
+                    ic.commitText(buf, 1)
+                    stateMachine.clearComposing()
+                } else {
+                    ic.commitText(" ", 1)
+                }
+            }
+            primaryCode == 10 || primaryCode == Keyboard.KEYCODE_DONE -> {
+                val buf = stateMachine.composingText
+                if (buf.isNotEmpty()) {
+                    ic.commitText(buf, 1)
+                    stateMachine.clearComposing()
+                }
                 ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+                ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
+            }
             codeToShengmu.containsKey(primaryCode) -> {
                 val shengmuId = codeToShengmu[primaryCode]!!
                 val layout = stateMachine.onShengmuSelected(shengmuId)
@@ -111,15 +138,22 @@ class PinyinImeService : InputMethodService(),
     }
 
     override fun onDeletePressed() {
-        stateMachine.onDelete()
+        val action = stateMachine.onDelete()
+        val ic = currentInputConnection
+        if (action is ChineseInputStateMachine.DeleteAction.Handled) {
+            if (action.composing.isEmpty()) ic?.finishComposingText()
+            else ic?.setComposingText(action.composing, 1)
+        }
         showShengmuLayer()
     }
 
     // ── Candidate layer (CandidateBarView.Listener callbacks) ──────────────
 
     override fun onCandidateSelected(word: String) {
-        currentInputConnection?.commitText(word, 1)
-        stateMachine.reset()
+        val ic = currentInputConnection ?: return
+        stateMachine.appendToComposing(word)
+        val composing = stateMachine.composingText
+        ic.setComposingText(composing, 1)
         showShengmuLayer()
     }
 
