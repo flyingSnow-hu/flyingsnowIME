@@ -100,8 +100,14 @@ class PinyinImeService : InputMethodService(),
                     }
                 }
             }
-            primaryCode == -101 -> switchToNextInputMethod(false)
-            primaryCode == 10010 -> ic.commitText("“”", 1)
+            primaryCode == -101 -> {
+                flushBufferedTextBeforeDirectInput(ic)
+                switchToNextInputMethod(false)
+            }
+            primaryCode == 10010 -> {
+                flushBufferedTextBeforeDirectInput(ic)
+                ic.commitText("“”", 1)
+            }
             primaryCode == 32 -> {
                 val buf = stateMachine.composingText
                 if (buf.isNotEmpty()) {
@@ -133,10 +139,31 @@ class PinyinImeService : InputMethodService(),
                     showYunmuLayer()
                 } else {
                     // Shengmu not in bundle — pass through
+                    flushBufferedTextBeforeDirectInput(ic)
                     ic.commitText(primaryCode.toChar().toString(), 1)
                 }
             }
-            else -> ic.commitText(primaryCode.toChar().toString(), 1)
+            else -> {
+                flushBufferedTextBeforeDirectInput(ic)
+                ic.commitText(primaryCode.toChar().toString(), 1)
+            }
+        }
+    }
+
+    private fun flushBufferedTextBeforeDirectInput(ic: android.view.inputmethod.InputConnection) {
+        val buf = stateMachine.composingText
+        val pending = stateMachine.pendingSyllables
+        if (buf.isNotEmpty()) {
+            ic.commitText(buf, 1)
+        }
+        if (pending.isNotEmpty()) {
+            // Fallback behavior: commit unresolved syllables as raw letters.
+            ic.commitText(pending.joinToString(""), 1)
+        }
+        if (buf.isNotEmpty() || pending.isNotEmpty()) {
+            stateMachine.clearComposing()
+            stateMachine.reset()
+            showShengmuLayer()
         }
     }
 
