@@ -34,24 +34,29 @@ object DictQueryEngine {
         if (pinyin.isBlank()) return emptyList()
         val db = DictDBHelper.getDB(context)
         val results = mutableListOf<Candidate>()
+        val seen = mutableSetOf<String>()
+        val forms = expandPinyinForms(pinyin)
 
-        val cursor = db.query(
-            "dict",
-            arrayOf("word", "freq"),
-            "pinyin = ?",
-            arrayOf(pinyin),
-            null,
-            null,
-            "freq ASC, word ASC",
-            limit?.toString()
-        )
+        val placeholders = forms.joinToString(",") { "?" }
+        val sql = buildString {
+            append("SELECT word, freq FROM dict WHERE pinyin IN (")
+            append(placeholders)
+            append(") ORDER BY freq ASC, word ASC")
+            if (limit != null) {
+                append(" LIMIT ")
+                append(limit)
+            }
+        }
+        val cursor = db.rawQuery(sql, forms.toTypedArray())
         cursor.use {
             val wordCol = it.getColumnIndexOrThrow("word")
             val freqCol = it.getColumnIndexOrThrow("freq")
             while (it.moveToNext()) {
+                val word = it.getString(wordCol)
+                if (!seen.add(word)) continue
                 results.add(
                     Candidate(
-                        word = it.getString(wordCol),
+                        word = word,
                         freq = it.getInt(freqCol),
                         syllablesConsumed = 1,
                         sourcePinyin = pinyin
@@ -60,7 +65,7 @@ object DictQueryEngine {
             }
         }
 
-        val userStats = UserFrequencyStore.loadStats(context, listOf(pinyin))
+        val userStats = UserFrequencyStore.loadStats(context, forms)
         return sortCandidates(results, userStats)
     }
 
@@ -74,15 +79,12 @@ object DictQueryEngine {
         val pinyinScopes = mutableSetOf<String>()
         for (len in minOf(syllables.size, 4) downTo 2) {
             val pinyin = syllables.take(len).joinToString(" ")
-            pinyinScopes += pinyin
-            val cursor = db.query(
-                "dict",
-                arrayOf("word", "freq"),
-                "pinyin = ?",
-                arrayOf(pinyin),
-                null, null,
-                "freq ASC, word ASC",
-                null
+            val forms = expandPinyinForms(pinyin)
+            pinyinScopes += forms
+            val placeholders = forms.joinToString(",") { "?" }
+            val cursor = db.rawQuery(
+                "SELECT word, freq FROM dict WHERE pinyin IN ($placeholders) ORDER BY freq ASC, word ASC",
+                forms.toTypedArray()
             )
             cursor.use {
                 val wordCol = it.getColumnIndexOrThrow("word")
@@ -113,6 +115,12 @@ object DictQueryEngine {
         val userStats = UserFrequencyStore.loadStats(context, pinyinScopes)
         val sorted = sortCandidates(combined, userStats)
         return if (maxCandidates == null) sorted else sorted.take(maxCandidates)
+    }
+
+    private fun expandPinyinForms(pinyin: String): List<String> {
+        val forms = linkedSetOf(pinyin)
+        if (pinyin.contains('ü')) forms += pinyin.replace("ü", "v")
+        return forms.toList()
     }
 
     private fun sortCandidates(
