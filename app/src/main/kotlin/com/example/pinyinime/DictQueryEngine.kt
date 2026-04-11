@@ -5,7 +5,7 @@ import android.content.Context
 data class Candidate(val word: String, val freq: Int, val syllablesConsumed: Int = 1)
 
 object DictQueryEngine {
-    private const val MAX_BAR_CANDIDATES = 20
+    private const val MAX_BAR_CANDIDATES = 6
     private const val SINGLE_SYLLABLE_LIMIT = 400
 
     /**
