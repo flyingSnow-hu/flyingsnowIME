@@ -4,9 +4,17 @@ import android.inputmethodservice.InputMethodService
 import android.inputmethodservice.Keyboard
 import android.inputmethodservice.KeyboardView
 import android.util.Log
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.GridView
+import android.widget.HorizontalScrollView
+import android.widget.LinearLayout
+import android.widget.PopupWindow
+import android.widget.TextView
 
 class PinyinImeService : InputMethodService(),
     KeyboardView.OnKeyboardActionListener,
@@ -22,6 +30,15 @@ class PinyinImeService : InputMethodService(),
     private val tag = "PinyinImeService"
     private var inputMode: InputMode = InputMode.ZH
     private val alphaBuffer = StringBuilder()
+    private var symbolPopup: PopupWindow? = null
+    private var symbolGridAdapter: ArrayAdapter<String>? = null
+    private val symbolCategories: List<Pair<String, List<String>>> = listOf(
+        "标点符号" to listOf("！", "？", "：", "；", "（", "）", "【", "】", "《", "》", "“", "”", "‘", "’", "—", "…", "·", "～", "、", "\\", "|", "@", "#", "$", "%", "&", "*", "^", "`", "~"),
+        "希腊字母" to listOf("α", "β", "γ", "δ", "ε", "ζ", "η", "θ", "ι", "κ", "λ", "μ", "ν", "ξ", "ο", "π", "ρ", "σ", "τ", "υ", "φ", "χ", "ψ", "ω", "Α", "Β", "Γ", "Δ", "Θ", "Λ", "Ξ", "Π", "Σ", "Φ", "Ψ", "Ω"),
+        "拼音符号" to listOf("ā", "á", "ǎ", "à", "ē", "é", "ě", "è", "ī", "í", "ǐ", "ì", "ō", "ó", "ǒ", "ò", "ū", "ú", "ǔ", "ù", "ǖ", "ǘ", "ǚ", "ǜ", "ü", "Ā", "Á", "Ǎ", "À", "Ē", "É", "Ě", "È", "Ī", "Í", "Ǐ", "Ì", "Ō", "Ó", "Ǒ", "Ò", "Ū", "Ú", "Ǔ", "Ù", "Ǖ", "Ǘ", "Ǚ", "Ǜ", "Ü"),
+        "音标符号" to listOf("ə", "ɚ", "ɜ", "ɪ", "ʊ", "æ", "ɑ", "ʌ", "ɔ", "ɒ", "ŋ", "θ", "ð", "ʃ", "ʒ", "tʃ", "dʒ", "ɡ", "ɹ", "j", "w", "ː", "ˈ", "ˌ", "aɪ", "eɪ", "ɔɪ", "aʊ", "oʊ", "ɪə", "eə", "ʊə"),
+        "数学符号" to listOf("+", "-", "×", "÷", "=", "≠", "≈", "<", ">", "≤", "≥", "±", "∓", "∞", "√", "∑", "∏", "∫", "∂", "∇", "∈", "∉", "⊂", "⊃", "∪", "∩", "∧", "∨", "¬", "⇒", "⇔", "∴", "∵", "°", "π")
+    )
 
     // Maps key code → shengmuId for all 23 shengmu
     private val codeToShengmu: Map<Int, String> = buildMap {
@@ -66,6 +83,7 @@ class PinyinImeService : InputMethodService(),
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
+        dismissSymbolPopup()
         alphaBuffer.clear()
         if (::stateMachine.isInitialized) {
             // Commit any accumulated composing text before resetting for the new field.
@@ -115,6 +133,9 @@ class PinyinImeService : InputMethodService(),
                 flushBufferedTextBeforeDirectInput(ic)
                 cycleInputMode()
             }
+            primaryCode == 10020 -> {
+                showSymbolPopup()
+            }
             primaryCode == 10010 -> {
                 flushBufferedTextBeforeDirectInput(ic)
                 ic.commitText("“”", 1)
@@ -160,6 +181,7 @@ class PinyinImeService : InputMethodService(),
     }
 
     private fun cycleInputMode() {
+        dismissSymbolPopup()
         inputMode = when (inputMode) {
             InputMode.ZH -> InputMode.EN
             InputMode.EN -> InputMode.JA
@@ -299,6 +321,107 @@ class PinyinImeService : InputMethodService(),
         }
 
         return out.toString()
+    }
+
+    private fun dismissSymbolPopup() {
+        symbolPopup?.dismiss()
+        symbolPopup = null
+        symbolGridAdapter = null
+    }
+
+    private fun showSymbolPopup() {
+        if (symbolPopup?.isShowing == true) {
+            dismissSymbolPopup()
+            return
+        }
+        if (!::keyboardView.isInitialized) return
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(0xFFF7F7F7.toInt())
+        }
+
+        val tabRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setBackgroundColor(0xFFE7E7E7.toInt())
+        }
+        val tabScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(tabRow)
+        }
+        root.addView(tabScroll, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            (44 * resources.displayMetrics.density).toInt()
+        ))
+
+        val grid = GridView(this).apply {
+            numColumns = 8
+            horizontalSpacing = (6 * resources.displayMetrics.density).toInt()
+            verticalSpacing = (8 * resources.displayMetrics.density).toInt()
+            stretchMode = GridView.STRETCH_COLUMN_WIDTH
+            setPadding(
+                (8 * resources.displayMetrics.density).toInt(),
+                (8 * resources.displayMetrics.density).toInt(),
+                (8 * resources.displayMetrics.density).toInt(),
+                (8 * resources.displayMetrics.density).toInt()
+            )
+        }
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, mutableListOf<String>())
+        symbolGridAdapter = adapter
+        grid.adapter = adapter
+        grid.setOnItemClickListener { _, _, position, _ ->
+            val s = adapter.getItem(position) ?: return@setOnItemClickListener
+            currentInputConnection?.commitText(s, 1)
+        }
+        root.addView(grid, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            0,
+            1f
+        ))
+
+        val tabs = mutableListOf<TextView>()
+        fun renderCategory(index: Int) {
+            val (_, symbols) = symbolCategories[index]
+            adapter.clear()
+            adapter.addAll(symbols)
+            adapter.notifyDataSetChanged()
+            tabs.forEachIndexed { i, tv ->
+                tv.setBackgroundColor(if (i == index) 0xFFD7D7D7.toInt() else 0x00000000)
+            }
+        }
+
+        symbolCategories.forEachIndexed { idx, (label, _) ->
+            val tab = Button(this).apply {
+                text = label
+                textSize = 13f
+                setPadding(16, 0, 16, 0)
+                setOnClickListener { renderCategory(idx) }
+            }
+            tabs += tab
+            tabRow.addView(tab, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.MATCH_PARENT
+            ))
+        }
+
+        val closeBtn = Button(this).apply {
+            text = "关闭"
+            textSize = 13f
+            setOnClickListener { dismissSymbolPopup() }
+        }
+        tabRow.addView(closeBtn, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.MATCH_PARENT
+        ))
+
+        renderCategory(0)
+
+        val popupHeight = keyboardView.height.coerceAtLeast((240 * resources.displayMetrics.density).toInt())
+        symbolPopup = PopupWindow(root, keyboardView.width, popupHeight, false).apply {
+            isOutsideTouchable = true
+            elevation = 10f * resources.displayMetrics.density
+            showAtLocation(keyboardView, Gravity.BOTTOM, 0, 0)
+        }
     }
 
     // ── Yunmu layer (YunmuBoardView.Listener callbacks) ────────────────────
