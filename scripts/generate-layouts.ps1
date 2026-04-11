@@ -76,15 +76,14 @@ function Convert-ToDisplayYunmu {
         [string]$ShengmuId,
         [string]$YunmuId
     )
+    $u_uml   = [string][char]0x00FC
     $sidNorm = [string]$ShengmuId
     $yunmuNorm = ([string]$YunmuId).Normalize([Text.NormalizationForm]::FormC)
     if (($sidNorm -eq "y") -or ($sidNorm -eq "j") -or ($sidNorm -eq "q") -or ($sidNorm -eq "x")) {
-        switch ($yunmuNorm) {
-            "ü" { return "u" }
-            "üe" { return "ue" }
-            "üan" { return "uan" }
-            "ün" { return "un" }
-        }
+        if ($yunmuNorm -eq $u_uml)              { return "u" }
+        if ($yunmuNorm -eq ($u_uml + "e"))      { return "ue" }
+        if ($yunmuNorm -eq ($u_uml + "an"))     { return "uan" }
+        if ($yunmuNorm -eq ($u_uml + "n"))      { return "un" }
     }
     return $yunmuNorm
 }
