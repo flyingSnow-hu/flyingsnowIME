@@ -90,7 +90,14 @@ class PinyinImeService : InputMethodService(),
                     val composing = (action as ChineseInputStateMachine.DeleteAction.Handled).composing
                     if (composing.isEmpty()) ic.finishComposingText()
                     else ic.setComposingText(composing, 1)
-                    showShengmuLayer()
+                    val remaining = stateMachine.pendingSyllables
+                    if (remaining.isNotEmpty()) {
+                        val candidates = DictQueryEngine.queryAll(this, remaining)
+                        candidateBar.showCandidates(remaining.last(), candidates)
+                        showCandidateLayer()
+                    } else {
+                        showShengmuLayer()
+                    }
                 }
             }
             primaryCode == -101 -> switchToNextInputMethod(false)
@@ -131,9 +138,10 @@ class PinyinImeService : InputMethodService(),
     // ── Yunmu layer (YunmuBoardView.Listener callbacks) ────────────────────
 
     override fun onYunmuSelected(yunmuId: String) {
-        val pinyin = stateMachine.onYunmuSelected(yunmuId)
-        val candidates = DictQueryEngine.query(this, pinyin)
-        candidateBar.showCandidates(pinyin, candidates)
+        stateMachine.onYunmuSelected(yunmuId)
+        val syllables = stateMachine.pendingSyllables
+        val candidates = DictQueryEngine.queryAll(this, syllables)
+        candidateBar.showCandidates(syllables.last(), candidates)
         showCandidateLayer()
     }
 
@@ -144,17 +152,31 @@ class PinyinImeService : InputMethodService(),
             if (action.composing.isEmpty()) ic?.finishComposingText()
             else ic?.setComposingText(action.composing, 1)
         }
-        showShengmuLayer()
+        val remaining = stateMachine.pendingSyllables
+        if (remaining.isNotEmpty()) {
+            val candidates = DictQueryEngine.queryAll(this, remaining)
+            candidateBar.showCandidates(remaining.last(), candidates)
+            showCandidateLayer()
+        } else {
+            showShengmuLayer()
+        }
     }
 
     // ── Candidate layer (CandidateBarView.Listener callbacks) ──────────────
 
-    override fun onCandidateSelected(word: String) {
+    override fun onCandidateSelected(word: String, syllablesConsumed: Int) {
         val ic = currentInputConnection ?: return
-        stateMachine.appendToComposing(word)
+        stateMachine.appendToComposing(word, syllablesConsumed)
         val composing = stateMachine.composingText
         ic.setComposingText(composing, 1)
-        showShengmuLayer()
+        val remaining = stateMachine.pendingSyllables
+        if (remaining.isNotEmpty()) {
+            val candidates = DictQueryEngine.queryAll(this, remaining)
+            candidateBar.showCandidates(remaining.last(), candidates)
+            showCandidateLayer()
+        } else {
+            showShengmuLayer()
+        }
     }
 
     override fun onCandidateCancelled() {

@@ -27,7 +27,7 @@ class CandidateBarView @JvmOverloads constructor(
 
     interface Listener {
         /** User selected a candidate word (could be raw pinyin or dict word). */
-        fun onCandidateSelected(word: String)
+        fun onCandidateSelected(word: String, syllablesConsumed: Int)
         /** User tapped × to cancel without committing. */
         fun onCandidateCancelled()
     }
@@ -54,18 +54,18 @@ class CandidateBarView @JvmOverloads constructor(
     fun showCandidates(pinyin: String, candidates: List<Candidate>) {
         row.removeAllViews()
 
-        // Raw pinyin chip (first, always present)
+        // Raw pinyin chip: always represents the last syllable (1 syllable consumed)
         row.addView(makeChip(pinyin, italic = true) {
-            listener?.onCandidateSelected(pinyin)
+            listener?.onCandidateSelected(pinyin, 1)
         })
 
         // Divider
         row.addView(makeDivider())
 
-        // Dict candidates
+        // Dict candidates — multi-char words appear first (already sorted by queryAll)
         for (c in candidates) {
             row.addView(makeChip(c.word) {
-                listener?.onCandidateSelected(c.word)
+                listener?.onCandidateSelected(c.word, c.syllablesConsumed)
             })
         }
 

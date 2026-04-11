@@ -112,6 +112,68 @@ def load_freq_list(path: Path, base_rank: int = 1) -> dict:
     return rank
 
 
+def load_multi_word_freq(path: Path) -> dict:
+    """
+    Parse a 'word count' frequency file and extract multi-char words (2-4 chars).
+    Returns {word: rank} sorted by frequency descending, rank starting at 1.
+    """
+    if not path.exists():
+        print(f'  WARNING: {path.name} not found, skipping multi-word freq')
+        return {}
+    entries = []
+    for line in path.read_text(encoding='utf-8', errors='ignore').splitlines():
+        parts = line.strip().split()
+        if len(parts) >= 2 and 2 <= len(parts[0]) <= 4:
+            try:
+                entries.append((int(parts[1]), parts[0]))
+            except ValueError:
+                pass
+    entries.sort(key=lambda x: -x[0])
+    rank = {word: i + 1 for i, (_, word) in enumerate(entries)}
+    print(f'  {path.name}: {len(rank)} multi-char word entries (2-4 chars)')
+    return rank
+
+
+def parse_cedict_words(gz_path: Path, word_freq: dict) -> list:
+    """
+    Parse CC-CEDICT multi-char entries (simplified only, 2-4 chars).
+    Only includes words present in word_freq to keep DB size manageable.
+    Returns list of (word, space_separated_pinyin, freq) tuples.
+    e.g. ('你好', 'ni hao', 450)
+    """
+    LINE_RE = re.compile(r'^(\S+)\s+(\S+)\s+\[([^\]]+)\]')
+    seen: set = set()
+    result = []
+
+    with gzip.open(gz_path, 'rt', encoding='utf-8', errors='ignore') as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            m = LINE_RE.match(line)
+            if not m:
+                continue
+            _trad, simp, pinyin_raw = m.group(1), m.group(2), m.group(3)
+
+            if not (2 <= len(simp) <= 4):
+                continue
+            if simp in seen:
+                continue
+            if simp not in word_freq:
+                continue
+
+            tokens = [cedict_pinyin_to_plain(t) for t in pinyin_raw.split()]
+            pinyins = [t for t in tokens if t.isalpha()]
+            if len(pinyins) != len(simp):
+                continue  # syllable count mismatch, skip
+
+            seen.add(simp)
+            result.append((simp, ' '.join(pinyins), word_freq[simp]))
+
+    print(f'  CC-CEDICT multi-char words: {len(result)}')
+    return result
+
+
 def parse_cedict(gz_path: Path) -> dict:
     """
     Parse CC-CEDICT gzip file.
@@ -253,6 +315,9 @@ def main() -> None:
         print(f'Cached {MAKEME_FILE.name}  ({MAKEME_FILE.stat().st_size // 1024} KB)')
 
     # ── parse ──
+    print('\nLoading multi-char word frequencies ...')
+    multi_word_freq = load_multi_word_freq(FREQ_ZH_FILE)
+
     print('\nParsing CC-CEDICT ...')
     cedict_readings = parse_cedict(CEDICT_FILE)
 
@@ -281,7 +346,12 @@ def main() -> None:
         for char, pinyins in char_readings.items()
         for idx, pinyin in enumerate(pinyins)
     ]
-    print(f'Total entries: {len(rows)}')
+    print(f'Single-char entries: {len(rows)}')
+
+    print('Parsing CC-CEDICT multi-char words ...')
+    word_rows = parse_cedict_words(CEDICT_FILE, multi_word_freq)
+    rows.extend(word_rows)
+    print(f'Total entries (single + multi-char): {len(rows)}')
 
     # ── write DB ──
     if DB_OUT.exists():

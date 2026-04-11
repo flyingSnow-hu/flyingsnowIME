@@ -52,6 +52,10 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
     private val composingBuffer = StringBuilder()
     val composingText: String get() = composingBuffer.toString()
 
+    // Accumulates pinyin syllables as the user types, enabling multi-char word matching.
+    private val syllableList = mutableListOf<String>()
+    val pendingSyllables: List<String> get() = syllableList.toList()
+
     var state: ImeState = ImeState.IDLE
         private set
 
@@ -136,22 +140,26 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
 
     /**
      * Called when a yunmu is selected.
-     * Transitions to CANDIDATE state and returns the composed pinyin string.
+     * Appends the composed syllable to the pending syllable list,
+     * transitions to CANDIDATE state, and returns the full syllable list.
      */
     fun onYunmuSelected(yunmuId: String): String {
         val pinyin = composePinyin(yunmuId)
+        syllableList.add(pinyin)
         state = ImeState.CANDIDATE
         pendingPinyin = pinyin
         return pinyin
     }
 
     /**
-     * Appends [word] to the composing buffer and resets the active syllable state.
-     * Call this instead of committing directly to the InputConnection.
+     * Appends [word] to the composing buffer and consumes [syllablesConsumed] syllables
+     * from the pending syllable list. Resets syllable-selection state (shengmu/yunmu)
+     * but preserves any remaining pending syllables for continued multi-char matching.
      */
-    fun appendToComposing(word: String) {
+    fun appendToComposing(word: String, syllablesConsumed: Int = 1) {
         composingBuffer.append(word)
-        reset()
+        repeat(minOf(syllablesConsumed, syllableList.size)) { syllableList.removeAt(0) }
+        resetSyllableState()
     }
 
     /** Returns and clears the composing buffer (call after committing to IC). */
@@ -161,13 +169,21 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
 
     /**
      * Called when DELETE is pressed.
-     * Priority: YUNMU/CANDIDATE state → reset; buffer non-empty → remove last char;
-     * otherwise pass through to caller.
+     * Priority:
+     *   YUNMU state         → cancel shengmu selection, keep syllableList as-is
+     *   CANDIDATE state     → pop last syllable from syllableList, reset to IDLE
+     *   buffer non-empty    → remove last char from composing buffer
+     *   otherwise           → pass through to caller
      */
     fun onDelete(): DeleteAction {
         return when {
-            state == ImeState.YUNMU || state == ImeState.CANDIDATE -> {
-                reset()
+            state == ImeState.YUNMU -> {
+                resetSyllableState()
+                DeleteAction.Handled(composingBuffer.toString())
+            }
+            state == ImeState.CANDIDATE -> {
+                if (syllableList.isNotEmpty()) syllableList.removeAt(syllableList.size - 1)
+                resetSyllableState()
                 DeleteAction.Handled(composingBuffer.toString())
             }
             composingBuffer.isNotEmpty() -> {
@@ -178,10 +194,17 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
         }
     }
 
-    fun reset() {
+    /** Resets only the current syllable-selection state (shengmu/yunmu), preserving syllableList. */
+    private fun resetSyllableState() {
         state = ImeState.IDLE
         selectedShengmuId = null
         pendingPinyin = null
+    }
+
+    /** Full reset: clears syllable-selection state and the pending syllable list. */
+    fun reset() {
+        resetSyllableState()
+        syllableList.clear()
     }
 
     /**
