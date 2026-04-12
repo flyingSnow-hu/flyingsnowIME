@@ -1,10 +1,10 @@
 ﻿{
     "schemaVersion":  "1.0.0",
     "configVersion":  "2026.04.11-v1",
-    "generatedAt":  "2026-04-12T05:55:01.1960112+08:00",
+    "generatedAt":  "2026-04-12T12:59:00.1008501+08:00",
     "stats":  {
-                  "totalEntries":  408,
-                  "movedEntries":  185,
+                  "totalEntries":  396,
+                  "movedEntries":  183,
                   "maxDistance":  1
               },
     "entries":  [
@@ -292,7 +292,7 @@
                         "targetRow":  3,
                         "targetCol":  3,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.6206140350877187
+                        "finalWidthWeight":  3.2472826086956523
                     },
                     {
                         "shengmuId":  "c",
@@ -303,7 +303,7 @@
                         "targetRow":  3,
                         "targetCol":  4,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.3061403508771927
+                        "finalWidthWeight":  2.8576086956521745
                     },
                     {
                         "shengmuId":  "c",
@@ -314,18 +314,7 @@
                         "targetRow":  3,
                         "targetCol":  5,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.0964912280701751
-                    },
-                    {
-                        "shengmuId":  "c",
-                        "yunmuId":  "ua",
-                        "sourceSlotId":  "U2",
-                        "sourceRow":  3,
-                        "sourceCol":  7,
-                        "targetRow":  3,
-                        "targetCol":  6,
-                        "manhattanDistance":  1,
-                        "finalWidthWeight":  2.3061403508771927
+                        "finalWidthWeight":  2.597826086956522
                     },
                     {
                         "shengmuId":  "c",
@@ -336,7 +325,7 @@
                         "targetRow":  3,
                         "targetCol":  8,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.6206140350877187
+                        "finalWidthWeight":  3.2472826086956523
                     },
                     {
                         "shengmuId":  "c",
@@ -2413,9 +2402,9 @@
                         "sourceRow":  4,
                         "sourceCol":  4,
                         "targetRow":  4,
-                        "targetCol":  4,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  1
+                        "targetCol":  3,
+                        "manhattanDistance":  1,
+                        "finalWidthWeight":  1.8023255813953485
                     },
                     {
                         "shengmuId":  "n",
@@ -2430,36 +2419,14 @@
                     },
                     {
                         "shengmuId":  "n",
-                        "yunmuId":  "üan",
-                        "sourceSlotId":  "V3",
-                        "sourceRow":  4,
-                        "sourceCol":  6,
-                        "targetRow":  4,
-                        "targetCol":  6,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  1.25
-                    },
-                    {
-                        "shengmuId":  "n",
                         "yunmuId":  "üe",
                         "sourceSlotId":  "V2",
                         "sourceRow":  4,
                         "sourceCol":  5,
                         "targetRow":  4,
-                        "targetCol":  5,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  1.1
-                    },
-                    {
-                        "shengmuId":  "n",
-                        "yunmuId":  "ui",
-                        "sourceSlotId":  "U6",
-                        "sourceRow":  4,
-                        "sourceCol":  1,
-                        "targetRow":  4,
-                        "targetCol":  1,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  1.1
+                        "targetCol":  4,
+                        "manhattanDistance":  1,
+                        "finalWidthWeight":  1.9825581395348835
                     },
                     {
                         "shengmuId":  "n",
@@ -2468,20 +2435,9 @@
                         "sourceRow":  4,
                         "sourceCol":  2,
                         "targetRow":  4,
-                        "targetCol":  2,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  1.1
-                    },
-                    {
-                        "shengmuId":  "n",
-                        "yunmuId":  "ün",
-                        "sourceSlotId":  "V4",
-                        "sourceRow":  4,
-                        "sourceCol":  7,
-                        "targetRow":  4,
-                        "targetCol":  7,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  1.1
+                        "targetCol":  1,
+                        "manhattanDistance":  1,
+                        "finalWidthWeight":  1.9825581395348835
                     },
                     {
                         "shengmuId":  "n",
@@ -2490,9 +2446,9 @@
                         "sourceRow":  4,
                         "sourceCol":  3,
                         "targetRow":  4,
-                        "targetCol":  3,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  1.1
+                        "targetCol":  2,
+                        "manhattanDistance":  1,
+                        "finalWidthWeight":  1.9825581395348835
                     },
                     {
                         "shengmuId":  "p",
@@ -3108,7 +3064,7 @@
                         "targetRow":  3,
                         "targetCol":  3,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.6206140350877187
+                        "finalWidthWeight":  3.2472826086956523
                     },
                     {
                         "shengmuId":  "s",
@@ -3119,7 +3075,7 @@
                         "targetRow":  3,
                         "targetCol":  4,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.3061403508771927
+                        "finalWidthWeight":  2.8576086956521745
                     },
                     {
                         "shengmuId":  "s",
@@ -3130,18 +3086,7 @@
                         "targetRow":  3,
                         "targetCol":  5,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.0964912280701751
-                    },
-                    {
-                        "shengmuId":  "s",
-                        "yunmuId":  "ua",
-                        "sourceSlotId":  "U2",
-                        "sourceRow":  3,
-                        "sourceCol":  7,
-                        "targetRow":  3,
-                        "targetCol":  6,
-                        "manhattanDistance":  1,
-                        "finalWidthWeight":  2.3061403508771927
+                        "finalWidthWeight":  2.597826086956522
                     },
                     {
                         "shengmuId":  "s",
@@ -3152,7 +3097,7 @@
                         "targetRow":  3,
                         "targetCol":  8,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  2.6206140350877187
+                        "finalWidthWeight":  3.2472826086956523
                     },
                     {
                         "shengmuId":  "s",
@@ -3694,50 +3639,6 @@
                         "finalWidthWeight":  3
                     },
                     {
-                        "shengmuId":  "w",
-                        "yunmuId":  "uang",
-                        "sourceSlotId":  "U5",
-                        "sourceRow":  3,
-                        "sourceCol":  10,
-                        "targetRow":  3,
-                        "targetCol":  9,
-                        "manhattanDistance":  1,
-                        "finalWidthWeight":  4.35
-                    },
-                    {
-                        "shengmuId":  "w",
-                        "yunmuId":  "ui",
-                        "sourceSlotId":  "U6",
-                        "sourceRow":  4,
-                        "sourceCol":  1,
-                        "targetRow":  4,
-                        "targetCol":  1,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  2.583333333333333
-                    },
-                    {
-                        "shengmuId":  "w",
-                        "yunmuId":  "un",
-                        "sourceSlotId":  "U7",
-                        "sourceRow":  4,
-                        "sourceCol":  2,
-                        "targetRow":  4,
-                        "targetCol":  2,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  2.583333333333333
-                    },
-                    {
-                        "shengmuId":  "w",
-                        "yunmuId":  "uo",
-                        "sourceSlotId":  "U8",
-                        "sourceRow":  4,
-                        "sourceCol":  3,
-                        "targetRow":  4,
-                        "targetCol":  3,
-                        "manhattanDistance":  0,
-                        "finalWidthWeight":  2.583333333333333
-                    },
-                    {
                         "shengmuId":  "x",
                         "yunmuId":  "i",
                         "sourceSlotId":  "I1",
@@ -4175,7 +4076,7 @@
                         "targetRow":  3,
                         "targetCol":  3,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  1.7782738095238093
+                        "finalWidthWeight":  3.2472826086956523
                     },
                     {
                         "shengmuId":  "z",
@@ -4186,7 +4087,7 @@
                         "targetRow":  3,
                         "targetCol":  4,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  1.5648809523809524
+                        "finalWidthWeight":  2.8576086956521745
                     },
                     {
                         "shengmuId":  "z",
@@ -4197,29 +4098,7 @@
                         "targetRow":  3,
                         "targetCol":  5,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  1.4226190476190474
-                    },
-                    {
-                        "shengmuId":  "z",
-                        "yunmuId":  "ua",
-                        "sourceSlotId":  "U2",
-                        "sourceRow":  3,
-                        "sourceCol":  7,
-                        "targetRow":  3,
-                        "targetCol":  6,
-                        "manhattanDistance":  1,
-                        "finalWidthWeight":  1.5648809523809524
-                    },
-                    {
-                        "shengmuId":  "z",
-                        "yunmuId":  "uai",
-                        "sourceSlotId":  "U3",
-                        "sourceRow":  3,
-                        "sourceCol":  8,
-                        "targetRow":  3,
-                        "targetCol":  7,
-                        "manhattanDistance":  1,
-                        "finalWidthWeight":  1.7782738095238093
+                        "finalWidthWeight":  2.597826086956522
                     },
                     {
                         "shengmuId":  "z",
@@ -4230,18 +4109,7 @@
                         "targetRow":  3,
                         "targetCol":  8,
                         "manhattanDistance":  1,
-                        "finalWidthWeight":  1.7782738095238093
-                    },
-                    {
-                        "shengmuId":  "z",
-                        "yunmuId":  "uang",
-                        "sourceSlotId":  "U5",
-                        "sourceRow":  3,
-                        "sourceCol":  10,
-                        "targetRow":  3,
-                        "targetCol":  9,
-                        "manhattanDistance":  1,
-                        "finalWidthWeight":  2.0627976190476187
+                        "finalWidthWeight":  3.2472826086956523
                     },
                     {
                         "shengmuId":  "z",

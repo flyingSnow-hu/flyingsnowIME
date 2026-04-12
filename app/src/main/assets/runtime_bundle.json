@@ -1,7 +1,7 @@
 ﻿{
     "schemaVersion":  "1.0.0",
     "runtimeVersion":  "2026.04.11-v1",
-    "generatedAt":  "2026-04-12T05:55:01.8134178+08:00",
+    "generatedAt":  "2026-04-12T12:59:00.9463994+08:00",
     "source":  {
                    "masterLayoutId":  "yunmu_master_v1",
                    "generationMode":  "compact",
@@ -490,7 +490,6 @@
                                               "ong",
                                               "ou",
                                               "u",
-                                              "ua",
                                               "uan",
                                               "ui",
                                               "un",
@@ -574,7 +573,7 @@
                                          "row":  3,
                                          "col":  3,
                                          "group":  "o",
-                                         "width":  2.6206140350877187,
+                                         "width":  3.2472826086956523,
                                          "baseSlotId":  "O2"
                                      },
                                      {
@@ -582,7 +581,7 @@
                                          "row":  3,
                                          "col":  4,
                                          "group":  "o",
-                                         "width":  2.3061403508771927,
+                                         "width":  2.8576086956521745,
                                          "baseSlotId":  "O3"
                                      },
                                      {
@@ -590,23 +589,15 @@
                                          "row":  3,
                                          "col":  5,
                                          "group":  "u",
-                                         "width":  2.0964912280701751,
+                                         "width":  2.597826086956522,
                                          "baseSlotId":  "U1"
-                                     },
-                                     {
-                                         "yunmuId":  "ua",
-                                         "row":  3,
-                                         "col":  6,
-                                         "group":  "u",
-                                         "width":  2.3061403508771927,
-                                         "baseSlotId":  "U2"
                                      },
                                      {
                                          "yunmuId":  "uan",
                                          "row":  3,
                                          "col":  8,
                                          "group":  "u",
-                                         "width":  2.6206140350877187,
+                                         "width":  3.2472826086956523,
                                          "baseSlotId":  "U4"
                                      },
                                      {
@@ -2207,13 +2198,10 @@
                                               "ou",
                                               "u",
                                               "uan",
-                                              "ui",
                                               "un",
                                               "uo",
                                               "ü",
-                                              "üe",
-                                              "üan",
-                                              "ün"
+                                              "üe"
                                           ],
                         "keys":  [
                                      {
@@ -2385,60 +2373,36 @@
                                          "baseSlotId":  "U4"
                                      },
                                      {
-                                         "yunmuId":  "ui",
+                                         "yunmuId":  "un",
                                          "row":  4,
                                          "col":  1,
                                          "group":  "u",
-                                         "width":  1.1,
-                                         "baseSlotId":  "U6"
-                                     },
-                                     {
-                                         "yunmuId":  "un",
-                                         "row":  4,
-                                         "col":  2,
-                                         "group":  "u",
-                                         "width":  1.1,
+                                         "width":  1.9825581395348837,
                                          "baseSlotId":  "U7"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  4,
-                                         "col":  3,
+                                         "col":  2,
                                          "group":  "u",
-                                         "width":  1.1,
+                                         "width":  1.9825581395348837,
                                          "baseSlotId":  "U8"
                                      },
                                      {
                                          "yunmuId":  "ü",
                                          "row":  4,
-                                         "col":  4,
+                                         "col":  3,
                                          "group":  "ü",
-                                         "width":  1,
+                                         "width":  1.8023255813953485,
                                          "baseSlotId":  "V1"
                                      },
                                      {
                                          "yunmuId":  "üe",
                                          "row":  4,
-                                         "col":  5,
+                                         "col":  4,
                                          "group":  "ü",
-                                         "width":  1.1,
+                                         "width":  1.9825581395348837,
                                          "baseSlotId":  "V2"
-                                     },
-                                     {
-                                         "yunmuId":  "üan",
-                                         "row":  4,
-                                         "col":  6,
-                                         "group":  "ü",
-                                         "width":  1.25,
-                                         "baseSlotId":  "V3"
-                                     },
-                                     {
-                                         "yunmuId":  "ün",
-                                         "row":  4,
-                                         "col":  7,
-                                         "group":  "ü",
-                                         "width":  1.1,
-                                         "baseSlotId":  "V4"
                                      }
                                  ]
                     },
@@ -2892,7 +2856,6 @@
                                               "ong",
                                               "ou",
                                               "u",
-                                              "ua",
                                               "uan",
                                               "ui",
                                               "un",
@@ -2976,7 +2939,7 @@
                                          "row":  3,
                                          "col":  3,
                                          "group":  "o",
-                                         "width":  2.6206140350877187,
+                                         "width":  3.2472826086956523,
                                          "baseSlotId":  "O2"
                                      },
                                      {
@@ -2984,7 +2947,7 @@
                                          "row":  3,
                                          "col":  4,
                                          "group":  "o",
-                                         "width":  2.3061403508771927,
+                                         "width":  2.8576086956521745,
                                          "baseSlotId":  "O3"
                                      },
                                      {
@@ -2992,23 +2955,15 @@
                                          "row":  3,
                                          "col":  5,
                                          "group":  "u",
-                                         "width":  2.0964912280701751,
+                                         "width":  2.597826086956522,
                                          "baseSlotId":  "U1"
-                                     },
-                                     {
-                                         "yunmuId":  "ua",
-                                         "row":  3,
-                                         "col":  6,
-                                         "group":  "u",
-                                         "width":  2.3061403508771927,
-                                         "baseSlotId":  "U2"
                                      },
                                      {
                                          "yunmuId":  "uan",
                                          "row":  3,
                                          "col":  8,
                                          "group":  "u",
-                                         "width":  2.6206140350877187,
+                                         "width":  3.2472826086956523,
                                          "baseSlotId":  "U4"
                                      },
                                      {
@@ -3395,11 +3350,7 @@
                                               "en",
                                               "eng",
                                               "o",
-                                              "u",
-                                              "uang",
-                                              "ui",
-                                              "un",
-                                              "uo"
+                                              "u"
                                           ],
                         "keys":  [
                                      {
@@ -3473,38 +3424,6 @@
                                          "group":  "u",
                                          "width":  3,
                                          "baseSlotId":  "U1"
-                                     },
-                                     {
-                                         "yunmuId":  "uang",
-                                         "row":  3,
-                                         "col":  9,
-                                         "group":  "u",
-                                         "width":  4.35,
-                                         "baseSlotId":  "U5"
-                                     },
-                                     {
-                                         "yunmuId":  "ui",
-                                         "row":  4,
-                                         "col":  1,
-                                         "group":  "u",
-                                         "width":  2.583333333333333,
-                                         "baseSlotId":  "U6"
-                                     },
-                                     {
-                                         "yunmuId":  "un",
-                                         "row":  4,
-                                         "col":  2,
-                                         "group":  "u",
-                                         "width":  2.583333333333333,
-                                         "baseSlotId":  "U7"
-                                     },
-                                     {
-                                         "yunmuId":  "uo",
-                                         "row":  4,
-                                         "col":  3,
-                                         "group":  "u",
-                                         "width":  2.583333333333333,
-                                         "baseSlotId":  "U8"
                                      }
                                  ]
                     },
@@ -3799,10 +3718,7 @@
                                               "ong",
                                               "ou",
                                               "u",
-                                              "ua",
-                                              "uai",
                                               "uan",
-                                              "uang",
                                               "ui",
                                               "un",
                                               "uo"
@@ -3893,7 +3809,7 @@
                                          "row":  3,
                                          "col":  3,
                                          "group":  "o",
-                                         "width":  1.7782738095238091,
+                                         "width":  3.2472826086956523,
                                          "baseSlotId":  "O2"
                                      },
                                      {
@@ -3901,7 +3817,7 @@
                                          "row":  3,
                                          "col":  4,
                                          "group":  "o",
-                                         "width":  1.5648809523809524,
+                                         "width":  2.8576086956521745,
                                          "baseSlotId":  "O3"
                                      },
                                      {
@@ -3909,40 +3825,16 @@
                                          "row":  3,
                                          "col":  5,
                                          "group":  "u",
-                                         "width":  1.4226190476190474,
+                                         "width":  2.597826086956522,
                                          "baseSlotId":  "U1"
-                                     },
-                                     {
-                                         "yunmuId":  "ua",
-                                         "row":  3,
-                                         "col":  6,
-                                         "group":  "u",
-                                         "width":  1.5648809523809524,
-                                         "baseSlotId":  "U2"
-                                     },
-                                     {
-                                         "yunmuId":  "uai",
-                                         "row":  3,
-                                         "col":  7,
-                                         "group":  "u",
-                                         "width":  1.7782738095238091,
-                                         "baseSlotId":  "U3"
                                      },
                                      {
                                          "yunmuId":  "uan",
                                          "row":  3,
                                          "col":  8,
                                          "group":  "u",
-                                         "width":  1.7782738095238091,
+                                         "width":  3.2472826086956523,
                                          "baseSlotId":  "U4"
-                                     },
-                                     {
-                                         "yunmuId":  "uang",
-                                         "row":  3,
-                                         "col":  9,
-                                         "group":  "u",
-                                         "width":  2.0627976190476187,
-                                         "baseSlotId":  "U5"
                                      },
                                      {
                                          "yunmuId":  "ui",
