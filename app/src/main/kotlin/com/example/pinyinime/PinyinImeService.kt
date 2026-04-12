@@ -549,6 +549,15 @@ class PinyinImeService : InputMethodService(),
             candidateBar.showCandidates(remaining.first(), candidates)
             showCandidateLayer()
         } else {
+            // No more pending syllables — auto commit the composed text
+            val ic = currentInputConnection
+            val toCommit = stateMachine.composingText
+            if (ic != null && toCommit.isNotEmpty()) {
+                ic.commitText(toCommit, 1)
+                ic.finishComposingText()
+            }
+            stateMachine.clearComposing()
+            stateMachine.reset()
             showShengmuLayer()
         }
     }
