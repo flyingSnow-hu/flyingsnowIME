@@ -184,14 +184,10 @@ class PinyinImeService : InputMethodService(),
         }
     }
 
-    override fun onDirectSymbolLongPress(): Boolean {
+    override fun onKeyLongPress(code: Int, output: String): Boolean {
         val ic = currentInputConnection ?: return false
         flushBufferedTextBeforeDirectInput(ic)
-        if (inputMode == InputMode.ZH) {
-            commitSmartSymbol("“")
-        } else {
-            ic.commitText("“", 1)
-        }
+        ic.commitText(output, 1)
         return true
     }
 
