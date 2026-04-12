@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#FFE8E8E8"
+    android:background="#CDD0D6"
     android:orientation="vertical">
 
     <com.example.pinyinime.CandidateBarView
@@ -15,9 +15,9 @@
         android:id="@+id/keyboard_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFE8E8E8"
+        android:background="#CDD0D6"
         android:keyBackground="@drawable/ime_key_bg"
-        android:keyTextColor="@android:color/black"
+        android:keyTextColor="#333333"
         android:keyTextSize="18sp"
         android:popupLayout="@android:layout/simple_list_item_1"
         android:visibility="visible" />
@@ -26,7 +26,7 @@
         android:id="@+id/yunmu_board"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFE8E8E8"
+        android:background="#CDD0D6"
         android:visibility="gone" />
 
 </LinearLayout>

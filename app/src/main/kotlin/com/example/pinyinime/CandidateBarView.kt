@@ -71,7 +71,7 @@ class CandidateBarView @JvmOverloads constructor(
         gravity = Gravity.CENTER_VERTICAL
         addView(scroller)
         addView(fixedActions)
-        setBackgroundColor(Color.parseColor("#FFE8E8E8"))
+        setBackgroundColor(Color.WHITE)
     }
 
     fun showCandidates(pinyin: String, candidates: List<Candidate>) {
@@ -81,7 +81,7 @@ class CandidateBarView @JvmOverloads constructor(
         fixedActions.removeAllViews()
 
         // Raw pinyin chip: always represents the first pending syllable.
-        row.addView(makeChip(pinyin, italic = true) {
+        row.addView(makeChip(pinyin, italic = true, color = Color.parseColor("#4072C4")) {
             listener?.onCandidateSelected(pinyin, 1)
         })
 
@@ -97,12 +97,12 @@ class CandidateBarView @JvmOverloads constructor(
 
         // Fixed-right action buttons: never pushed out by candidates.
         fixedActions.addView(makeDivider())
-        fixedActions.addView(makeChip("×") {
+        fixedActions.addView(makeChip("×", color = Color.parseColor("#888888")) {
             listener?.onCandidateCancelled()
         })
 
         fixedActions.addView(makeDivider())
-        fixedActions.addView(makeChip("▼") {
+        fixedActions.addView(makeChip("▼", color = Color.parseColor("#888888")) {
             listener?.onMoreCandidatesRequested()
         })
 

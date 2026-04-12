@@ -47,13 +47,16 @@ class YunmuBoardView @JvmOverloads constructor(
 
     // Paints
     private val fillNormal = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#FFF0F0F0"); style = Paint.Style.FILL
+        color = Color.WHITE; style = Paint.Style.FILL
     }
     private val fillPressed = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#FFD0D0D0"); style = Paint.Style.FILL
+        color = Color.parseColor("#BEC1C8"); style = Paint.Style.FILL
     }
-    private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#FFE0E0E0"); style = Paint.Style.STROKE; strokeWidth = 1f
+    private val fillDelete = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#AFB3BC"); style = Paint.Style.FILL
+    }
+    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#9BA1AC"); style = Paint.Style.FILL
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.BLACK; textSize = 18f; textAlign = Paint.Align.CENTER
@@ -63,7 +66,6 @@ class YunmuBoardView @JvmOverloads constructor(
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         labelPaint.textSize = 18f * density
-        stroke.strokeWidth = 1f * density
     }
 
     fun setLayout(sl: ShengmuLayout) {
@@ -128,12 +130,25 @@ class YunmuBoardView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         labelPaint.textSize = 18f * density
+        val shadowOff = 1.5f * density
         for ((idx, entry) in keyEntries.withIndex()) {
-            val fill = if (idx == pressedIndex) fillPressed else fillNormal
+            val isPressed = idx == pressedIndex
+            val isDelete = entry.yunmuId == null
+            // Shadow (only for non-pressed)
+            if (!isPressed) {
+                val sr = RectF(entry.rect.left, entry.rect.top + shadowOff,
+                               entry.rect.right, entry.rect.bottom + shadowOff)
+                canvas.drawRoundRect(sr, corner, corner, shadowPaint)
+            }
+            // Key face
+            val fill = when {
+                isPressed -> fillPressed
+                isDelete -> fillDelete
+                else -> fillNormal
+            }
             canvas.drawRoundRect(entry.rect, corner, corner, fill)
-            canvas.drawRoundRect(entry.rect, corner, corner, stroke)
             val label = displayLabel(entry.yunmuId)
-            val textSize = if (entry.yunmuId == null) deleteTextSize else 18f * density
+            val textSize = if (isDelete) deleteTextSize else 18f * density
             labelPaint.color = yunmuTextColor(entry.yunmuId)
             labelPaint.textSize = textSize
             val textY = entry.rect.centerY() + textSize * 0.35f

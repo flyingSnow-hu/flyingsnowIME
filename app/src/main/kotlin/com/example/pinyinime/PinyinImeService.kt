@@ -360,18 +360,21 @@ class PinyinImeService : InputMethodService(),
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(0xFFF7F7F7.toInt())
+            setBackgroundColor(0xFFCDD0D6.toInt())
         }
 
         val headerRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setBackgroundColor(0xFFE7E7E7.toInt())
+            setBackgroundColor(0xFFB8BBC4.toInt())
             gravity = Gravity.CENTER_VERTICAL
         }
-        val backBtn = Button(this).apply {
-            text = "返回"
-            textSize = 11f
-            isAllCaps = false
+        val backBtn = TextView(this).apply {
+            text = "  返回  "
+            textSize = 13f
+            gravity = Gravity.CENTER
+            setTextColor(0xFF333333.toInt())
+            setBackgroundColor(0x00000000)
+            isClickable = true; isFocusable = true
             setOnClickListener { dismissSymbolPopup() }
         }
         headerRow.addView(backBtn, LinearLayout.LayoutParams(
@@ -392,10 +395,13 @@ class PinyinImeService : InputMethodService(),
             1f
         ))
 
-        val closeBtn = Button(this).apply {
-            text = "关闭"
-            textSize = 11f
-            isAllCaps = false
+        val closeBtn = TextView(this).apply {
+            text = "  关闭  "
+            textSize = 13f
+            gravity = Gravity.CENTER
+            setTextColor(0xFF333333.toInt())
+            setBackgroundColor(0x00000000)
+            isClickable = true; isFocusable = true
             setOnClickListener { dismissSymbolPopup() }
         }
         headerRow.addView(closeBtn, LinearLayout.LayoutParams(
@@ -427,12 +433,11 @@ class PinyinImeService : InputMethodService(),
                     val bg = GradientDrawable().apply {
                         shape = GradientDrawable.RECTANGLE
                         setColor(0xFFFFFFFF.toInt())
-                        setStroke((1 * dp).toInt(), 0xFFCCCCCC.toInt())
-                        cornerRadius = 4 * dp
+                        cornerRadius = 6 * dp
                     }
                     background = bg
                     gravity = Gravity.CENTER
-                    textSize = 16f
+                    textSize = 17f
                     layoutParams = AbsListView.LayoutParams(
                         AbsListView.LayoutParams.MATCH_PARENT,
                         (40 * dp).toInt()
@@ -461,16 +466,20 @@ class PinyinImeService : InputMethodService(),
             adapter.addAll(symbols)
             adapter.notifyDataSetChanged()
             tabs.forEachIndexed { i, tv ->
-                tv.setBackgroundColor(if (i == index) 0xFFD7D7D7.toInt() else 0x00000000)
+                tv.setBackgroundColor(if (i == index) 0xFFD8DBE4.toInt() else 0x00000000)
             }
         }
 
         symbolCategories.forEachIndexed { idx, (label, _) ->
-            val tab = Button(this).apply {
+            val padPx = (12 * dp).toInt()
+            val tab = TextView(this).apply {
                 text = label
-                textSize = 11f
-                isAllCaps = false
-                setPadding(10, 0, 10, 0)
+                textSize = 13f
+                gravity = Gravity.CENTER
+                setTextColor(0xFF333333.toInt())
+                setPadding(padPx, 0, padPx, 0)
+                setBackgroundColor(0x00000000)
+                isClickable = true; isFocusable = true
                 setOnClickListener { renderCategory(idx) }
             }
             tabs += tab
