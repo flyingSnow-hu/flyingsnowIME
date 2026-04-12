@@ -213,7 +213,8 @@ class PinyinImeService : InputMethodService(),
             InputMode.EN -> R.xml.keyboard_en
             InputMode.JA -> R.xml.keyboard_ja
         }
-        keyboardView.keyboard = Keyboard(this, keyboardRes)
+        (keyboardView as? ImeKeyboardView)?.loadKeyboard(keyboardRes)
+            ?: run { keyboardView.keyboard = Keyboard(this, keyboardRes) }
     }
 
     private fun flushBufferedTextBeforeDirectInput(ic: android.view.inputmethod.InputConnection) {

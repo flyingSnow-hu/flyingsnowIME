@@ -18,6 +18,24 @@ class ImeKeyboardView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : KeyboardView(context, attrs) {
 
+    // Cache the last loaded resource so we can recreate Keyboard when the
+    // view width changes (e.g. after screen off/on).
+    private var lastKeyboardResId: Int = 0
+
+    /** Use this instead of setting [keyboard] directly so the resId is cached. */
+    fun loadKeyboard(resId: Int) {
+        lastKeyboardResId = resId
+        keyboard = Keyboard(context, resId)
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        // Recreate Keyboard when width changes to avoid stale pixel positions.
+        if (w != oldw && lastKeyboardResId != 0) {
+            keyboard = Keyboard(context, lastKeyboardResId)
+        }
+    }
+
     interface LongPressListener {
         fun onKeyLongPress(code: Int, output: String): Boolean
     }
