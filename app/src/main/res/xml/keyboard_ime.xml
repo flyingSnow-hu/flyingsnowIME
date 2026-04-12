@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
-    android:horizontalGap="2dp"
+    android:horizontalGap="1dp"
     android:keyHeight="54dp"
-    android:keyWidth="10%p"
+    android:keyWidth="9%p"
     android:verticalGap="2dp">
 
     <!-- Row 1: q w e r t y o p zh ch  (long-press: 1 2 3 4 5 6 7 8 9 0) -->
@@ -35,22 +35,22 @@
 
     <!-- Row 3: z x c b n m ⌫  (long-press: 、 ～ · 【 】 ，) -->
     <Row>
-        <Key android:codes="122" android:keyLabel="z" android:keyWidth="13%p" />
-        <Key android:codes="120" android:keyLabel="x" android:keyWidth="13%p" />
-        <Key android:codes="99"  android:keyLabel="c" android:keyWidth="13%p" />
-        <Key android:codes="98"  android:keyLabel="b" android:keyWidth="13%p" />
-        <Key android:codes="110" android:keyLabel="n" android:keyWidth="13%p" />
-        <Key android:codes="109" android:keyLabel="m" android:keyWidth="13%p" />
-        <Key android:codes="-5"  android:keyLabel="&#x232B;" android:keyWidth="22%p" />
+        <Key android:codes="122" android:keyLabel="z" android:keyWidth="10%p" />
+        <Key android:codes="120" android:keyLabel="x" android:keyWidth="10%p" />
+        <Key android:codes="99"  android:keyLabel="c" android:keyWidth="10%p" />
+        <Key android:codes="98"  android:keyLabel="b" android:keyWidth="10%p" />
+        <Key android:codes="110" android:keyLabel="n" android:keyWidth="10%p" />
+        <Key android:codes="109" android:keyLabel="m" android:keyWidth="10%p" />
+        <Key android:codes="-5"  android:keyLabel="&#x232B;" android:keyWidth="20%p" />
     </Row>
 
     <!-- Row 4: 中 符 空格 ， 。 ↵ -->
     <Row>
-        <Key android:codes="-101"  android:keyLabel="&#x4E2D;"   android:keyWidth="10%p" />
-        <Key android:codes="10020" android:keyLabel="&#x7B26;"   android:keyWidth="10%p" />
-        <Key android:codes="32"    android:keyLabel="&#x7A7A;&#x683C;" android:keyWidth="50%p" />
-        <Key android:codes="65292" android:keyLabel="&#xFF0C;"   android:keyWidth="10%p" />
-        <Key android:codes="12290" android:keyLabel="&#x3002;"   android:keyWidth="10%p" />
-        <Key android:codes="10"    android:keyLabel="&#x21B5;"   android:keyWidth="10%p" />
+        <Key android:codes="-101"  android:keyLabel="&#x4E2D;"   android:keyWidth="9%p" />
+        <Key android:codes="10020" android:keyLabel="&#x7B26;"   android:keyWidth="9%p" />
+        <Key android:codes="32"    android:keyLabel="&#x7A7A;&#x683C;" android:keyWidth="46%p" />
+        <Key android:codes="65292" android:keyLabel="&#xFF0C;"   android:keyWidth="9%p" />
+        <Key android:codes="12290" android:keyLabel="&#x3002;"   android:keyWidth="9%p" />
+        <Key android:codes="10"    android:keyLabel="&#x21B5;"   android:keyWidth="9%p" />
     </Row>
 </Keyboard>
