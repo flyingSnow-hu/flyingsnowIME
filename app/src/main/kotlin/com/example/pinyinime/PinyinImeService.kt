@@ -20,6 +20,7 @@ import android.widget.TextView
 
 class PinyinImeService : InputMethodService(),
     KeyboardView.OnKeyboardActionListener,
+    ImeKeyboardView.LongPressListener,
     YunmuBoardView.Listener,
     CandidateBarView.Listener {
 
@@ -58,6 +59,7 @@ class PinyinImeService : InputMethodService(),
         val root = layoutInflater.inflate(R.layout.input_view, null)
 
         keyboardView = root.findViewById(R.id.keyboard_view)
+        (keyboardView as? ImeKeyboardView)?.longPressListener = this
         yunmuBoard = root.findViewById(R.id.yunmu_board)
         candidateBar = root.findViewById(R.id.candidate_bar)
 
@@ -180,6 +182,17 @@ class PinyinImeService : InputMethodService(),
                 ic.commitText(primaryCode.toChar().toString(), 1)
             }
         }
+    }
+
+    override fun onDirectSymbolLongPress(): Boolean {
+        val ic = currentInputConnection ?: return false
+        flushBufferedTextBeforeDirectInput(ic)
+        if (inputMode == InputMode.ZH) {
+            commitSmartSymbol("“")
+        } else {
+            ic.commitText("“", 1)
+        }
+        return true
     }
 
     private fun cycleInputMode() {
@@ -393,20 +406,6 @@ class PinyinImeService : InputMethodService(),
             0,
             LinearLayout.LayoutParams.MATCH_PARENT,
             1f
-        ))
-
-        val closeBtn = TextView(this).apply {
-            text = "  关闭  "
-            textSize = 13f
-            gravity = Gravity.CENTER
-            setTextColor(0xFF333333.toInt())
-            setBackgroundColor(0x00000000)
-            isClickable = true; isFocusable = true
-            setOnClickListener { dismissSymbolPopup() }
-        }
-        headerRow.addView(closeBtn, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-            LinearLayout.LayoutParams.MATCH_PARENT
         ))
 
         root.addView(headerRow, LinearLayout.LayoutParams(

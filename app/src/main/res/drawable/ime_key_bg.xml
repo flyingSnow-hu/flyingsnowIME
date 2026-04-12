@@ -5,6 +5,7 @@
         <shape android:shape="rectangle">
             <corners android:radius="6dp" />
             <solid android:color="#BEC1C8" />
+            <stroke android:width="1dp" android:color="#9EA5B0" />
         </shape>
     </item>
     <!-- Normal: white face with 1dp dark-gray shadow at bottom -->
@@ -20,6 +21,7 @@
                 <shape android:shape="rectangle">
                     <corners android:radius="6dp" />
                     <solid android:color="#FFFFFF" />
+                    <stroke android:width="1dp" android:color="#B4BBC6" />
                 </shape>
             </item>
         </layer-list>

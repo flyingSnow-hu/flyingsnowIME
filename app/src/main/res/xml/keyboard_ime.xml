@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
-    android:horizontalGap="0dp"
-    android:keyHeight="56dp"
+    android:horizontalGap="2dp"
+    android:keyHeight="54dp"
     android:keyWidth="10%p"
-    android:verticalGap="0dp">
+    android:verticalGap="2dp">
 
     <!-- Row 0: 1–9 + 0 -->
     <Row>
