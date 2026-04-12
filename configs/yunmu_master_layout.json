@@ -37,6 +37,7 @@
       { "slotId": "O3", "rowIndex": 3, "columnIndex": 5, "groupId": "o", "yunmuId": "ou", "baseWidthWeight": 1.1, "movable": true },
 
       { "slotId": "U1", "rowIndex": 3, "columnIndex": 6, "groupId": "u", "yunmuId": "u", "baseWidthWeight": 1.0, "movable": true },
+      { "slotId": "U1B", "rowIndex": 3, "columnIndex": 7, "groupId": "u", "yunmuId": "biang", "baseWidthWeight": 1.0, "movable": true },
       { "slotId": "U2", "rowIndex": 3, "columnIndex": 7, "groupId": "u", "yunmuId": "ua", "baseWidthWeight": 1.1, "movable": true },
       { "slotId": "U3", "rowIndex": 3, "columnIndex": 8, "groupId": "u", "yunmuId": "uai", "baseWidthWeight": 1.25, "movable": true },
       { "slotId": "U4", "rowIndex": 3, "columnIndex": 9, "groupId": "u", "yunmuId": "uan", "baseWidthWeight": 1.25, "movable": true },

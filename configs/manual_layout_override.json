@@ -3,6 +3,18 @@
   "configVersion": "2026.04.11-v1",
   "updatedAt": "2026-04-11T00:00:00Z",
   "author": "copilot",
-  "changelog": "No manual overrides in first milestone",
-  "overrides": []
+  "changelog": "Manual override for b+biang slot and width",
+  "overrides": [
+    {
+      "targetScope": "shengmu_specific",
+      "targetShengmuId": "b",
+      "slotOverrides": [
+        { "yunmuId": "biang", "slotId": "U1B" }
+      ],
+      "widthOverrides": [
+        { "yunmuId": "biang", "widthWeight": 1.0 }
+      ],
+      "pinnedYunmuIds": ["biang"]
+    }
+  ]
 }
