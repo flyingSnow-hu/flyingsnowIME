@@ -147,13 +147,20 @@ class YunmuBoardView @JvmOverloads constructor(
                 else -> fillNormal
             }
             canvas.drawRoundRect(entry.rect, corner, corner, fill)
-            val label = entry.yunmuId ?: "\u232B"
+            val label = displayLabel(entry.yunmuId)
             val textSize = if (isDelete) deleteTextSize else 18f * density
             labelPaint.color = yunmuTextColor(entry.yunmuId)
             labelPaint.textSize = textSize
             val textY = entry.rect.centerY() + textSize * 0.35f
             canvas.drawText(label, entry.rect.centerX(), textY, labelPaint)
         }
+    }
+
+    private fun displayLabel(yunmuId: String?): String {
+        if (yunmuId == null) return "\u232B"
+        // Display-only special case: b + iang key shows the glyph.
+        if (layout?.shengmuId == "b" && yunmuId == "iang") return "𰻞"
+        return yunmuId
     }
 
     private fun yunmuTextColor(yunmuId: String?): Int {
