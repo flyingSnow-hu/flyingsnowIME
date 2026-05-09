@@ -186,6 +186,13 @@ class PinyinImeService : InputMethodService(),
 
     override fun onKeyLongPress(code: Int, output: String): Boolean {
         val ic = currentInputConnection ?: return false
+        if (inputMode == InputMode.EN && output.length == 1 && output[0] in 'A'..'Z') {
+            val previous = alphaBuffer.toString()
+            alphaBuffer.append(output[0].lowercaseChar())
+            refreshAlphaSuggestions(ic, previous + output)
+            return true
+        }
+
         flushBufferedTextBeforeDirectInput(ic)
         ic.commitText(output, 1)
         return true
@@ -284,7 +291,10 @@ class PinyinImeService : InputMethodService(),
         }
     }
 
-    private fun refreshAlphaSuggestions(ic: android.view.inputmethod.InputConnection) {
+    private fun refreshAlphaSuggestions(
+        ic: android.view.inputmethod.InputConnection,
+        displayRaw: String? = null
+    ) {
         val raw = alphaBuffer.toString()
         if (raw.isEmpty()) {
             ic.finishComposingText()
@@ -292,13 +302,14 @@ class PinyinImeService : InputMethodService(),
             return
         }
 
+        val display = displayRaw ?: raw
         val candidates = when (inputMode) {
             InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw)
             InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw)
             InputMode.ZH -> emptyList()
         }
-        ic.setComposingText(raw, 1)
-        candidateBar.showCandidates(raw, candidates)
+        ic.setComposingText(display, 1)
+        candidateBar.showCandidates(display, candidates)
         showCandidateLayer()
     }
 

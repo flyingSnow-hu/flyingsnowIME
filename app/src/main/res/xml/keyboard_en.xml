@@ -60,10 +60,8 @@
     <Row>
         <Key android:codes="-101" android:keyLabel="En" android:keyWidth="10%p" />
         <Key android:codes="39" android:keyLabel="'" android:keyWidth="10%p" />
-        <Key android:codes="44" android:keyLabel="," android:keyWidth="10%p" />
-        <Key android:codes="46" android:keyLabel="." android:keyWidth="10%p" />
         <Key android:codes="47" android:keyLabel="/" android:keyWidth="10%p" />
-        <Key android:codes="32" android:keyLabel="space" android:keyWidth="28%p" />
+        <Key android:codes="32" android:keyLabel="space" android:keyWidth="48%p" />
         <Key android:codes="63" android:keyLabel="?" android:keyWidth="10%p" />
         <Key android:codes="10" android:keyLabel="↵" android:keyWidth="12%p" />
     </Row>
