@@ -18,6 +18,12 @@ class ImeKeyboardView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : KeyboardView(context, attrs) {
 
+    enum class Mode {
+        ZH,
+        EN,
+        JA
+    }
+
     // Cache the last loaded resource so we can recreate Keyboard when the
     // view width changes (e.g. after screen off/on).
     private var lastKeyboardResId: Int = 0
@@ -41,6 +47,7 @@ class ImeKeyboardView @JvmOverloads constructor(
     }
 
     var longPressListener: LongPressListener? = null
+    var keyboardMode: Mode = Mode.ZH
 
     /** Key primary-code -> string emitted on long press */
     private val longPressMap: Map<Int, String> = mapOf(
@@ -88,6 +95,9 @@ class ImeKeyboardView @JvmOverloads constructor(
 
     override fun onLongPress(popupKey: Keyboard.Key?): Boolean {
         val code = popupKey?.codes?.firstOrNull() ?: return super.onLongPress(popupKey)
+        if (keyboardMode == Mode.EN && code in 97..122) {
+            return longPressListener?.onKeyLongPress(code, code.toChar().uppercaseChar().toString()) == true
+        }
         val output = longPressMap[code] ?: return super.onLongPress(popupKey)
         return longPressListener?.onKeyLongPress(code, output) == true
     }

@@ -54,7 +54,7 @@
         <Key android:codes="109" android:keyLabel="m" />
         <Key android:codes="44" android:keyLabel="," />
         <Key android:codes="46" android:keyLabel="." />
-        <Key android:codes="-5" android:keyIcon="@android:drawable/ic_input_delete" />
+        <Key android:codes="-5" android:keyLabel="&#x232B;" />
     </Row>
 
     <Row>

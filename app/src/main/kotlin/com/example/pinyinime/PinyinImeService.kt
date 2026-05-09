@@ -213,6 +213,11 @@ class PinyinImeService : InputMethodService(),
             InputMode.EN -> R.xml.keyboard_en
             InputMode.JA -> R.xml.keyboard_ja
         }
+        (keyboardView as? ImeKeyboardView)?.keyboardMode = when (inputMode) {
+            InputMode.ZH -> ImeKeyboardView.Mode.ZH
+            InputMode.EN -> ImeKeyboardView.Mode.EN
+            InputMode.JA -> ImeKeyboardView.Mode.JA
+        }
         (keyboardView as? ImeKeyboardView)?.loadKeyboard(keyboardRes)
             ?: run { keyboardView.keyboard = Keyboard(this, keyboardRes) }
     }
