@@ -210,128 +210,40 @@ foreach ($entry in @($map.shengmuMap)) {
 
     foreach ($rk in ($rowSlots.Keys | Sort-Object {[int]$_})) {
         $row = @($rowSlots[$rk] | Sort-Object columnIndex)
-        $eligible = @($row | Where-Object { $validSet.ContainsKey([string]$_.yunmuId) })
-        if ($eligible.Count -eq 0) { continue }
+        if ($row.Count -eq 0) { continue }
 
-        $placed = @()
-
-        # Keep designed positions; if a yunmu in this row is missing, neighbors will absorb width later.
-        foreach ($k in $eligible) {
-            $orig = [int]$k.columnIndex
-            $yunmu = [string]$k.yunmuId
-            $target = $orig
-
-            $placed += [pscustomobject]@{
-                shengmuId = $sid
-                yunmuId = $yunmu
-                rowIndex = [int]$rk
-                sourceCol = $orig
-                targetCol = $target
-                groupId = [string]$k.groupId
-                slotId = [string]$k.slotId
-                baseWidthWeight = [double]$k.baseWidthWeight
-            }
-        }
-
-        $bonusByYunmu = @{}
-        foreach ($p in $placed) {
-            $bonusByYunmu[[string]$p.yunmuId] = 0.0
-        }
-
-        # Redistribute missing key columns by contiguous blocks:
-        # if a column already has any placed key, it is considered occupied.
-        $occupiedCols = @{}
-        foreach ($p in $placed) {
-            $occupiedCols[[int]$p.targetCol] = $true
-        }
-
-        $missingByCol = @{}
+        $slotsByCol = @{}
         foreach ($s in $row) {
             $col = [int]$s.columnIndex
-            if ($occupiedCols.ContainsKey($col)) { continue }
-
-            $w = [double]$s.baseWidthWeight
-            if (-not $missingByCol.ContainsKey($col)) {
-                $missingByCol[$col] = $w
-            }
-            elseif ($w -gt [double]$missingByCol[$col]) {
-                # Multiple yunmu may share one physical key column; keep one column width.
-                $missingByCol[$col] = $w
-            }
+            if (-not $slotsByCol.ContainsKey($col)) { $slotsByCol[$col] = @() }
+            $slotsByCol[$col] += $s
         }
 
-        $missing = @(
-            $missingByCol.GetEnumerator() |
-            Sort-Object Name |
-            ForEach-Object {
-                [pscustomobject]@{
-                    columnIndex = [int]$_.Name
-                    baseWidthWeight = [double]$_.Value
-                }
-            }
-        )
+        foreach ($col in ($slotsByCol.Keys | Sort-Object)) {
+            $colSlots = @($slotsByCol[$col])
+            $eligible = @($colSlots | Where-Object { $validSet.ContainsKey([string]$_.yunmuId) })
 
-        # Each contiguous missing-column block is split to nearest left/right keys as a whole.
-        $blocks = @()
-        $current = $null
-        foreach ($m in $missing) {
-            $col = [int]$m.columnIndex
-            $w = [double]$m.baseWidthWeight
-            if ($null -eq $current) {
-                $current = [pscustomobject]@{
-                    startCol = $col
-                    endCol = $col
-                    totalWidth = $w
+            if ($eligible.Count -eq 0) {
+                $placeholderWidth = 1.0
+                foreach ($s in $colSlots) {
+                    $w = [double]$s.baseWidthWeight
+                    if ($w -gt $placeholderWidth) { $placeholderWidth = $w }
+                }
+
+                $keys += [pscustomobject]@{
+                    yunmuId = "__empty__"
+                    rowIndex = [int]$rk
+                    columnIndex = [int]$col
+                    groupId = "system"
+                    baseSlotId = "EMPTY_R${rk}C${col}"
+                    widthWeight = [double]$placeholderWidth
                 }
                 continue
             }
 
-            if ($col -eq ([int]$current.endCol + 1)) {
-                $current.endCol = $col
-                $current.totalWidth = [double]$current.totalWidth + $w
-            }
-            else {
-                $blocks += $current
-                $current = [pscustomobject]@{
-                    startCol = $col
-                    endCol = $col
-                    totalWidth = $w
-                }
-            }
-        }
-        if ($null -ne $current) { $blocks += $current }
-
-        foreach ($blk in $blocks) {
-            $left = @(
-                $placed |
-                Where-Object { [int]$_.targetCol -lt [int]$blk.startCol } |
-                Sort-Object targetCol -Descending
-            ) | Select-Object -First 1
-
-            $right = @(
-                $placed |
-                Where-Object { [int]$_.targetCol -gt [int]$blk.endCol } |
-                Sort-Object targetCol
-            ) | Select-Object -First 1
-
-            $bw = [double]$blk.totalWidth
-            if ($null -ne $left -and $null -ne $right) {
-                $bonusByYunmu[[string]$left.yunmuId] += ($bw / 2.0)
-                $bonusByYunmu[[string]$right.yunmuId] += ($bw / 2.0)
-            }
-            elseif ($null -ne $left) {
-                $bonusByYunmu[[string]$left.yunmuId] += $bw
-            }
-            elseif ($null -ne $right) {
-                $bonusByYunmu[[string]$right.yunmuId] += $bw
-            }
-        }
-
-        foreach ($p in $placed) {
+            foreach ($p in $eligible) {
             $displayYunmu = Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId $p.yunmuId
-            $finalWidth = [double]$p.baseWidthWeight + [double]$bonusByYunmu[[string]$p.yunmuId]
-            $cap = [double]$p.baseWidthWeight * $maxStretch
-            if ($finalWidth -gt $cap) { $finalWidth = $cap }
+            $finalWidth = [double]$p.baseWidthWeight
 
             # apply manual overrides (slot and width)
             foreach ($ok in (Get-OverrideKeyOrder -ShengmuId $sid)) {
@@ -339,7 +251,7 @@ foreach ($entry in @($map.shengmuMap)) {
                     $forcedSlotId = $slotOverrideIndex[$ok][$p.yunmuId]
                     $forcedSlot = Find-SlotById -AllSlots $slots -SlotId $forcedSlotId
                     if ($null -ne $forcedSlot) {
-                        $p.targetCol = [int]$forcedSlot.columnIndex
+                        $p.columnIndex = [int]$forcedSlot.columnIndex
                         $p.rowIndex = [int]$forcedSlot.rowIndex
                         $p.groupId = [string]$forcedSlot.groupId
                     }
@@ -352,10 +264,15 @@ foreach ($entry in @($map.shengmuMap)) {
                 }
             }
 
-            $p | Add-Member -NotePropertyName finalWidthWeight -NotePropertyValue $finalWidth
-
             $src = $slotByYunmu[$p.yunmuId]
-            $dist = [Math]::Abs([int]$p.rowIndex - [int]$src.rowIndex) + [Math]::Abs([int]$p.targetCol - [int]$src.columnIndex)
+            $targetRow = [int]$src.rowIndex
+            $targetCol = [int]$src.columnIndex
+            $targetGroup = [string]$src.groupId
+            if ($null -ne $p.rowIndex) { $targetRow = [int]$p.rowIndex }
+            if ($null -ne $p.columnIndex) { $targetCol = [int]$p.columnIndex }
+            if ($null -ne $p.groupId) { $targetGroup = [string]$p.groupId }
+
+            $dist = [Math]::Abs($targetRow - [int]$src.rowIndex) + [Math]::Abs($targetCol - [int]$src.columnIndex)
 
             $movementEntries += [pscustomobject]@{
                 shengmuId = $sid
@@ -363,20 +280,21 @@ foreach ($entry in @($map.shengmuMap)) {
                 sourceSlotId = [string]$src.slotId
                 sourceRow = [int]$src.rowIndex
                 sourceCol = [int]$src.columnIndex
-                targetRow = [int]$p.rowIndex
-                targetCol = [int]$p.targetCol
+                targetRow = $targetRow
+                targetCol = $targetCol
                 manhattanDistance = $dist
-                finalWidthWeight = [double]$p.finalWidthWeight
+                finalWidthWeight = [double]$finalWidth
             }
 
             $keys += [pscustomobject]@{
                 yunmuId = $displayYunmu
-                rowIndex = [int]$p.rowIndex
-                columnIndex = [int]$p.targetCol
-                groupId = [string]$p.groupId
+                rowIndex = $targetRow
+                columnIndex = $targetCol
+                groupId = $targetGroup
                 baseSlotId = [string]$p.slotId
-                widthWeight = [double]$p.finalWidthWeight
+                widthWeight = [double]$finalWidth
             }
+        }
         }
     }
 

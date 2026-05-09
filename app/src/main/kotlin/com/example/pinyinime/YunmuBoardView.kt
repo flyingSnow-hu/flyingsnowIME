@@ -38,8 +38,8 @@ class YunmuBoardView @JvmOverloads constructor(
     private val padV get() = PAD_V_DP * density
     private val corner get() = CORNER_DP * density
 
-    // Computed: (key or null for delete) -> bounding rect
-    private data class KeyEntry(val yunmuId: String?, val rect: RectF)  // null = delete
+    // Computed key rects; delete and empty placeholders are represented by special ids.
+    private data class KeyEntry(val yunmuId: String, val rect: RectF)
 
     private val keyEntries = mutableListOf<KeyEntry>()
     private var pressedIndex = -1
@@ -94,10 +94,9 @@ class YunmuBoardView @JvmOverloads constructor(
             var curX = 0f
             for (key in row) {
                 val kw = (key.width.toFloat() / totalWeight) * w
-                val mappedYunmu = if (key.yunmuId == DELETE_KEY_ID) null else key.yunmuId
                 keyEntries.add(
                     KeyEntry(
-                        yunmuId = mappedYunmu,
+                        yunmuId = key.yunmuId,
                         rect = RectF(
                             curX + padH / 2,
                             top + padV / 2,
@@ -127,7 +126,11 @@ class YunmuBoardView @JvmOverloads constructor(
         val shadowOff = 1.5f * density
         for ((idx, entry) in keyEntries.withIndex()) {
             val isPressed = idx == pressedIndex
-            val isDelete = entry.yunmuId == null
+            val isDelete = entry.yunmuId == DELETE_KEY_ID
+            val isEmpty = entry.yunmuId == EMPTY_KEY_ID
+            if (isEmpty) {
+                continue
+            }
             // Shadow (only for non-pressed)
             if (!isPressed) {
                 val sr = RectF(entry.rect.left, entry.rect.top + shadowOff,
@@ -169,15 +172,15 @@ class YunmuBoardView @JvmOverloads constructor(
         return scaled.coerceIn(minLabelTextSize, baseSize)
     }
 
-    private fun displayLabel(yunmuId: String?): String {
-        if (yunmuId == null) return "\u232B"
+    private fun displayLabel(yunmuId: String): String {
+        if (yunmuId == DELETE_KEY_ID) return "\u232B"
         // Display-only special case: b + iang key shows the glyph.
         if (layout?.shengmuId == "b" && yunmuId == "iang") return "𰻞"
         return yunmuId
     }
 
-    private fun yunmuTextColor(yunmuId: String?): Int {
-        if (yunmuId == null) return Color.BLACK
+    private fun yunmuTextColor(yunmuId: String): Int {
+        if (yunmuId == DELETE_KEY_ID) return Color.BLACK
         return when {
             yunmuId.startsWith("a") -> Color.parseColor("#FFB86C6C")
             yunmuId.startsWith("o") || yunmuId.startsWith("e") -> Color.parseColor("#FF6EA877")
@@ -203,7 +206,8 @@ class YunmuBoardView @JvmOverloads constructor(
                 invalidate()
                 if (idx >= 0) {
                     val entry = keyEntries[idx]
-                    if (entry.yunmuId == null) listener?.onDeletePressed()
+                    if (entry.yunmuId == DELETE_KEY_ID) listener?.onDeletePressed()
+                    else if (entry.yunmuId == EMPTY_KEY_ID) { }
                     else listener?.onYunmuSelected(entry.yunmuId)
                 }
             }
@@ -213,10 +217,11 @@ class YunmuBoardView @JvmOverloads constructor(
     }
 
     private fun indexAt(x: Float, y: Float): Int =
-        keyEntries.indexOfFirst { it.rect.contains(x, y) }
+        keyEntries.indexOfFirst { it.rect.contains(x, y) && it.yunmuId != EMPTY_KEY_ID }
 
     companion object {
         private const val DELETE_KEY_ID = "__delete__"
+        private const val EMPTY_KEY_ID = "__empty__"
         private const val KEY_H_DP = 52f
         private const val PAD_H_DP = 4f
         private const val PAD_V_DP = 4f
