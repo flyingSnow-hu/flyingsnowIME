@@ -138,8 +138,8 @@ object DictQueryEngine {
 
         return candidates.sortedWith(
             compareByDescending<Candidate> { wordLength(it.word) }
-                .thenBy { it.freq }
                 .thenByDescending { stat(it)?.count ?: 0 }
+                .thenBy { it.freq }
                 .thenByDescending { stat(it)?.lastUsedAt ?: 0L }
                 .thenByDescending { it.syllablesConsumed }
                 .thenByDescending { isCommonCjk(it.word) }
