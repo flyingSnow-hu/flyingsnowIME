@@ -11,7 +11,7 @@ import java.io.File
  */
 object DictDBHelper {
     private const val DB_NAME = "pinyin_dict.db"
-    private const val DB_VERSION = 4  // bump this to force re-copy on update
+    private const val DB_VERSION = 5  // bump this to force re-copy on update
 
     @Volatile private var db: SQLiteDatabase? = null
 
