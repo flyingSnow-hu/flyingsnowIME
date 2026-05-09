@@ -1,7 +1,7 @@
 ﻿{
     "schemaVersion":  "1.0.0",
     "runtimeVersion":  "2026.04.11-v1",
-    "generatedAt":  "2026-05-09T21:32:37.5405555+08:00",
+    "generatedAt":  "2026-05-09T22:37:13.4098505+08:00",
     "source":  {
                    "masterLayoutId":  "yunmu_master_v1",
                    "generationMode":  "compact",
@@ -347,7 +347,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -379,7 +379,7 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "iao",
+                                         "yunmuId":  "iang",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "i",
@@ -387,25 +387,17 @@
                                          "baseSlotId":  "D_R1C6_1"
                                      },
                                      {
-                                         "yunmuId":  "ie",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
-                                         "group":  "i",
+                                         "group":  "u",
                                          "width":  1,
                                          "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
-                                     },
-                                     {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -435,15 +427,23 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  1.5,
+                                         "width":  1,
                                          "baseSlotId":  "D_R2C4_1"
                                      },
                                      {
                                          "yunmuId":  "ian",
+                                         "row":  2,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R2C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iao",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "i",
@@ -451,23 +451,15 @@
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
-                                         "yunmuId":  "iang",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_1"
-                                     },
-                                     {
                                          "yunmuId":  "o",
                                          "row":  2,
                                          "col":  8,
                                          "group":  "o",
-                                         "width":  2,
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R2C8_1"
                                      },
                                      {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -475,20 +467,28 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
-                                         "width":  2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "in",
+                                         "yunmuId":  "ing",
                                          "row":  3,
-                                         "col":  5,
+                                         "col":  3,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R3C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ie",
+                                         "row":  3,
+                                         "col":  4,
                                          "group":  "i",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C5_1"
+                                         "baseSlotId":  "D_R3C4_1"
                                      }
                                  ]
                     },
@@ -514,7 +514,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -550,21 +550,29 @@
                                          "row":  1,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R1C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ui",
+                                         "row":  1,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
-                                         "width":  2,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "width":  1,
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -586,31 +594,7 @@
                                          "baseSlotId":  "D_R2C2_1"
                                      },
                                      {
-                                         "yunmuId":  "ui",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "u",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -618,7 +602,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -626,28 +610,44 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -676,7 +676,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -716,7 +716,7 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "uai",
+                                         "yunmuId":  "ui",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "u",
@@ -724,25 +724,17 @@
                                          "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
-                                         "yunmuId":  "uang",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -764,7 +756,7 @@
                                          "baseSlotId":  "D_R2C2_1"
                                      },
                                      {
-                                         "yunmuId":  "ua",
+                                         "yunmuId":  "uai",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "u",
@@ -772,31 +764,15 @@
                                          "baseSlotId":  "D_R2C6_2"
                                      },
                                      {
-                                         "yunmuId":  "ui",
+                                         "yunmuId":  "ua",
                                          "row":  2,
                                          "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
+                                         "width":  2,
+                                         "baseSlotId":  "D_R2C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -804,7 +780,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -812,28 +788,52 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uang",
+                                         "row":  4,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C6_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -865,7 +865,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -905,33 +905,25 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "iao",
+                                         "yunmuId":  "ui",
                                          "row":  1,
                                          "col":  6,
-                                         "group":  "i",
+                                         "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C6_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ie",
-                                         "row":  1,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C7_1"
+                                         "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -957,51 +949,27 @@
                                          "row":  2,
                                          "col":  3,
                                          "group":  "e",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C3_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ing",
-                                         "row":  2,
-                                         "col":  4,
-                                         "group":  "i",
                                          "width":  1.5,
-                                         "baseSlotId":  "D_R2C4_1"
+                                         "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
                                          "yunmuId":  "ian",
                                          "row":  2,
-                                         "col":  6,
+                                         "col":  5,
                                          "group":  "i",
                                          "width":  1.5,
+                                         "baseSlotId":  "D_R2C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iao",
+                                         "row":  2,
+                                         "col":  6,
+                                         "group":  "i",
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
-                                         "yunmuId":  "ui",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -1009,23 +977,39 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
-                                         "width":  2.2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "iu",
+                                         "yunmuId":  "ing",
+                                         "row":  3,
+                                         "col":  3,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R3C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ie",
+                                         "row":  3,
+                                         "col":  4,
+                                         "group":  "i",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R3C4_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uan",
                                          "row":  3,
                                          "col":  6,
-                                         "group":  "i",
-                                         "width":  2.2,
+                                         "group":  "u",
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uo",
                                          "row":  3,
                                          "col":  7,
                                          "group":  "u",
@@ -1033,20 +1017,36 @@
                                          "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uo",
+                                         "yunmuId":  "ong",
                                          "row":  3,
                                          "col":  8,
-                                         "group":  "u",
+                                         "group":  "o",
                                          "width":  1,
                                          "baseSlotId":  "D_R3C8_1"
                                      },
                                      {
-                                         "yunmuId":  "ong",
-                                         "row":  3,
-                                         "col":  9,
+                                         "yunmuId":  "iu",
+                                         "row":  4,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -1065,19 +1065,11 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
-                                         "row":  1,
-                                         "col":  1,
-                                         "group":  "a",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C1_1"
-                                     },
-                                     {
                                          "yunmuId":  "eng",
                                          "row":  1,
                                          "col":  2,
                                          "group":  "e",
-                                         "width":  1.5,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R1C2_1"
                                      },
                                      {
@@ -1091,15 +1083,15 @@
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "width":  2,
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -1137,12 +1129,20 @@
                                          "baseSlotId":  "D_R2C8_1"
                                      },
                                      {
+                                         "yunmuId":  "ang",
+                                         "row":  3,
+                                         "col":  1,
+                                         "group":  "a",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R3C1_1"
+                                     },
+                                     {
                                          "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
+                                         "row":  4,
+                                         "col":  8,
                                          "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -1171,7 +1171,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -1203,7 +1203,7 @@
                                          "baseSlotId":  "D_R1C4_1"
                                      },
                                      {
-                                         "yunmuId":  "uai",
+                                         "yunmuId":  "ui",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "u",
@@ -1211,25 +1211,17 @@
                                          "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
-                                         "yunmuId":  "uang",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -1259,7 +1251,7 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ua",
+                                         "yunmuId":  "uai",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "u",
@@ -1267,31 +1259,15 @@
                                          "baseSlotId":  "D_R2C6_2"
                                      },
                                      {
-                                         "yunmuId":  "ui",
+                                         "yunmuId":  "ua",
                                          "row":  2,
                                          "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
+                                         "width":  2,
+                                         "baseSlotId":  "D_R2C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -1299,7 +1275,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -1307,28 +1283,52 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uang",
+                                         "row":  4,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C6_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -1357,7 +1357,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -1389,7 +1389,7 @@
                                          "baseSlotId":  "D_R1C4_1"
                                      },
                                      {
-                                         "yunmuId":  "uai",
+                                         "yunmuId":  "ui",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "u",
@@ -1397,25 +1397,17 @@
                                          "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
-                                         "yunmuId":  "uang",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -1445,7 +1437,7 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ua",
+                                         "yunmuId":  "uai",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "u",
@@ -1453,31 +1445,15 @@
                                          "baseSlotId":  "D_R2C6_2"
                                      },
                                      {
-                                         "yunmuId":  "ui",
+                                         "yunmuId":  "ua",
                                          "row":  2,
                                          "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
+                                         "width":  2,
+                                         "baseSlotId":  "D_R2C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -1485,7 +1461,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -1493,28 +1469,52 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uang",
+                                         "row":  4,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C6_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -1554,47 +1554,31 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "iao",
+                                         "yunmuId":  "iang",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C6_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ie",
-                                         "row":  1,
-                                         "col":  7,
-                                         "group":  "i",
                                          "width":  2,
-                                         "baseSlotId":  "D_R1C7_1"
+                                         "baseSlotId":  "D_R1C6_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
                                      },
                                      {
-                                         "yunmuId":  "un",
-                                         "row":  2,
-                                         "col":  3,
-                                         "group":  "ü",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C3_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C4_1"
                                      },
                                      {
-                                         "yunmuId":  "iong",
+                                         "yunmuId":  "ian",
                                          "row":  2,
                                          "col":  5,
                                          "group":  "i",
@@ -1602,60 +1586,76 @@
                                          "baseSlotId":  "D_R2C5_1"
                                      },
                                      {
-                                         "yunmuId":  "ian",
+                                         "yunmuId":  "iao",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
-                                         "yunmuId":  "iang",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C7_1"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  3,
-                                         "col":  2,
-                                         "group":  "ü",
-                                         "width":  2,
-                                         "baseSlotId":  "D_R3C2_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ue",
+                                         "yunmuId":  "ing",
                                          "row":  3,
                                          "col":  3,
-                                         "group":  "ü",
-                                         "width":  1,
+                                         "group":  "i",
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R3C3_1"
                                      },
                                      {
-                                         "yunmuId":  "u",
+                                         "yunmuId":  "ie",
                                          "row":  3,
                                          "col":  4,
-                                         "group":  "ü",
+                                         "group":  "i",
                                          "width":  1,
                                          "baseSlotId":  "D_R3C4_1"
                                      },
                                      {
-                                         "yunmuId":  "in",
+                                         "yunmuId":  "iong",
                                          "row":  3,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R3C5_1"
                                      },
                                      {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  1,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C1_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ue",
+                                         "row":  4,
+                                         "col":  2,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C2_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uan",
+                                         "row":  4,
+                                         "col":  3,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "u",
+                                         "row":  4,
+                                         "col":  4,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C4_1"
+                                     },
+                                     {
                                          "yunmuId":  "iu",
-                                         "row":  3,
-                                         "col":  6,
+                                         "row":  4,
+                                         "col":  5,
                                          "group":  "i",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C6_1"
+                                         "baseSlotId":  "D_R4C5_1"
                                      }
                                  ]
                     },
@@ -1684,7 +1684,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -1716,7 +1716,7 @@
                                          "baseSlotId":  "D_R1C4_1"
                                      },
                                      {
-                                         "yunmuId":  "uai",
+                                         "yunmuId":  "ui",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "u",
@@ -1724,25 +1724,17 @@
                                          "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
-                                         "yunmuId":  "uang",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -1772,7 +1764,7 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ua",
+                                         "yunmuId":  "uai",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "u",
@@ -1780,31 +1772,15 @@
                                          "baseSlotId":  "D_R2C6_2"
                                      },
                                      {
-                                         "yunmuId":  "ui",
+                                         "yunmuId":  "ua",
                                          "row":  2,
                                          "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
+                                         "width":  2,
+                                         "baseSlotId":  "D_R2C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -1812,7 +1788,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -1820,28 +1796,52 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uang",
+                                         "row":  4,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C6_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -1876,7 +1876,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -1916,7 +1916,7 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "iao",
+                                         "yunmuId":  "iang",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "i",
@@ -1924,25 +1924,17 @@
                                          "baseSlotId":  "D_R1C6_1"
                                      },
                                      {
-                                         "yunmuId":  "ie",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
-                                         "group":  "i",
+                                         "group":  "u",
                                          "width":  1,
                                          "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
-                                     },
-                                     {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -1972,47 +1964,31 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  1.5,
+                                         "width":  1,
                                          "baseSlotId":  "D_R2C4_1"
                                      },
                                      {
                                          "yunmuId":  "ian",
                                          "row":  2,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R2C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iao",
+                                         "row":  2,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1.5,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
-                                         "yunmuId":  "iang",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_1"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -2020,7 +1996,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -2028,39 +2004,31 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "üe",
+                                         "yunmuId":  "ing",
                                          "row":  3,
                                          "col":  3,
-                                         "group":  "ü",
+                                         "group":  "i",
                                          "width":  1,
                                          "baseSlotId":  "D_R3C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ü",
+                                         "yunmuId":  "ie",
                                          "row":  3,
                                          "col":  4,
-                                         "group":  "ü",
-                                         "width":  1,
+                                         "group":  "i",
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R3C4_1"
                                      },
                                      {
-                                         "yunmuId":  "in",
-                                         "row":  3,
-                                         "col":  5,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R3C5_1"
-                                     },
-                                     {
-                                         "yunmuId":  "iu",
+                                         "yunmuId":  "uan",
                                          "row":  3,
                                          "col":  6,
-                                         "group":  "i",
-                                         "width":  1,
+                                         "group":  "u",
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uo",
                                          "row":  3,
                                          "col":  7,
                                          "group":  "u",
@@ -2068,20 +2036,52 @@
                                          "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uo",
+                                         "yunmuId":  "ong",
                                          "row":  3,
                                          "col":  8,
-                                         "group":  "u",
+                                         "group":  "o",
                                          "width":  1,
                                          "baseSlotId":  "D_R3C8_1"
                                      },
                                      {
-                                         "yunmuId":  "ong",
-                                         "row":  3,
-                                         "col":  9,
+                                         "yunmuId":  "üe",
+                                         "row":  4,
+                                         "col":  2,
+                                         "group":  "ü",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C2_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ü",
+                                         "row":  4,
+                                         "col":  4,
+                                         "group":  "ü",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R4C4_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iu",
+                                         "row":  4,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R4C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -2110,7 +2110,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -2146,37 +2146,21 @@
                                          "row":  1,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R1C5_1"
-                                     },
-                                     {
-                                         "yunmuId":  "iao",
-                                         "row":  1,
-                                         "col":  6,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C6_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ie",
-                                         "row":  1,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -2206,19 +2190,27 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  1.5,
+                                         "width":  1,
                                          "baseSlotId":  "D_R2C4_1"
                                      },
                                      {
                                          "yunmuId":  "ian",
                                          "row":  2,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R2C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iao",
+                                         "row":  2,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  2,
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
@@ -2230,15 +2222,7 @@
                                          "baseSlotId":  "D_R2C8_1"
                                      },
                                      {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -2246,28 +2230,44 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
-                                         "width":  2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "in",
+                                         "yunmuId":  "ing",
                                          "row":  3,
-                                         "col":  5,
+                                         "col":  3,
                                          "group":  "i",
-                                         "width":  2,
-                                         "baseSlotId":  "D_R3C5_1"
+                                         "width":  1,
+                                         "baseSlotId":  "D_R3C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ie",
+                                         "row":  3,
+                                         "col":  4,
+                                         "group":  "i",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R3C4_1"
                                      },
                                      {
                                          "yunmuId":  "iu",
-                                         "row":  3,
-                                         "col":  6,
+                                         "row":  4,
+                                         "col":  5,
                                          "group":  "i",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C6_1"
+                                         "baseSlotId":  "D_R4C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  2,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -2302,7 +2302,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -2342,7 +2342,7 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "iao",
+                                         "yunmuId":  "iang",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "i",
@@ -2350,25 +2350,17 @@
                                          "baseSlotId":  "D_R1C6_1"
                                      },
                                      {
-                                         "yunmuId":  "ie",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
-                                         "group":  "i",
+                                         "group":  "u",
                                          "width":  1,
                                          "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
-                                     },
-                                     {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -2398,47 +2390,31 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  1.5,
+                                         "width":  1,
                                          "baseSlotId":  "D_R2C4_1"
                                      },
                                      {
                                          "yunmuId":  "ian",
                                          "row":  2,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R2C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iao",
+                                         "row":  2,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1.5,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
-                                         "yunmuId":  "iang",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_1"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -2446,7 +2422,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -2454,39 +2430,31 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "üe",
+                                         "yunmuId":  "ing",
                                          "row":  3,
                                          "col":  3,
-                                         "group":  "ü",
+                                         "group":  "i",
                                          "width":  1,
                                          "baseSlotId":  "D_R3C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ü",
+                                         "yunmuId":  "ie",
                                          "row":  3,
                                          "col":  4,
-                                         "group":  "ü",
-                                         "width":  1,
+                                         "group":  "i",
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R3C4_1"
                                      },
                                      {
-                                         "yunmuId":  "in",
-                                         "row":  3,
-                                         "col":  5,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R3C5_1"
-                                     },
-                                     {
-                                         "yunmuId":  "iu",
+                                         "yunmuId":  "uan",
                                          "row":  3,
                                          "col":  6,
-                                         "group":  "i",
-                                         "width":  1,
+                                         "group":  "u",
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uo",
                                          "row":  3,
                                          "col":  7,
                                          "group":  "u",
@@ -2494,20 +2462,52 @@
                                          "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uo",
+                                         "yunmuId":  "ong",
                                          "row":  3,
                                          "col":  8,
-                                         "group":  "u",
+                                         "group":  "o",
                                          "width":  1,
                                          "baseSlotId":  "D_R3C8_1"
                                      },
                                      {
-                                         "yunmuId":  "ong",
-                                         "row":  3,
-                                         "col":  9,
+                                         "yunmuId":  "üe",
+                                         "row":  4,
+                                         "col":  2,
+                                         "group":  "ü",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C2_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ü",
+                                         "row":  4,
+                                         "col":  4,
+                                         "group":  "ü",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R4C4_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iu",
+                                         "row":  4,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R4C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -2534,7 +2534,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -2562,37 +2562,21 @@
                                          "row":  1,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R1C5_1"
-                                     },
-                                     {
-                                         "yunmuId":  "iao",
-                                         "row":  1,
-                                         "col":  6,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C6_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ie",
-                                         "row":  1,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -2622,19 +2606,27 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  1.5,
+                                         "width":  1,
                                          "baseSlotId":  "D_R2C4_1"
                                      },
                                      {
                                          "yunmuId":  "ian",
                                          "row":  2,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R2C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iao",
+                                         "row":  2,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  2,
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
@@ -2646,15 +2638,7 @@
                                          "baseSlotId":  "D_R2C8_1"
                                      },
                                      {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -2662,20 +2646,36 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
-                                         "width":  2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "in",
+                                         "yunmuId":  "ing",
                                          "row":  3,
-                                         "col":  5,
+                                         "col":  3,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R3C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ie",
+                                         "row":  3,
+                                         "col":  4,
                                          "group":  "i",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C5_1"
+                                         "baseSlotId":  "D_R3C4_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -2715,47 +2715,31 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "iao",
+                                         "yunmuId":  "iang",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C6_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ie",
-                                         "row":  1,
-                                         "col":  7,
-                                         "group":  "i",
                                          "width":  2,
-                                         "baseSlotId":  "D_R1C7_1"
+                                         "baseSlotId":  "D_R1C6_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
                                      },
                                      {
-                                         "yunmuId":  "un",
-                                         "row":  2,
-                                         "col":  3,
-                                         "group":  "ü",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C3_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C4_1"
                                      },
                                      {
-                                         "yunmuId":  "iong",
+                                         "yunmuId":  "ian",
                                          "row":  2,
                                          "col":  5,
                                          "group":  "i",
@@ -2763,60 +2747,76 @@
                                          "baseSlotId":  "D_R2C5_1"
                                      },
                                      {
-                                         "yunmuId":  "ian",
+                                         "yunmuId":  "iao",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
-                                         "yunmuId":  "iang",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C7_1"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  3,
-                                         "col":  2,
-                                         "group":  "ü",
-                                         "width":  2,
-                                         "baseSlotId":  "D_R3C2_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ue",
+                                         "yunmuId":  "ing",
                                          "row":  3,
                                          "col":  3,
-                                         "group":  "ü",
-                                         "width":  1,
+                                         "group":  "i",
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R3C3_1"
                                      },
                                      {
-                                         "yunmuId":  "u",
+                                         "yunmuId":  "ie",
                                          "row":  3,
                                          "col":  4,
-                                         "group":  "ü",
+                                         "group":  "i",
                                          "width":  1,
                                          "baseSlotId":  "D_R3C4_1"
                                      },
                                      {
-                                         "yunmuId":  "in",
+                                         "yunmuId":  "iong",
                                          "row":  3,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R3C5_1"
                                      },
                                      {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  1,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C1_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ue",
+                                         "row":  4,
+                                         "col":  2,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C2_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uan",
+                                         "row":  4,
+                                         "col":  3,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "u",
+                                         "row":  4,
+                                         "col":  4,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C4_1"
+                                     },
+                                     {
                                          "yunmuId":  "iu",
-                                         "row":  3,
-                                         "col":  6,
+                                         "row":  4,
+                                         "col":  5,
                                          "group":  "i",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C6_1"
+                                         "baseSlotId":  "D_R4C5_1"
                                      }
                                  ]
                     },
@@ -2841,19 +2841,11 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
-                                         "row":  1,
-                                         "col":  1,
-                                         "group":  "a",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C1_1"
-                                     },
-                                     {
                                          "yunmuId":  "eng",
                                          "row":  1,
                                          "col":  2,
                                          "group":  "e",
-                                         "width":  1,
+                                         "width":  2,
                                          "baseSlotId":  "D_R1C2_1"
                                      },
                                      {
@@ -2877,21 +2869,29 @@
                                          "row":  1,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R1C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ui",
+                                         "row":  1,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
-                                         "width":  2,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "width":  1,
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -2907,66 +2907,66 @@
                                      {
                                          "yunmuId":  "ua",
                                          "row":  2,
-                                         "col":  6,
-                                         "group":  "u",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C6_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ui",
-                                         "row":  2,
                                          "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R2C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
+                                         "yunmuId":  "ang",
+                                         "row":  3,
+                                         "col":  1,
+                                         "group":  "a",
                                          "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
+                                         "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
                                          "yunmuId":  "ao",
                                          "row":  3,
-                                         "col":  1,
+                                         "col":  2,
                                          "group":  "a",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C1_1"
+                                         "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -2992,7 +2992,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -3028,21 +3028,29 @@
                                          "row":  1,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R1C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ui",
+                                         "row":  1,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
-                                         "width":  2,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "width":  1,
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -3064,31 +3072,7 @@
                                          "baseSlotId":  "D_R2C2_1"
                                      },
                                      {
-                                         "yunmuId":  "ui",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "u",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -3096,7 +3080,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -3104,28 +3088,44 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -3154,7 +3154,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -3194,7 +3194,7 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "uai",
+                                         "yunmuId":  "ui",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "u",
@@ -3202,25 +3202,17 @@
                                          "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
-                                         "yunmuId":  "uang",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -3250,7 +3242,7 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ua",
+                                         "yunmuId":  "uai",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "u",
@@ -3258,31 +3250,15 @@
                                          "baseSlotId":  "D_R2C6_2"
                                      },
                                      {
-                                         "yunmuId":  "ui",
+                                         "yunmuId":  "ua",
                                          "row":  2,
                                          "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
+                                         "width":  2,
+                                         "baseSlotId":  "D_R2C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -3290,7 +3266,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -3298,20 +3274,44 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  2,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uang",
+                                         "row":  4,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C6_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -3340,7 +3340,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -3372,33 +3372,25 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "iao",
+                                         "yunmuId":  "ui",
                                          "row":  1,
                                          "col":  6,
-                                         "group":  "i",
+                                         "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C6_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ie",
-                                         "row":  1,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C7_1"
+                                         "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -3416,51 +3408,27 @@
                                          "row":  2,
                                          "col":  2,
                                          "group":  "a",
-                                         "width":  1.5,
-                                         "baseSlotId":  "D_R2C2_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ing",
-                                         "row":  2,
-                                         "col":  4,
-                                         "group":  "i",
                                          "width":  2,
-                                         "baseSlotId":  "D_R2C4_1"
+                                         "baseSlotId":  "D_R2C2_1"
                                      },
                                      {
                                          "yunmuId":  "ian",
                                          "row":  2,
+                                         "col":  5,
+                                         "group":  "i",
+                                         "width":  2,
+                                         "baseSlotId":  "D_R2C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "iao",
+                                         "row":  2,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1.5,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
-                                         "yunmuId":  "ui",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -3468,36 +3436,68 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
-                                         "width":  2.2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "ing",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  3,
+                                         "group":  "i",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R3C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ie",
+                                         "row":  3,
+                                         "col":  4,
+                                         "group":  "i",
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R3C4_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uan",
+                                         "row":  3,
+                                         "col":  6,
                                          "group":  "u",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "width":  1.5,
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -3516,7 +3516,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -3542,15 +3542,15 @@
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "width":  2,
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -3588,12 +3588,12 @@
                                          "baseSlotId":  "D_R2C8_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ang",
                                          "row":  3,
-                                         "col":  2,
+                                         "col":  1,
                                          "group":  "a",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C2_1"
+                                         "baseSlotId":  "D_R3C1_1"
                                      }
                                  ]
                     },
@@ -3633,47 +3633,31 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "iao",
+                                         "yunmuId":  "iang",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C6_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ie",
-                                         "row":  1,
-                                         "col":  7,
-                                         "group":  "i",
                                          "width":  2,
-                                         "baseSlotId":  "D_R1C7_1"
+                                         "baseSlotId":  "D_R1C6_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
                                      },
                                      {
-                                         "yunmuId":  "un",
-                                         "row":  2,
-                                         "col":  3,
-                                         "group":  "ü",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C3_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C4_1"
                                      },
                                      {
-                                         "yunmuId":  "iong",
+                                         "yunmuId":  "ian",
                                          "row":  2,
                                          "col":  5,
                                          "group":  "i",
@@ -3681,60 +3665,76 @@
                                          "baseSlotId":  "D_R2C5_1"
                                      },
                                      {
-                                         "yunmuId":  "ian",
+                                         "yunmuId":  "iao",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R2C6_1"
                                      },
                                      {
-                                         "yunmuId":  "iang",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "i",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C7_1"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  3,
-                                         "col":  2,
-                                         "group":  "ü",
-                                         "width":  2,
-                                         "baseSlotId":  "D_R3C2_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ue",
+                                         "yunmuId":  "ing",
                                          "row":  3,
                                          "col":  3,
-                                         "group":  "ü",
-                                         "width":  1,
+                                         "group":  "i",
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R3C3_1"
                                      },
                                      {
-                                         "yunmuId":  "u",
+                                         "yunmuId":  "ie",
                                          "row":  3,
                                          "col":  4,
-                                         "group":  "ü",
+                                         "group":  "i",
                                          "width":  1,
                                          "baseSlotId":  "D_R3C4_1"
                                      },
                                      {
-                                         "yunmuId":  "in",
+                                         "yunmuId":  "iong",
                                          "row":  3,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  1,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R3C5_1"
                                      },
                                      {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  1,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C1_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ue",
+                                         "row":  4,
+                                         "col":  2,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C2_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uan",
+                                         "row":  4,
+                                         "col":  3,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "u",
+                                         "row":  4,
+                                         "col":  4,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C4_1"
+                                     },
+                                     {
                                          "yunmuId":  "iu",
-                                         "row":  3,
-                                         "col":  6,
+                                         "row":  4,
+                                         "col":  5,
                                          "group":  "i",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C6_1"
+                                         "baseSlotId":  "D_R4C5_1"
                                      }
                                  ]
                     },
@@ -3759,19 +3759,11 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
-                                         "row":  1,
-                                         "col":  1,
-                                         "group":  "a",
-                                         "width":  1.5,
-                                         "baseSlotId":  "D_R1C1_1"
-                                     },
-                                     {
                                          "yunmuId":  "e",
                                          "row":  1,
                                          "col":  3,
                                          "group":  "e",
-                                         "width":  2,
+                                         "width":  2.2,
                                          "baseSlotId":  "D_R1C3_1"
                                      },
                                      {
@@ -3785,7 +3777,7 @@
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -3803,19 +3795,11 @@
                                          "row":  2,
                                          "col":  2,
                                          "group":  "a",
-                                         "width":  1,
+                                         "width":  1.5,
                                          "baseSlotId":  "D_R2C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
-                                         "row":  2,
-                                         "col":  3,
-                                         "group":  "ü",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C3_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ing",
+                                         "yunmuId":  "in",
                                          "row":  2,
                                          "col":  4,
                                          "group":  "i",
@@ -3831,15 +3815,7 @@
                                          "baseSlotId":  "D_R2C8_1"
                                      },
                                      {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -3847,44 +3823,68 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "uan",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
-                                         "group":  "ü",
+                                         "group":  "a",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C2_2"
+                                         "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "ue",
+                                         "yunmuId":  "ing",
                                          "row":  3,
                                          "col":  3,
-                                         "group":  "ü",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R3C3_1"
-                                     },
-                                     {
-                                         "yunmuId":  "u",
-                                         "row":  3,
-                                         "col":  4,
-                                         "group":  "ü",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R3C4_1"
-                                     },
-                                     {
-                                         "yunmuId":  "in",
-                                         "row":  3,
-                                         "col":  5,
                                          "group":  "i",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C5_1"
+                                         "baseSlotId":  "D_R3C3_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  1,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C1_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ue",
+                                         "row":  4,
+                                         "col":  2,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C2_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uan",
+                                         "row":  4,
+                                         "col":  3,
+                                         "group":  "ü",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C3_1"
+                                     },
+                                     {
+                                         "yunmuId":  "u",
+                                         "row":  4,
+                                         "col":  4,
+                                         "group":  "ü",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C4_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -3911,7 +3911,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -3947,21 +3947,29 @@
                                          "row":  1,
                                          "col":  5,
                                          "group":  "i",
-                                         "width":  2,
+                                         "width":  1,
                                          "baseSlotId":  "D_R1C5_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ui",
+                                         "row":  1,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
                                          "yunmuId":  "u",
                                          "row":  1,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
-                                         "width":  2,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "width":  1,
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -3991,31 +3999,7 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ui",
-                                         "row":  2,
-                                         "col":  7,
-                                         "group":  "u",
-                                         "width":  2.2,
-                                         "baseSlotId":  "D_R2C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -4023,7 +4007,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -4031,28 +4015,44 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     },
@@ -4082,7 +4082,7 @@
                                           ],
                         "keys":  [
                                      {
-                                         "yunmuId":  "ang",
+                                         "yunmuId":  "ai",
                                          "row":  1,
                                          "col":  1,
                                          "group":  "a",
@@ -4122,7 +4122,7 @@
                                          "baseSlotId":  "D_R1C5_1"
                                      },
                                      {
-                                         "yunmuId":  "uai",
+                                         "yunmuId":  "ui",
                                          "row":  1,
                                          "col":  6,
                                          "group":  "u",
@@ -4130,25 +4130,17 @@
                                          "baseSlotId":  "D_R1C6_2"
                                      },
                                      {
-                                         "yunmuId":  "uang",
+                                         "yunmuId":  "u",
                                          "row":  1,
                                          "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R1C7_2"
-                                     },
-                                     {
-                                         "yunmuId":  "u",
-                                         "row":  1,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R1C8_1"
+                                         "baseSlotId":  "D_R1C7_1"
                                      },
                                      {
                                          "yunmuId":  "__delete__",
                                          "row":  1,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "system",
                                          "width":  1.5,
                                          "baseSlotId":  "BACKSPACE"
@@ -4178,7 +4170,7 @@
                                          "baseSlotId":  "D_R2C3_1"
                                      },
                                      {
-                                         "yunmuId":  "ua",
+                                         "yunmuId":  "uai",
                                          "row":  2,
                                          "col":  6,
                                          "group":  "u",
@@ -4186,31 +4178,15 @@
                                          "baseSlotId":  "D_R2C6_2"
                                      },
                                      {
-                                         "yunmuId":  "ui",
+                                         "yunmuId":  "ua",
                                          "row":  2,
                                          "col":  7,
                                          "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C7_2"
+                                         "width":  2,
+                                         "baseSlotId":  "D_R2C7_1"
                                      },
                                      {
-                                         "yunmuId":  "uan",
-                                         "row":  2,
-                                         "col":  8,
-                                         "group":  "u",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C8_2"
-                                     },
-                                     {
-                                         "yunmuId":  "ou",
-                                         "row":  2,
-                                         "col":  9,
-                                         "group":  "o",
-                                         "width":  1,
-                                         "baseSlotId":  "D_R2C9_1"
-                                     },
-                                     {
-                                         "yunmuId":  "ao",
+                                         "yunmuId":  "ang",
                                          "row":  3,
                                          "col":  1,
                                          "group":  "a",
@@ -4218,7 +4194,7 @@
                                          "baseSlotId":  "D_R3C1_1"
                                      },
                                      {
-                                         "yunmuId":  "ai",
+                                         "yunmuId":  "ao",
                                          "row":  3,
                                          "col":  2,
                                          "group":  "a",
@@ -4226,28 +4202,52 @@
                                          "baseSlotId":  "D_R3C2_1"
                                      },
                                      {
-                                         "yunmuId":  "un",
+                                         "yunmuId":  "uan",
                                          "row":  3,
-                                         "col":  7,
+                                         "col":  6,
                                          "group":  "u",
                                          "width":  2.2,
-                                         "baseSlotId":  "D_R3C7_1"
+                                         "baseSlotId":  "D_R3C6_1"
                                      },
                                      {
                                          "yunmuId":  "uo",
                                          "row":  3,
-                                         "col":  8,
+                                         "col":  7,
                                          "group":  "u",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C8_1"
+                                         "baseSlotId":  "D_R3C7_1"
                                      },
                                      {
                                          "yunmuId":  "ong",
                                          "row":  3,
-                                         "col":  9,
+                                         "col":  8,
                                          "group":  "o",
                                          "width":  1,
-                                         "baseSlotId":  "D_R3C9_1"
+                                         "baseSlotId":  "D_R3C8_1"
+                                     },
+                                     {
+                                         "yunmuId":  "uang",
+                                         "row":  4,
+                                         "col":  6,
+                                         "group":  "u",
+                                         "width":  2.2,
+                                         "baseSlotId":  "D_R4C6_1"
+                                     },
+                                     {
+                                         "yunmuId":  "un",
+                                         "row":  4,
+                                         "col":  7,
+                                         "group":  "u",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C7_1"
+                                     },
+                                     {
+                                         "yunmuId":  "ou",
+                                         "row":  4,
+                                         "col":  8,
+                                         "group":  "o",
+                                         "width":  1,
+                                         "baseSlotId":  "D_R4C8_1"
                                      }
                                  ]
                     }

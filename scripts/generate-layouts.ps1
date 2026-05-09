@@ -38,9 +38,9 @@ function Read-DesignSlots {
     $seenYunmu = @{}
 
     $minRow = 1
-    $maxRow = 3
+    $maxRow = 4
     $minCol = 1
-    $maxCol = 9
+    $maxCol = 8
 
     foreach ($line in $lines) {
         $m = [regex]::Match($line, $regex)

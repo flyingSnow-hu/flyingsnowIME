@@ -1,0 +1,45 @@
+# 4x8 Yunmu Calc Draft
+# Singles are assigned exactly by min-cost matching from requested anchor positions.
+# Layout uses 31 yunmu groups + 1 backspace.
+
+# Row 1
+R1C1: ai
+R1C2: eng
+R1C3: e
+R1C4: en | ia
+R1C5: i
+R1C6: iang | ui
+R1C7: u
+R1C8: BACKSPACE
+# Row 2
+R2C1: a
+R2C2: an
+R2C3: ei
+R2C4: in
+R2C5: ian
+R2C6: iao | uai
+R2C7: ua
+R2C8: o
+# Row 3
+R3C1: ang
+R3C2: ao
+R3C3: ing
+R3C4: ie
+R3C5: iong
+R3C6: uan
+R3C7: uo
+R3C8: ong
+# Row 4
+R4C1: ün
+R4C2: üe
+R4C3: üan
+R4C4: ü
+R4C5: iu
+R4C6: uang
+R4C7: un
+R4C8: ou
+
+# Score summary
+# current_cost=57.00
+# generated_cost=52.00
+# delta=5.00
