@@ -33,6 +33,7 @@ class PinyinImeService : InputMethodService(),
     private val tag = "PinyinImeService"
     private var inputMode: InputMode = InputMode.ZH
     private val alphaBuffer = StringBuilder()
+    private val alphaDisplayBuffer = StringBuilder()
     private var symbolPopup: PopupWindow? = null
     private var symbolGridAdapter: ArrayAdapter<String>? = null
     private val symbolCategories: List<Pair<String, List<String>>> = listOf(
@@ -89,6 +90,7 @@ class PinyinImeService : InputMethodService(),
         super.onStartInput(attribute, restarting)
         dismissSymbolPopup()
         alphaBuffer.clear()
+        alphaDisplayBuffer.clear()
         if (::stateMachine.isInitialized) {
             // Commit any accumulated composing text before resetting for the new field.
             val pending = stateMachine.composingText
@@ -187,9 +189,9 @@ class PinyinImeService : InputMethodService(),
     override fun onKeyLongPress(code: Int, output: String): Boolean {
         val ic = currentInputConnection ?: return false
         if (inputMode == InputMode.EN && output.length == 1 && output[0] in 'A'..'Z') {
-            val previous = alphaBuffer.toString()
             alphaBuffer.append(output[0].lowercaseChar())
-            refreshAlphaSuggestions(ic, previous + output)
+            alphaDisplayBuffer.append(output)
+            refreshAlphaSuggestions(ic)
             return true
         }
 
@@ -206,6 +208,7 @@ class PinyinImeService : InputMethodService(),
             InputMode.JA -> InputMode.ZH
         }
         alphaBuffer.clear()
+        alphaDisplayBuffer.clear()
         stateMachine.reset()
         stateMachine.clearComposing()
         currentInputConnection?.finishComposingText()
@@ -261,6 +264,9 @@ class PinyinImeService : InputMethodService(),
             primaryCode == Keyboard.KEYCODE_DELETE -> {
                 if (alphaBuffer.isNotEmpty()) {
                     alphaBuffer.deleteCharAt(alphaBuffer.length - 1)
+                    if (alphaDisplayBuffer.isNotEmpty()) {
+                        alphaDisplayBuffer.deleteCharAt(alphaDisplayBuffer.length - 1)
+                    }
                     refreshAlphaSuggestions(ic)
                 } else {
                     ic.deleteSurroundingText(1, 0)
@@ -281,7 +287,9 @@ class PinyinImeService : InputMethodService(),
                 ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
             }
             primaryCode in 97..122 || primaryCode in 65..90 || primaryCode == 39 -> {
-                alphaBuffer.append(primaryCode.toChar().lowercaseChar())
+                val typed = primaryCode.toChar()
+                alphaBuffer.append(typed.lowercaseChar())
+                alphaDisplayBuffer.append(typed)
                 refreshAlphaSuggestions(ic)
             }
             else -> {
@@ -291,10 +299,7 @@ class PinyinImeService : InputMethodService(),
         }
     }
 
-    private fun refreshAlphaSuggestions(
-        ic: android.view.inputmethod.InputConnection,
-        displayRaw: String? = null
-    ) {
+    private fun refreshAlphaSuggestions(ic: android.view.inputmethod.InputConnection) {
         val raw = alphaBuffer.toString()
         if (raw.isEmpty()) {
             ic.finishComposingText()
@@ -302,7 +307,7 @@ class PinyinImeService : InputMethodService(),
             return
         }
 
-        val display = displayRaw ?: raw
+        val display = alphaDisplayBuffer.toString().ifEmpty { raw }
         val candidates = when (inputMode) {
             InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw)
             InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw)
@@ -319,14 +324,16 @@ class PinyinImeService : InputMethodService(),
     ) {
         val raw = alphaBuffer.toString()
         if (raw.isEmpty()) return
+        val displayRaw = alphaDisplayBuffer.toString().ifEmpty { raw }
         val first = when (inputMode) {
             InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw, limit = 1).firstOrNull()?.word
             InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw, limit = 1).firstOrNull()?.word
             InputMode.ZH -> null
         }
-        ic.commitText(first ?: raw, 1)
+        ic.commitText(first ?: displayRaw, 1)
         if (appendSpace) ic.commitText(" ", 1)
         alphaBuffer.clear()
+        alphaDisplayBuffer.clear()
         ic.finishComposingText()
         showShengmuLayer()
     }
@@ -545,6 +552,7 @@ class PinyinImeService : InputMethodService(),
             val ic = currentInputConnection ?: return
             ic.commitText(word, 1)
             alphaBuffer.clear()
+            alphaDisplayBuffer.clear()
             ic.finishComposingText()
             showShengmuLayer()
             return
@@ -581,6 +589,7 @@ class PinyinImeService : InputMethodService(),
     override fun onCandidateCancelled() {
         if (inputMode != InputMode.ZH) {
             alphaBuffer.clear()
+            alphaDisplayBuffer.clear()
             currentInputConnection?.finishComposingText()
             showShengmuLayer()
             return
