@@ -49,7 +49,7 @@ class ImeKeyboardView @JvmOverloads constructor(
     var longPressListener: LongPressListener? = null
     var keyboardMode: Mode = Mode.ZH
 
-    /** Key primary-code -> string emitted on long press */
+    /** Key primary-code -> string emitted on long press for ZH/JA. */
     private val longPressMap: Map<Int, String> = mapOf(
         // Row 1: digits
         113   to "1",   // q
@@ -82,6 +82,20 @@ class ImeKeyboardView @JvmOverloads constructor(
         109   to "\uff0c", // m -> ，
     )
 
+    /** EN mode: digit keys become punctuation long-press keys. */
+    private val enDigitLongPressMap: Map<Int, String> = mapOf(
+        49 to "!",
+        50 to "@",
+        51 to "#",
+        52 to "$",
+        53 to "%",
+        54 to "^",
+        55 to "&",
+        56 to "*",
+        57 to "(",
+        48 to ")"
+    )
+
     private val digitSet = setOf("1","2","3","4","5","6","7","8","9","0")
 
     private val hintDigitPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -97,6 +111,10 @@ class ImeKeyboardView @JvmOverloads constructor(
         val code = popupKey?.codes?.firstOrNull() ?: return super.onLongPress(popupKey)
         if (keyboardMode == Mode.EN && code in 97..122) {
             return longPressListener?.onKeyLongPress(code, code.toChar().uppercaseChar().toString()) == true
+        }
+        if (keyboardMode == Mode.EN) {
+            val output = enDigitLongPressMap[code] ?: return super.onLongPress(popupKey)
+            return longPressListener?.onKeyLongPress(code, output) == true
         }
         val output = longPressMap[code] ?: return super.onLongPress(popupKey)
         return longPressListener?.onKeyLongPress(code, output) == true
@@ -114,7 +132,11 @@ class ImeKeyboardView @JvmOverloads constructor(
 
         for (key in kb.keys) {
             val code = key.codes?.firstOrNull() ?: continue
-            val hint = longPressMap[code] ?: continue
+            val hint = when (keyboardMode) {
+                Mode.EN -> enDigitLongPressMap[code]
+                else -> longPressMap[code]
+            } ?: continue
+            if (keyboardMode == Mode.EN && code !in 48..57) continue
             val paint = if (hint in digitSet) hintDigitPaint else hintPunctPaint
             val x = padL + key.x + key.width - 5f * d
             val y = padT + key.y + hintSize + 2f * d
