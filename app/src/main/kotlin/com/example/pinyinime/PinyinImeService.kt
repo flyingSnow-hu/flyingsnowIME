@@ -309,7 +309,11 @@ class PinyinImeService : InputMethodService(),
 
         val display = alphaDisplayBuffer.toString().ifEmpty { raw }
         val candidates = when (inputMode) {
-            InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw)
+            InputMode.EN -> projectEnglishCandidateCase(
+                raw,
+                display,
+                LatinKanaSuggestionEngine.englishCandidates(raw)
+            )
             InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw)
             InputMode.ZH -> emptyList()
         }
@@ -326,7 +330,11 @@ class PinyinImeService : InputMethodService(),
         if (raw.isEmpty()) return
         val displayRaw = alphaDisplayBuffer.toString().ifEmpty { raw }
         val first = when (inputMode) {
-            InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw, limit = 1).firstOrNull()?.word
+            InputMode.EN -> projectEnglishCandidateCase(
+                raw,
+                displayRaw,
+                LatinKanaSuggestionEngine.englishCandidates(raw, limit = 1)
+            ).firstOrNull()?.word
             InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw, limit = 1).firstOrNull()?.word
             InputMode.ZH -> null
         }
@@ -336,6 +344,25 @@ class PinyinImeService : InputMethodService(),
         alphaDisplayBuffer.clear()
         ic.finishComposingText()
         showShengmuLayer()
+    }
+
+    private fun projectEnglishCandidateCase(
+        rawLower: String,
+        typedDisplay: String,
+        candidates: List<Candidate>
+    ): List<Candidate> {
+        if (rawLower.isEmpty() || candidates.isEmpty()) return candidates
+        return candidates.map { c ->
+            val lower = c.word.lowercase()
+            val projected = if (lower.startsWith(rawLower)) {
+                // Keep typed prefix exactly as user entered; lowercase the rest.
+                typedDisplay + lower.substring(rawLower.length)
+            } else {
+                // If it does not match typed prefix, show fully lowercase.
+                lower
+            }
+            c.copy(word = projected)
+        }
     }
 
     private fun resolvePendingSyllablesToTopCandidates(syllables: List<String>): String {
@@ -601,8 +628,13 @@ class PinyinImeService : InputMethodService(),
     override fun onMoreCandidatesRequested() {
         if (inputMode != InputMode.ZH) {
             val raw = alphaBuffer.toString()
+            val displayRaw = alphaDisplayBuffer.toString().ifEmpty { raw }
             val allCandidates = when (inputMode) {
-                InputMode.EN -> LatinKanaSuggestionEngine.englishCandidates(raw)
+                InputMode.EN -> projectEnglishCandidateCase(
+                    raw,
+                    displayRaw,
+                    LatinKanaSuggestionEngine.englishCandidates(raw)
+                )
                 InputMode.JA -> LatinKanaSuggestionEngine.japaneseCandidates(raw)
                 InputMode.ZH -> emptyList()
             }
