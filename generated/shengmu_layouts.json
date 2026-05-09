@@ -1,7 +1,7 @@
 ﻿{
     "schemaVersion":  "1.0.0",
     "configVersion":  "2026.04.11-v1",
-    "generatedAt":  "2026-05-09T17:16:20.8138359+08:00",
+    "generatedAt":  "2026-05-09T17:29:32.3701811+08:00",
     "sourceLayoutId":  "yunmu_master_v1",
     "generationMode":  "compact",
     "shengmuLayouts":  [
@@ -79,7 +79,7 @@
                                                 "columnIndex":  1,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I1",
-                                                "widthWeight":  1.366906474820144
+                                                "widthWeight":  1.1309523809523809
                                             },
                                             {
                                                 "yunmuId":  "ian",
@@ -87,7 +87,15 @@
                                                 "columnIndex":  2,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I3",
-                                                "widthWeight":  1.7086330935251801
+                                                "widthWeight":  1.4136904761904763
+                                            },
+                                            {
+                                                "yunmuId":  "iang",
+                                                "rowIndex":  2,
+                                                "columnIndex":  3,
+                                                "groupId":  "i",
+                                                "baseSlotId":  "I4",
+                                                "widthWeight":  1.6398809523809523
                                             },
                                             {
                                                 "yunmuId":  "iao",
@@ -95,7 +103,7 @@
                                                 "columnIndex":  4,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I5",
-                                                "widthWeight":  1.7086330935251801
+                                                "widthWeight":  1.4136904761904763
                                             },
                                             {
                                                 "yunmuId":  "ie",
@@ -103,7 +111,7 @@
                                                 "columnIndex":  5,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I6",
-                                                "widthWeight":  1.5035971223021585
+                                                "widthWeight":  1.2440476190476191
                                             },
                                             {
                                                 "yunmuId":  "in",
@@ -111,7 +119,7 @@
                                                 "columnIndex":  6,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I7",
-                                                "widthWeight":  1.5035971223021585
+                                                "widthWeight":  1.2440476190476191
                                             },
                                             {
                                                 "yunmuId":  "ing",
@@ -119,7 +127,7 @@
                                                 "columnIndex":  7,
                                                 "groupId":  "i",
                                                 "baseSlotId":  "I8",
-                                                "widthWeight":  1.7086330935251801
+                                                "widthWeight":  1.4136904761904763
                                             },
                                             {
                                                 "yunmuId":  "o",

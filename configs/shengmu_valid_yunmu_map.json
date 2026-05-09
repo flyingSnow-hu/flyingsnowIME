@@ -5,7 +5,7 @@
   "author": "copilot",
   "changelog": "Initial shengmu to valid yunmu mapping",
   "shengmuMap": [
-    { "shengmuId": "b", "validYunmuIds": ["a","ai","an","ang","ao","ei","en","eng","i","ian","iao","ie","in","ing","o","u"] },
+    { "shengmuId": "b", "validYunmuIds": ["a","ai","an","ang","ao","ei","en","eng","i","ian","iang","iao","ie","in","ing","o","u"] },
     { "shengmuId": "p", "validYunmuIds": ["a","ai","an","ang","ao","ei","en","eng","i","ian","iao","ie","in","ing","o","ou","u"] },
     { "shengmuId": "m", "validYunmuIds": ["a","ai","an","ang","ao","e","ei","en","eng","i","ian","iao","ie","in","ing","iu","o","ou","u"] },
     { "shengmuId": "f", "validYunmuIds": ["a","an","ang","ei","en","eng","o","ou","u"] },
