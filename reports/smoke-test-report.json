@@ -1,15 +1,18 @@
 ﻿{
-    "timestamp":  "2026-04-11T17:47:53.4309312+08:00",
-    "passed":  true,
-    "errorCount":  0,
+    "timestamp":  "2026-05-09T18:47:06.1282567+08:00",
+    "passed":  false,
+    "errorCount":  4,
     "warningCount":  0,
     "stats":  {
                   "layoutCount":  23,
                   "caseCount":  6,
-                  "casePassed":  6
+                  "casePassed":  2
               },
     "errors":  [
-
+                   "Missing key in layout for j/ü",
+                   "Missing key in layout for x/üe",
+                   "Missing key in layout for y/ü",
+                   "Missing key in layout for w/uo"
                ],
     "warnings":  [
 
@@ -34,34 +37,34 @@
                         {
                             "shengmu":  "j",
                             "yunmu":  "ü",
-                            "existsInLayout":  true,
+                            "existsInLayout":  false,
                             "queryYunmu":  "u",
                             "expectedQueryYunmu":  "u",
-                            "passed":  true
+                            "passed":  false
                         },
                         {
                             "shengmu":  "x",
                             "yunmu":  "üe",
-                            "existsInLayout":  true,
+                            "existsInLayout":  false,
                             "queryYunmu":  "üe",
                             "expectedQueryYunmu":  "üe",
-                            "passed":  true
+                            "passed":  false
                         },
                         {
                             "shengmu":  "y",
                             "yunmu":  "ü",
-                            "existsInLayout":  true,
+                            "existsInLayout":  false,
                             "queryYunmu":  "u",
                             "expectedQueryYunmu":  "u",
-                            "passed":  true
+                            "passed":  false
                         },
                         {
                             "shengmu":  "w",
                             "yunmu":  "uo",
-                            "existsInLayout":  true,
+                            "existsInLayout":  false,
                             "queryYunmu":  "uo",
                             "expectedQueryYunmu":  "uo",
-                            "passed":  true
+                            "passed":  false
                         }
                     ]
 }

@@ -14,24 +14,30 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
             fun key(id: String, row: Int, col: Int, w: Double) =
                 YunmuKey(yunmuId = id, row = row, col = col, group = id.take(1),
                     width = w, baseSlotId = "${id.take(1).uppercase()}$col")
+            fun del(row: Int, col: Int) =
+                YunmuKey(yunmuId = "__delete__", row = row, col = col, group = "system",
+                    width = 1.5, baseSlotId = "BACKSPACE")
             mapOf(
                 "a" to ShengmuLayout("a", listOf("a","ai","an","ang","ao"), listOf(
                     key("a",   1, 1, 1.0),
                     key("ai",  1, 2, 1.1),
                     key("an",  1, 3, 1.1),
                     key("ang", 1, 4, 1.25),
-                    key("ao",  1, 5, 1.1)
+                    key("ao",  1, 5, 1.1),
+                    del(1, 6)
                 )),
                 "e" to ShengmuLayout("e", listOf("e","ei","en","eng","er"), listOf(
                     key("e",   1, 1, 1.0),
                     key("ei",  1, 2, 1.1),
                     key("en",  1, 3, 1.1),
                     key("eng", 1, 4, 1.25),
-                    key("er",  1, 5, 1.1)
+                    key("er",  1, 5, 1.1),
+                    del(1, 6)
                 )),
                 "o" to ShengmuLayout("o", listOf("o","ou"), listOf(
                     key("o",  1, 1, 1.0),
-                    key("ou", 1, 2, 1.1)
+                    key("ou", 1, 2, 1.1),
+                    del(1, 3)
                 ))
             )
         }

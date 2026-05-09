@@ -1,0 +1,39 @@
+# 26-key Yunmu Calc Draft
+# Fixed: single vowels stay near QWERTY anchors; BACKSPACE stays at row 1 tail.
+# Movable merged yunmu keys are assigned exactly by min-cost matching.
+
+# Row 1
+R1C1: ang
+R1C2: eng
+R1C3: e
+R1C4: en | ia
+R1C5: i
+R1C6: iao | uai
+R1C7: ie | uang
+R1C8: u
+R1C9: BACKSPACE
+# Row 2
+R2C1: a
+R2C2: an
+R2C3: ei | ün
+R2C4: ing
+R2C5: iong
+R2C6: ian | ua
+R2C7: iang | ui
+R2C8: o | uan
+R2C9: ou
+# Row 3
+R3C1: ao
+R3C2: ai | üan
+R3C3: üe
+R3C4: ü
+R3C5: in
+R3C6: iu
+R3C7: un
+R3C8: uo
+R3C9: ong
+
+# Score summary
+# current_cost=62.00
+# generated_cost=47.00
+# delta=15.00

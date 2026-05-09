@@ -1,0 +1,42 @@
+# 26-key Yunmu Draft (25 yunmu keys + 1 backspace)
+# Goal: keep the single-vowel keys close to standard QWERTY positions.
+# Grid shape is 9 / 9 / 9, with the last slot in row 3 left empty.
+
+# Row 1: q w e r t y u i p + BACKSPACE
+R1C1: en | ia
+R1C2: iao | uai
+R1C3: e
+R1C4: ie | uang
+R1C5: ian | ua
+R1C6: eng
+R1C7: u
+R1C8: i
+R1C9: BACKSPACE
+
+# Row 2: a s d f g h j k l
+R2C1: a | iong
+R2C2: ai | üan
+R2C3: ei | ün
+R2C4: in
+R2C5: iu
+R2C6: ong
+R2C7: ou
+R2C8: un
+R2C9: o | uan
+
+# Row 3: z x c v b n m (last slot empty)
+R3C1: an
+R3C2: ang
+R3C3: ao
+R3C4: ü
+R3C5: üe
+R3C6: ing
+R3C7: iang | ui
+R3C8: uo
+R3C9: EMPTY
+
+# Notes:
+# 1) This is a manual-adjust draft, not yet pushed into app runtime.
+# 2) Single vowels are placed to visually match the QWERTY-like anchors.
+# 3) The strict 9-column constraint forces o to move to row 2, col 9.
+# 4) If you want, I can next turn this into a generated runtime bundle and install it for testing.

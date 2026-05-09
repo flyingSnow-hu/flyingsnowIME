@@ -1,0 +1,39 @@
+yunmu_count=35
+disjoint_pair_count=107
+with_partner_count=34
+no_partner=i
+
+# grouped partners
+a: iong
+ai: iong,üan,ün
+an: iong
+ang: iong
+ao: iong
+e: iong
+ei: iong,üan,ün
+en: ia,iong,üan,ün
+eng: iong,üan,ün
+ia: en,o,ua,uai,uang,ui
+ian: ua,uai,uang
+iang: o,ua,uai,uang,ui
+iao: ua,uai,uang
+ie: ua,uai,uang
+in: ua,uai,uang,ui
+ing: ua,uai,uang
+iong: a,ai,an,ang,ao,e,ei,en,eng,o,ong,ou,u,ua,uai,uan,uang,ui,un,uo
+iu: ua,uai,uang
+o: ia,iang,iong,ua,uai,uan,uang,ui,un,uo
+ong: iong
+ou: iong
+u: iong,üan,ün
+ua: ia,ian,iang,iao,ie,in,ing,iong,iu,o,ü,üan,üe,ün
+uai: ia,ian,iang,iao,ie,in,ing,iong,iu,o,ü,üan,üe,ün
+uan: iong,o,üan,ün
+uang: ia,ian,iang,iao,ie,in,ing,iong,iu,o,ü,üan,üe,ün
+ui: ia,iang,in,iong,o,ü,üan,üe,ün
+un: iong,o,üan,ün
+uo: iong,o,üan,ün
+ü: ua,uai,uang,ui
+üan: ai,ei,en,eng,u,ua,uai,uan,uang,ui,un,uo
+üe: ua,uai,uang,ui
+ün: ai,ei,en,eng,u,ua,uai,uan,uang,ui,un,uo

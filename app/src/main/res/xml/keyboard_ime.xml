@@ -2,10 +2,10 @@
 <Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
     android:horizontalGap="0dp"
     android:keyHeight="54dp"
-    android:keyWidth="10%p"
+    android:keyWidth="11.111%p"
     android:verticalGap="2dp">
 
-    <!-- Row 1: q w e r t y o p zh ch  (long-press: 1 2 3 4 5 6 7 8 9 0) -->
+    <!-- Row 1: q w e r t y o p ⌫  (long-press: 1 2 3 4 5 6 7 8) -->
     <Row>
         <Key android:codes="113"   android:keyLabel="q" />
         <Key android:codes="119"   android:keyLabel="w" />
@@ -15,11 +15,10 @@
         <Key android:codes="121"   android:keyLabel="y" />
         <Key android:codes="111"   android:keyLabel="o" />
         <Key android:codes="112"   android:keyLabel="p" />
-        <Key android:codes="10001" android:keyLabel="zh" />
-        <Key android:codes="10002" android:keyLabel="ch" />
+        <Key android:codes="-5"    android:keyLabel="&#x232B;" />
     </Row>
 
-    <!-- Row 2: a s d f g h j k l sh  (long-press: @ ！ — / （ ） ？ ： ； …) -->
+    <!-- Row 2: a s d f g h j k l  (long-press: @ ！ — / （ ） ？ ： ；) -->
     <Row>
         <Key android:codes="97"    android:keyLabel="a" />
         <Key android:codes="115"   android:keyLabel="s" />
@@ -30,18 +29,19 @@
         <Key android:codes="106"   android:keyLabel="j" />
         <Key android:codes="107"   android:keyLabel="k" />
         <Key android:codes="108"   android:keyLabel="l" />
-        <Key android:codes="10003" android:keyLabel="sh" />
     </Row>
 
-    <!-- Row 3: z x c b n m ⌫  (long-press: 、 ～ · 【 】 ，) -->
+    <!-- Row 3: z x c b n m zh ch sh  (long-press: 、 ～ · 【 】 ，) -->
     <Row>
-        <Key android:codes="122" android:keyLabel="z" android:keyWidth="12.8%p" />
-        <Key android:codes="120" android:keyLabel="x" android:keyWidth="12.8%p" />
-        <Key android:codes="99"  android:keyLabel="c" android:keyWidth="12.8%p" />
-        <Key android:codes="98"  android:keyLabel="b" android:keyWidth="12.8%p" />
-        <Key android:codes="110" android:keyLabel="n" android:keyWidth="12.8%p" />
-        <Key android:codes="109" android:keyLabel="m" android:keyWidth="12.8%p" />
-        <Key android:codes="-5"  android:keyLabel="&#x232B;" android:keyWidth="23.2%p" />
+        <Key android:codes="122"   android:keyLabel="z"  />
+        <Key android:codes="120"   android:keyLabel="x"  />
+        <Key android:codes="99"    android:keyLabel="c"  />
+        <Key android:codes="98"    android:keyLabel="b"  />
+        <Key android:codes="110"   android:keyLabel="n"  />
+        <Key android:codes="109"   android:keyLabel="m"  />
+        <Key android:codes="10001" android:keyLabel="zh" />
+        <Key android:codes="10002" android:keyLabel="ch" />
+        <Key android:codes="10003" android:keyLabel="sh" />
     </Row>
 
     <!-- Row 4: 中 符 空格 ， 。 ↵ -->

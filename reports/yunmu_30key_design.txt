@@ -1,0 +1,58 @@
+# 30-key Yunmu Design Draft (26-key aligned singles, top-right backspace)
+# Constraints applied:
+# 1) Singles aligned to standard 26-key letter positions
+# 2) R1C10 reserved as BACKSPACE
+# 3) Others near starting-letter anchors
+# 4) Multi-yunmu keys minimize summed distance to related anchors
+
+Anchors:
+- a -> R2C1 (A key)
+- e -> R1C3 (E key)
+- i -> R1C8 (I key)
+- o -> R1C9 (O key)
+- u -> R1C7 (U key)
+- ü -> R3C4 (V key proxy)
+- BACKSPACE -> R1C10
+
+Row 1
+R1C1: ao
+R1C2: e
+R1C3: en | ia
+R1C4: ian | ua
+R1C5: iang | uai
+R1C6: iao
+R1C7: u
+R1C8: i
+R1C9: o
+R1C10: BACKSPACE
+
+Row 2
+R2C1: a
+R2C2: ei
+R2C3: eng | üan
+R2C4: ie
+R2C5: in
+R2C6: iu
+R2C7: ing
+R2C8: uang
+R2C9: ou
+R2C10: ong
+
+Row 3
+R3C1: an
+R3C2: ang
+R3C3: ai | iong
+R3C4: üe
+R3C5: ü
+R3C6: un
+R3C7: uo
+R3C8: uan
+R3C9: ui
+R3C10: ün
+
+Pair keys (compatibility checked):
+- ai | iong  -> OK
+- en | ia  -> OK
+- eng | üan  -> OK
+- ian | ua  -> OK
+- iang | uai  -> OK

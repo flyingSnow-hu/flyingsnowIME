@@ -1,7 +1,8 @@
 param(
     [string]$ConfigDir = "x:\Files\Works\Input\configs",
     [string]$OutLayout = "x:\Files\Works\Input\generated\shengmu_layouts.json",
-    [string]$OutMovement = "x:\Files\Works\Input\reports\movement-report.json"
+    [string]$OutMovement = "x:\Files\Works\Input\reports\movement-report.json",
+    [string]$DesignPath = "x:\Files\Works\Input\reports\yunmu_30key_design.txt"
 )
 
 Set-StrictMode -Version Latest
@@ -13,12 +14,116 @@ function Read-JsonFile {
     return (Get-Content -Raw -Path $Path -Encoding UTF8 | ConvertFrom-Json)
 }
 
+function Get-YunmuGroupId {
+    param([string]$YunmuId)
+    $y = ([string]$YunmuId).Normalize([Text.NormalizationForm]::FormC)
+    if ($y.StartsWith([string][char]0x00FC)) { return [string][char]0x00FC }
+    if ([string]::IsNullOrEmpty($y)) { return "a" }
+    return $y.Substring(0, 1)
+}
+
+function Read-DesignSlots {
+    param(
+        [string]$Path,
+        [array]$FallbackSlots
+    )
+
+    if (-not (Test-Path $Path)) {
+        return @($FallbackSlots)
+    }
+
+    $regex = '^R(\d+)C(\d+):\s*(.+)$'
+    $lines = Get-Content -Path $Path -Encoding UTF8
+    $designSlots = @()
+    $seenYunmu = @{}
+
+    $minRow = 1
+    $maxRow = 3
+    $minCol = 1
+    $maxCol = 9
+
+    foreach ($line in $lines) {
+        $m = [regex]::Match($line, $regex)
+        if (-not $m.Success) { continue }
+
+        $r = [int]$m.Groups[1].Value
+        $c = [int]$m.Groups[2].Value
+        if ($r -lt $minRow -or $r -gt $maxRow -or $c -lt $minCol -or $c -gt $maxCol) { continue }
+        $raw = [string]$m.Groups[3].Value
+        $parts = @($raw -split '\|')
+        $partIndex = 0
+
+        foreach ($p in $parts) {
+            $partIndex += 1
+            $y = ([string]$p).Trim().Normalize([Text.NormalizationForm]::FormC)
+            if ([string]::IsNullOrWhiteSpace($y)) { continue }
+            if ($y -eq "BACKSPACE") { continue }
+            if ($seenYunmu.ContainsKey($y)) { continue }
+
+            $seenYunmu[$y] = $true
+            $designSlots += [pscustomobject]@{
+                slotId = "D_R${r}C${c}_$partIndex"
+                rowIndex = $r
+                columnIndex = $c
+                groupId = (Get-YunmuGroupId -YunmuId $y)
+                yunmuId = $y
+                baseWidthWeight = 1.0
+                movable = $true
+            }
+        }
+    }
+
+    # Keep compatibility: if template missed some yunmu, fall back to master slots for those ids.
+    foreach ($s in @($FallbackSlots)) {
+        $y = ([string]$s.yunmuId).Normalize([Text.NormalizationForm]::FormC)
+        $r = [int]$s.rowIndex
+        $c = [int]$s.columnIndex
+        if ($r -lt $minRow -or $r -gt $maxRow -or $c -lt $minCol -or $c -gt $maxCol) { continue }
+        if (-not $seenYunmu.ContainsKey($y)) {
+            $designSlots += $s
+            $seenYunmu[$y] = $true
+        }
+    }
+
+    if ($designSlots.Count -eq 0) {
+        return @($FallbackSlots)
+    }
+    return @($designSlots)
+}
+
+function Read-DesignBackspaceSlot {
+    param([string]$Path)
+
+    if (-not (Test-Path $Path)) { return $null }
+
+    $regex = '^R(\d+)C(\d+):\s*(.+)$'
+    $lines = Get-Content -Path $Path -Encoding UTF8
+    foreach ($line in $lines) {
+        $m = [regex]::Match($line, $regex)
+        if (-not $m.Success) { continue }
+        $raw = [string]$m.Groups[3].Value
+        $parts = @($raw -split '\|')
+        foreach ($p in $parts) {
+            $token = ([string]$p).Trim().Normalize([Text.NormalizationForm]::FormC)
+            if ($token -eq "BACKSPACE") {
+                return [pscustomobject]@{
+                    rowIndex = [int]$m.Groups[1].Value
+                    columnIndex = [int]$m.Groups[2].Value
+                    widthWeight = 1.0
+                }
+            }
+        }
+    }
+    return $null
+}
+
 $master = Read-JsonFile (Join-Path $ConfigDir "yunmu_master_layout.json")
 $map = Read-JsonFile (Join-Path $ConfigDir "shengmu_valid_yunmu_map.json")
 $rules = Read-JsonFile (Join-Path $ConfigDir "layout_generation_rules.json")
 $override = Read-JsonFile (Join-Path $ConfigDir "manual_layout_override.json")
 
-$slots = @($master.masterLayout.slots)
+$slots = Read-DesignSlots -Path $DesignPath -FallbackSlots @($master.masterLayout.slots)
+$backspaceSlot = Read-DesignBackspaceSlot -Path $DesignPath
 $rowSlots = @{}
 $slotByYunmu = @{}
 
@@ -108,35 +213,13 @@ foreach ($entry in @($map.shengmuMap)) {
         $eligible = @($row | Where-Object { $validSet.ContainsKey([string]$_.yunmuId) })
         if ($eligible.Count -eq 0) { continue }
 
-        $occupied = @{}
         $placed = @()
 
+        # Keep designed positions; if a yunmu in this row is missing, neighbors will absorb width later.
         foreach ($k in $eligible) {
             $orig = [int]$k.columnIndex
             $yunmu = [string]$k.yunmuId
             $target = $orig
-
-            if ($mode -eq "compact") {
-                $isPinned = $false
-                foreach ($ok in (Get-OverrideKeyOrder -ShengmuId $sid)) {
-                    if ($pinnedIndex.ContainsKey($ok) -and $pinnedIndex[$ok].ContainsKey($yunmu)) {
-                        $isPinned = $true
-                        break
-                    }
-                }
-
-                if (-not $isPinned) {
-                    foreach ($cand in @(($orig - 1), $orig, ($orig + 1))) {
-                        if ($cand -lt 1) { continue }
-                        if (-not $occupied.ContainsKey([string]$cand)) {
-                            $target = $cand
-                            break
-                        }
-                    }
-                }
-            }
-
-            $occupied[[string]$target] = $true
 
             $placed += [pscustomobject]@{
                 shengmuId = $sid
@@ -150,13 +233,103 @@ foreach ($entry in @($map.shengmuMap)) {
             }
         }
 
-        $rowOriginalWidth = ($row | Measure-Object -Property baseWidthWeight -Sum).Sum
-        $rowUsedWidth = ($placed | Measure-Object -Property baseWidthWeight -Sum).Sum
-        $stretch = if ($rowUsedWidth -gt 0) { [double]$rowOriginalWidth / [double]$rowUsedWidth } else { 1.0 }
+        $bonusByYunmu = @{}
+        foreach ($p in $placed) {
+            $bonusByYunmu[[string]$p.yunmuId] = 0.0
+        }
+
+        # Redistribute missing key columns by contiguous blocks:
+        # if a column already has any placed key, it is considered occupied.
+        $occupiedCols = @{}
+        foreach ($p in $placed) {
+            $occupiedCols[[int]$p.targetCol] = $true
+        }
+
+        $missingByCol = @{}
+        foreach ($s in $row) {
+            $col = [int]$s.columnIndex
+            if ($occupiedCols.ContainsKey($col)) { continue }
+
+            $w = [double]$s.baseWidthWeight
+            if (-not $missingByCol.ContainsKey($col)) {
+                $missingByCol[$col] = $w
+            }
+            elseif ($w -gt [double]$missingByCol[$col]) {
+                # Multiple yunmu may share one physical key column; keep one column width.
+                $missingByCol[$col] = $w
+            }
+        }
+
+        $missing = @(
+            $missingByCol.GetEnumerator() |
+            Sort-Object Name |
+            ForEach-Object {
+                [pscustomobject]@{
+                    columnIndex = [int]$_.Name
+                    baseWidthWeight = [double]$_.Value
+                }
+            }
+        )
+
+        # Each contiguous missing-column block is split to nearest left/right keys as a whole.
+        $blocks = @()
+        $current = $null
+        foreach ($m in $missing) {
+            $col = [int]$m.columnIndex
+            $w = [double]$m.baseWidthWeight
+            if ($null -eq $current) {
+                $current = [pscustomobject]@{
+                    startCol = $col
+                    endCol = $col
+                    totalWidth = $w
+                }
+                continue
+            }
+
+            if ($col -eq ([int]$current.endCol + 1)) {
+                $current.endCol = $col
+                $current.totalWidth = [double]$current.totalWidth + $w
+            }
+            else {
+                $blocks += $current
+                $current = [pscustomobject]@{
+                    startCol = $col
+                    endCol = $col
+                    totalWidth = $w
+                }
+            }
+        }
+        if ($null -ne $current) { $blocks += $current }
+
+        foreach ($blk in $blocks) {
+            $left = @(
+                $placed |
+                Where-Object { [int]$_.targetCol -lt [int]$blk.startCol } |
+                Sort-Object targetCol -Descending
+            ) | Select-Object -First 1
+
+            $right = @(
+                $placed |
+                Where-Object { [int]$_.targetCol -gt [int]$blk.endCol } |
+                Sort-Object targetCol
+            ) | Select-Object -First 1
+
+            $bw = [double]$blk.totalWidth
+            if ($null -ne $left -and $null -ne $right) {
+                $bonusByYunmu[[string]$left.yunmuId] += ($bw / 2.0)
+                $bonusByYunmu[[string]$right.yunmuId] += ($bw / 2.0)
+            }
+            elseif ($null -ne $left) {
+                $bonusByYunmu[[string]$left.yunmuId] += $bw
+            }
+            elseif ($null -ne $right) {
+                $bonusByYunmu[[string]$right.yunmuId] += $bw
+            }
+        }
 
         foreach ($p in $placed) {
             $displayYunmu = Convert-ToDisplayYunmu -ShengmuId $sid -YunmuId $p.yunmuId
-            $finalWidth = [double]$p.baseWidthWeight * $stretch
+            $finalWidth = [double]$p.baseWidthWeight + [double]$bonusByYunmu[[string]$p.yunmuId]
             $cap = [double]$p.baseWidthWeight * $maxStretch
             if ($finalWidth -gt $cap) { $finalWidth = $cap }
 
@@ -210,7 +383,19 @@ foreach ($entry in @($map.shengmuMap)) {
     $allLayouts += [pscustomobject]@{
         shengmuId = $sid
         layoutId = "generated_$sid"
-        keys = @($keys | Sort-Object rowIndex, columnIndex, yunmuId)
+        keys = @(
+            @($keys)
+            $(if ($null -ne $backspaceSlot) {
+                [pscustomobject]@{
+                    yunmuId = "__delete__"
+                    rowIndex = [int]$backspaceSlot.rowIndex
+                    columnIndex = [int]$backspaceSlot.columnIndex
+                    groupId = "system"
+                    baseSlotId = "BACKSPACE"
+                    widthWeight = 1.5
+                }
+            })
+        ) | Sort-Object rowIndex, columnIndex, yunmuId
     }
 }
 

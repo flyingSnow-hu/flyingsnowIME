@@ -13,8 +13,7 @@ import android.view.View
  * Custom keyboard view that renders a yunmu (final) layer from a [ShengmuLayout].
  *
  * Keys are laid out row-by-row. Within each row, key widths are proportional to
- * their [YunmuKey.width] values, spanning the full view width. A delete key is
- * appended as an extra full-width row at the bottom.
+ * their [YunmuKey.width] values, spanning the full view width.
  */
 class YunmuBoardView @JvmOverloads constructor(
     context: Context,
@@ -39,7 +38,7 @@ class YunmuBoardView @JvmOverloads constructor(
     private val padV get() = PAD_V_DP * density
     private val corner get() = CORNER_DP * density
 
-    // Computed: (key or null for delete) → bounding rect
+    // Computed: (key or null for delete) -> bounding rect
     private data class KeyEntry(val yunmuId: String?, val rect: RectF)  // null = delete
 
     private val keyEntries = mutableListOf<KeyEntry>()
@@ -62,6 +61,7 @@ class YunmuBoardView @JvmOverloads constructor(
         color = Color.BLACK; textSize = 18f; textAlign = Paint.Align.CENTER
     }
     private val deleteTextSize get() = 20f * density
+    private val minLabelTextSize get() = 11f * density
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
@@ -73,7 +73,9 @@ class YunmuBoardView @JvmOverloads constructor(
         val maxRow = sl.keys.maxOfOrNull { it.row } ?: 0
         rowGroups.clear()
         for (r in 1..maxRow) {
-            val row = sl.keys.filter { it.row == r }.sortedBy { it.col }
+            val row = sl.keys
+                .filter { it.row == r }
+                .sortedBy { it.col }
             if (row.isNotEmpty()) rowGroups.add(row)
         }
         if (width > 0) computeRects()
@@ -92,9 +94,10 @@ class YunmuBoardView @JvmOverloads constructor(
             var curX = 0f
             for (key in row) {
                 val kw = (key.width.toFloat() / totalWeight) * w
+                val mappedYunmu = if (key.yunmuId == DELETE_KEY_ID) null else key.yunmuId
                 keyEntries.add(
                     KeyEntry(
-                        yunmuId = key.yunmuId,
+                        yunmuId = mappedYunmu,
                         rect = RectF(
                             curX + padH / 2,
                             top + padV / 2,
@@ -106,15 +109,6 @@ class YunmuBoardView @JvmOverloads constructor(
                 curX += kw
             }
         }
-
-        // Delete row
-        val deleteTop = rowGroups.size * (keyH + padV)
-        keyEntries.add(
-            KeyEntry(
-                yunmuId = null,
-                rect = RectF(padH / 2, deleteTop + padV / 2, w - padH / 2, deleteTop + keyH - padV / 2)
-            )
-        )
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -123,7 +117,7 @@ class YunmuBoardView @JvmOverloads constructor(
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val numRows = (rowGroups.size + 1).coerceAtLeast(1)
+        val numRows = rowGroups.size.coerceAtLeast(1)
         val h = (numRows * (keyH + padV) + padV).toInt()
         setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), h)
     }
@@ -148,12 +142,31 @@ class YunmuBoardView @JvmOverloads constructor(
             }
             canvas.drawRoundRect(entry.rect, corner, corner, fill)
             val label = displayLabel(entry.yunmuId)
-            val textSize = if (isDelete) deleteTextSize else 18f * density
+            val baseSize = if (isDelete) deleteTextSize else 18f * density
+            val textSize = if (isDelete) {
+                baseSize
+            } else {
+                fitTextSizeToKey(label, entry.rect, baseSize)
+            }
             labelPaint.color = yunmuTextColor(entry.yunmuId)
             labelPaint.textSize = textSize
             val textY = entry.rect.centerY() + textSize * 0.35f
             canvas.drawText(label, entry.rect.centerX(), textY, labelPaint)
         }
+    }
+
+    private fun fitTextSizeToKey(label: String, rect: RectF, baseSize: Float): Float {
+        val horizontalPadding = 10f * density
+        val maxTextWidth = (rect.width() - horizontalPadding).coerceAtLeast(1f)
+
+        labelPaint.textSize = baseSize
+        val currentWidth = labelPaint.measureText(label)
+        if (currentWidth <= maxTextWidth) {
+            return baseSize
+        }
+
+        val scaled = baseSize * (maxTextWidth / currentWidth)
+        return scaled.coerceIn(minLabelTextSize, baseSize)
     }
 
     private fun displayLabel(yunmuId: String?): String {
@@ -203,6 +216,7 @@ class YunmuBoardView @JvmOverloads constructor(
         keyEntries.indexOfFirst { it.rect.contains(x, y) }
 
     companion object {
+        private const val DELETE_KEY_ID = "__delete__"
         private const val KEY_H_DP = 52f
         private const val PAD_H_DP = 4f
         private const val PAD_V_DP = 4f

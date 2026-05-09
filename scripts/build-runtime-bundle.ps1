@@ -2,7 +2,8 @@ param(
     [string]$ConfigDir = "x:\Files\Works\Input\configs",
     [string]$GeneratedDir = "x:\Files\Works\Input\generated",
     [string]$OutBundle = "x:\Files\Works\Input\generated\runtime_bundle.json",
-    [string]$OutReport = "x:\Files\Works\Input\reports\runtime-bundle-report.json"
+    [string]$OutReport = "x:\Files\Works\Input\reports\runtime-bundle-report.json",
+    [string]$AssetBundlePath = "x:\Files\Works\Input\app\src\main\assets\runtime_bundle.json"
 )
 
 Set-StrictMode -Version Latest
@@ -128,5 +129,12 @@ $report = [pscustomobject]@{
 $bundle | ConvertTo-Json -Depth 12 | Set-Content -Path $OutBundle -Encoding UTF8
 $report | ConvertTo-Json -Depth 10 | Set-Content -Path $OutReport -Encoding UTF8
 
+$assetDir = Split-Path -Parent $AssetBundlePath
+if (-not (Test-Path $assetDir)) {
+    New-Item -ItemType Directory -Path $assetDir -Force | Out-Null
+}
+Copy-Item -Path $OutBundle -Destination $AssetBundlePath -Force
+
 Write-Host "Runtime bundle generated: $OutBundle"
 Write-Host "Runtime report generated: $OutReport"
+Write-Host "Runtime bundle synced to assets: $AssetBundlePath"

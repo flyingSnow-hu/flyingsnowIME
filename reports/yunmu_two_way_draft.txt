@@ -1,0 +1,35 @@
+# Yunmu Two-Way Draft (no triple groups)
+# Rule: each line is one key slot; use 1 or 2 yunmu per slot.
+# You can manually reorder lines or swap pairings.
+# Current minimum slot count under 2-way constraint: 25
+
+K01: i
+K02: a
+K03: an
+K04: ang
+K05: ao
+K06: e
+K07: ong | iong
+K08: ou
+K09: ai | üan
+K10: ei | ün
+K11: eng
+K12: ian | ua
+K13: iao | uai
+K14: ie | uang
+K15: ing
+K16: iu
+K17: u
+K18: en | ia
+K19: iang | ui
+K20: in
+K21: o | uan
+K22: un
+K23: uo
+K24: ü
+K25: üe
+
+# Optional notes for manual adjustment:
+# 1) Keep each pair disjoint in shengmu sets.
+# 2) Avoid putting 3 yunmu on one key if you want strict 2-way design.
+# 3) If you change pairings, re-run compatibility check script before applying to layout.

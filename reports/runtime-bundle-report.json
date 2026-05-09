@@ -1,11 +1,11 @@
 ﻿{
-    "timestamp":  "2026-04-12T13:07:31.1186698+08:00",
+    "timestamp":  "2026-05-09T21:32:37.5421369+08:00",
     "passed":  true,
     "stats":  {
                   "layoutCount":  23,
-                  "keyCount":  397,
-                  "maxObservedWidth":  4.35,
-                  "overrideCount":  1
+                  "keyCount":  421,
+                  "maxObservedWidth":  2.2,
+                  "overrideCount":  0
               },
     "outputs":  {
                     "runtimeBundle":  "x:\\Files\\Works\\Input\\generated\\runtime_bundle.json",
