@@ -60,8 +60,8 @@ class ImeKeyboardView @JvmOverloads constructor(
         121   to "6",   // y
         111   to "7",   // o
         112   to "8",   // p
-        10001 to "9",   // zh
-        10002 to "0",   // ch
+        10001 to "\uff1a", // zh -> ：
+        10002 to "\uff1b", // ch -> ；
         // Row 2: common punctuation
         97    to "@",    // a
         115   to "\uff01", // s -> ！
@@ -70,8 +70,8 @@ class ImeKeyboardView @JvmOverloads constructor(
         103   to "\uff08", // g -> （
         104   to "\uff09", // h -> ）
         106   to "\uff1f", // j -> ？
-        107   to "\uff1a", // k -> ：
-        108   to "\uff1b", // l -> ；
+        107   to "9",   // k
+        108   to "0",   // l
         10003 to "\u2026", // sh -> …
         // Row 3: more punctuation
         122   to "\u3001", // z -> 、
