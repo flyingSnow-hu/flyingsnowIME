@@ -131,13 +131,18 @@ object DictQueryEngine {
             if (c.sourcePinyin.isEmpty()) return null
             return userStats[UserFrequencyStore.makeKey(c.sourcePinyin, c.word)]
         }
+
+        fun wordLength(word: String): Int {
+            return word.codePointCount(0, word.length)
+        }
+
         return candidates.sortedWith(
-            compareByDescending<Candidate> { stat(it)?.count ?: 0 }
-                .thenByDescending { stat(it)?.lastUsedAt ?: 0L }
+            compareByDescending<Candidate> { wordLength(it.word) }
                 .thenBy { it.freq }
+                .thenByDescending { stat(it)?.count ?: 0 }
+                .thenByDescending { stat(it)?.lastUsedAt ?: 0L }
                 .thenByDescending { it.syllablesConsumed }
                 .thenByDescending { isCommonCjk(it.word) }
-                .thenBy { it.word.length }
                 .thenBy { it.word }
         )
     }
