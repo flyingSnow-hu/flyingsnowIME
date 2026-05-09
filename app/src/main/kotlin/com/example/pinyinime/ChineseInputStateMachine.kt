@@ -152,8 +152,6 @@ class ChineseInputStateMachine(private val bundle: RuntimeBundle) {
     private fun composePinyin(yunmuId: String): String {
         val sm = selectedShengmuId ?: return yunmuId
         if (sm in ZERO_SHENGMU_LAYOUTS) return yunmuId
-        // Special full-syllable key support (e.g. b + "biang" key).
-        if (yunmuId.startsWith(sm)) return yunmuId
         val normalized = if (sm in listOf("j", "q", "x", "y")) {
             yunmuId.replace("\u00FC", "u")  // ü → u
         } else {
